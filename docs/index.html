@@ -2,30 +2,40 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fb">
+  <meta name="apple-mobile-web-app-title" content="Agent Atlas">
   <meta name="description" content="Agent Atlas 智能体论文库，收录工程设计、CAD / CAE / CFD、工业数据分析、自主科研、智能制造与通用智能体研究。提供中文导读、论文原文、阅读路线和每日文献追踪。">
   <title>Agent Atlas · 智能体论文库</title>
   <link rel="icon" type="image/svg+xml" href="assets/atlas.svg">
-  <link rel="preload" as="image" href="assets/agents.svg">
+  <link rel="preload" as="image" href="assets/reader.webp">
   <script>try { if(localStorage.getItem('atlas-theme')==='dark')document.documentElement.dataset.theme='dark' } catch {}</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="desk.css">
   <script src="assets/icons.js" defer></script>
   <script src="publications.js" defer></script>
   <script src="graph.js" defer></script>
   <script src="sync.js" defer></script>
+  <script src="discovery.js" defer></script>
+  <script src="learning.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至论文</a>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="#library"><img src="assets/atlas.svg" width="38" height="38" alt="">Agent Atlas</a>
-    <nav aria-label="主导航" id="nav"></nav>
-    <div class="utilities">
-      <a class="repo" href="https://github.com/Joker-Luo-Aires/agent-atlas" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看公开仓库">
+<aside class="rail" id="rail">
+  <a class="brand" href="#library"><img src="assets/atlas.svg" width="36" height="36" alt="">Agent Atlas</a>
+  <div class="rail-scroll"><h2>浏览</h2><nav aria-label="主导航" id="nav"></nav><div id="directions"></div><div id="shortcuts"></div></div>
+  <div class="rail-end"><a class="repo" href="https://github.com/Joker-Luo-Aires/agent-atlas" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看公开仓库">
         <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.08.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.29c0 .21.14.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span>
-      </a>
+      </a><button type="button" data-act="help">使用指南</button></div>
+</aside>
+<div class="desk">
+<header class="toolbar">
+  <div class="wrap">
+    <div id="crumb"></div>
+    <div class="utilities">
+      <div id="tools"></div>
       <button type="button" class="icon-btn" id="theme" aria-label="切换配色"></button>
     </div>
   </div>
@@ -36,8 +46,10 @@
   <noscript>请启用 JavaScript，或直接浏览 <a href="data/library.json">论文元数据</a>。</noscript>
 </main>
 <footer><div class="wrap"><span>Agent Atlas <b>·</b> 智能体研究论文库</span><a href="https://github.com/Joker-Luo-Aires/agent-atlas#readme" target="_blank" rel="noopener">数据来源与收录说明 ↗</a></div></footer>
+</div>
 <dialog id="paper" aria-labelledby="dlg-title"></dialog>
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
+<div id="compare-bar" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

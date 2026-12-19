@@ -43,6 +43,18 @@
    "crossref",
    "doi",
    "68672_CR51"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "68672_CR66"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "68672_CR81"
   ]
  ],
  "cadreview": [
@@ -87,6 +99,48 @@
    "crossref",
    "title",
    "e_1_3_2_287_2"
+  ],
+  [
+   "vlcad",
+   "crossref",
+   "title",
+   "e_1_3_2_7_2"
+  ],
+  [
+   "reviewcad",
+   "crossref",
+   "doi",
+   "e_1_3_2_32_2"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "e_1_3_2_116_2"
+  ],
+  [
+   "seekcad",
+   "crossref",
+   "title",
+   "e_1_3_2_124_2"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "e_1_3_2_142_2"
+  ],
+  [
+   "gorilla",
+   "crossref",
+   "title",
+   "e_1_3_2_181_2"
+  ],
+  [
+   "cadeditor",
+   "crossref",
+   "title",
+   "e_1_3_2_279_2"
   ]
  ],
  "foam2": [
@@ -149,6 +203,12 @@
    "arxiv",
    "title",
    "bib.bib39"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib7"
   ]
  ],
  "airfoilagent": [
@@ -213,6 +273,12 @@
    "arxiv",
    "title",
    "bib.bib103"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib107"
   ]
  ],
  "tss": [
@@ -247,6 +313,18 @@
    "arxiv",
    "title",
    "bib.bib8"
+  ],
+  [
+   "vlcad",
+   "arxiv",
+   "title",
+   "bib.bib15"
+  ],
+  [
+   "seekcad",
+   "arxiv",
+   "title",
+   "bib.bib16"
   ]
  ],
  "agent-survey": [
@@ -327,6 +405,36 @@
    "crossref",
    "arxiv",
    "40231_CR171"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "40231_CR45"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "40231_CR62"
+  ],
+  [
+   "gorilla",
+   "crossref",
+   "arxiv",
+   "40231_CR68"
+  ],
+  [
+   "webshop",
+   "crossref",
+   "title",
+   "40231_CR80"
+  ],
+  [
+   "mind2web",
+   "crossref",
+   "title",
+   "40231_CR85"
   ]
  ],
  "microscopy": [
@@ -423,6 +531,30 @@
    "arxiv",
    "title",
    "bib.bib99"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "arxiv",
+   "bib.bib19"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib92"
+  ],
+  [
+   "agent95",
+   "arxiv",
+   "title",
+   "bib.bib93"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib97"
   ]
  ],
  "opengpt": [
@@ -437,6 +569,18 @@
    "crossref",
    "arxiv",
    "2025030415000097900_c37"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "2025030415000097900_c39"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "2025030415000097900_c41"
   ]
  ],
  "faultreview": [
@@ -463,6 +607,18 @@
    "crossref",
    "title",
    "ref206"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "ref136"
+  ],
+  [
+   "ragdiag",
+   "crossref",
+   "doi",
+   "ref166"
   ]
  ],
  "funsearch": [
@@ -509,6 +665,24 @@
    "arxiv",
    "title",
    "bib.bib30"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib15"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib26"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib29"
   ]
  ],
  "plc": [
@@ -573,6 +747,18 @@
    "arxiv",
    "arxiv",
    "bib.bib57"
+  ],
+  [
+   "vlcad",
+   "arxiv",
+   "title",
+   "bib.bib17"
+  ],
+  [
+   "cadtests",
+   "arxiv",
+   "title",
+   "bib.bib29"
   ]
  ],
  "airfoil": [
@@ -605,6 +791,12 @@
    "arxiv",
    "title",
    "bib.bib64"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib21"
   ]
  ],
  "scientist2": [
@@ -705,6 +897,24 @@
    "arxiv",
    "title",
    "bib.bib57"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib7"
+  ],
+  [
+   "dsagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib9"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib46"
   ]
  ],
  "physdesign": [
@@ -743,6 +953,12 @@
    "arxiv",
    "arxiv",
    "bib.bib13"
+  ],
+  [
+   "discoveryworld",
+   "arxiv",
+   "title",
+   "bib.bib7"
   ]
  ],
  "aicfd": [
@@ -855,6 +1071,12 @@
    "arxiv",
    "arxiv",
    "bib.bib18"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "arxiv",
+   "bib.bib19"
   ]
  ],
  "auto-manuf": [
@@ -949,6 +1171,42 @@
    "crossref",
    "arxiv",
    "4222_CR484"
+  ],
+  [
+   "agent95",
+   "crossref",
+   "doi",
+   "4222_CR3"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "4222_CR76"
+  ],
+  [
+   "leastmost",
+   "crossref",
+   "title",
+   "4222_CR79"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "arxiv",
+   "4222_CR150"
+  ],
+  [
+   "webshop",
+   "crossref",
+   "title",
+   "4222_CR297"
+  ],
+  [
+   "mind2web",
+   "crossref",
+   "arxiv",
+   "4222_CR300"
   ]
  ],
  "tool-survey": [
@@ -987,6 +1245,18 @@
    "crossref",
    "title",
    "296_CR146"
+  ],
+  [
+   "gorilla",
+   "crossref",
+   "title",
+   "296_CR98"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "296_CR134"
   ]
  ],
  "manreview": [
@@ -1109,6 +1379,36 @@
    "crossref",
    "doi",
    "ref_198"
+  ],
+  [
+   "rollcontrol",
+   "crossref",
+   "doi",
+   "ref_56"
+  ],
+  [
+   "ccmfcc",
+   "crossref",
+   "doi",
+   "ref_69"
+  ],
+  [
+   "allocation",
+   "crossref",
+   "doi",
+   "ref_101"
+  ],
+  [
+   "multirobot",
+   "crossref",
+   "doi",
+   "ref_124"
+  ],
+  [
+   "amquality",
+   "crossref",
+   "title",
+   "ref_154"
   ]
  ],
  "chatcfd": [
@@ -1147,6 +1447,24 @@
    "crossref",
    "doi",
    "e_1_2_9_32_1"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "e_1_2_9_29_1"
+  ],
+  [
+   "foam1",
+   "crossref",
+   "arxiv",
+   "e_1_2_9_33_1"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib16"
   ]
  ],
  "copilot": [
@@ -1179,6 +1497,30 @@
    "crossref",
    "title",
    "10.1016/j.cja.2026.104321_b0315"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.cja.2026.104321_b0095"
+  ],
+  [
+   "foam1",
+   "crossref",
+   "arxiv",
+   "10.1016/j.cja.2026.104321_b0240"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.cja.2026.104321_b0295"
+  ],
+  [
+   "ai-nature",
+   "crossref",
+   "doi",
+   "10.1016/j.cja.2026.104321_b0125"
   ]
  ],
  "cfdagent": [
@@ -1213,6 +1555,12 @@
    "crossref",
    "doi",
    "ref19"
+  ],
+  [
+   "pal",
+   "crossref",
+   "title",
+   "ref2"
   ]
  ],
  "allfem": [
@@ -1233,6 +1581,18 @@
    "crossref",
    "title",
    "10.1016/j.cma.2026.118985_b22"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2026.118985_b16"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2026.118985_b35"
   ]
  ],
  "dsbench": [
@@ -1319,6 +1679,42 @@
    "arxiv",
    "arxiv",
    "bib.bib70"
+  ],
+  [
+   "spider2v",
+   "arxiv",
+   "title",
+   "bib.bib2"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib7"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib9"
+  ],
+  [
+   "dsagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib11"
+  ],
+  [
+   "dacode",
+   "arxiv",
+   "title",
+   "bib.bib19"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib54"
   ]
  ],
  "faultcontrol": [
@@ -1383,6 +1779,12 @@
    "arxiv",
    "title",
    "bib.bib75"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib67"
   ]
  ],
  "sweagent": [
@@ -1463,6 +1865,12 @@
    "arxiv",
    "title",
    "bib.bib71"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib61"
   ]
  ],
  "factory": [
@@ -1499,6 +1907,12 @@
    "crossref",
    "title",
    "ref22"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "ref9"
   ]
  ],
  "bridge": [
@@ -1531,6 +1945,12 @@
    "crossref",
    "arxiv",
    "10.1016/j.rineng.2026.114162_bib0064"
+  ],
+  [
+   "concrete",
+   "crossref",
+   "doi",
+   "10.1016/j.rineng.2026.114162_bib0007"
   ]
  ],
  "nextcae": [
@@ -1551,6 +1971,18 @@
    "crossref",
    "arxiv",
    "10.1016/j.cma.2025.118591_bib0039"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2025.118591_bib0032"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2025.118591_bib0035"
   ]
  ],
  "sysml": [
@@ -1559,6 +1991,12 @@
    "crossref",
    "title",
    "10.1016/j.compind.2025.104350_b23"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.compind.2025.104350_b32"
   ]
  ],
  "algosurvey": [
@@ -1665,6 +2103,12 @@
    "crossref",
    "title",
    "ref52"
+  ],
+  [
+   "automo",
+   "crossref",
+   "title",
+   "ref51"
   ]
  ],
  "designmfg": [
@@ -1685,6 +2129,30 @@
    "crossref",
    "arxiv",
    "10.1016/j.jii.2026.101193_bib0072"
+  ],
+  [
+   "windassembly",
+   "crossref",
+   "title",
+   "10.1016/j.jii.2026.101193_bib0048"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.jii.2026.101193_bib0049"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.jii.2026.101193_bib0054"
+  ],
+  [
+   "agentboard",
+   "crossref",
+   "title",
+   "10.1016/j.jii.2026.101193_bib0070"
   ]
  ],
  "manconcept": [
@@ -1699,6 +2167,12 @@
    "crossref",
    "doi",
    "10.1016/j.jmsy.2025.08.017_b43"
+  ],
+  [
+   "agent95",
+   "crossref",
+   "doi",
+   "10.1016/j.jmsy.2025.08.017_b13"
   ]
  ],
  "a4ps": [
@@ -1707,6 +2181,12 @@
    "crossref",
    "doi",
    "10.1016/j.jmsy.2026.01.003_bib48"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.jmsy.2026.01.003_bib54"
   ]
  ],
  "coordination": [
@@ -1739,6 +2219,12 @@
    "crossref",
    "doi",
    "10.1016/j.rcim.2026.103245_b28"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.rcim.2026.103245_b46"
   ]
  ],
  "printmind": [
@@ -1835,6 +2321,18 @@
    "crossref",
    "arxiv",
    "e_1_3_3_232_2"
+  ],
+  [
+   "selfrag",
+   "crossref",
+   "title",
+   "e_1_3_3_7_2"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "e_1_3_3_115_2"
   ]
  ],
  "llm4sr": [
@@ -1927,6 +2425,24 @@
    "crossref",
    "arxiv",
    "e_1_2_2_176_1"
+  ],
+  [
+   "spider2v",
+   "crossref",
+   "title",
+   "e_1_2_2_12_1"
+  ],
+  [
+   "discoveryworld",
+   "crossref",
+   "arxiv",
+   "e_1_2_2_55_1"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "e_1_2_2_77_1"
   ]
  ],
  "swe-review": [
@@ -2001,6 +2517,24 @@
    "crossref",
    "doi",
    "e_1_3_3_307_2"
+  ],
+  [
+   "agentboard",
+   "crossref",
+   "title",
+   "e_1_3_3_183_2"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "e_1_3_3_187_2"
+  ],
+  [
+   "leastmost",
+   "crossref",
+   "title",
+   "e_1_3_3_321_2"
   ]
  ],
  "actionreview": [
@@ -2123,6 +2657,30 @@
    "crossref",
    "doi",
    "11471_CR208"
+  ],
+  [
+   "agentboard",
+   "crossref",
+   "title",
+   "11471_CR18"
+  ],
+  [
+   "mind2web",
+   "crossref",
+   "title",
+   "11471_CR33"
+  ],
+  [
+   "bdirobot",
+   "crossref",
+   "doi",
+   "11471_CR41"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "11471_CR166"
   ]
  ],
  "generalization": [
@@ -2197,6 +2755,36 @@
    "crossref",
    "arxiv",
    "e_1_3_3_144_2"
+  ],
+  [
+   "selfrag",
+   "crossref",
+   "title",
+   "e_1_3_3_8_2"
+  ],
+  [
+   "mind2web",
+   "crossref",
+   "title",
+   "e_1_3_3_26_2"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "e_1_3_3_67_2"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "e_1_3_3_118_2"
+  ],
+  [
+   "webshop",
+   "crossref",
+   "title",
+   "e_1_3_3_131_2"
   ]
  ],
  "trajectory": [
@@ -2273,6 +2861,12 @@
    "crossref",
    "arxiv",
    "e_1_3_2_20_1"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "e_1_3_2_41_1"
   ]
  ],
  "codesign": [
@@ -2287,6 +2881,12 @@
    "crossref",
    "arxiv",
    "e_1_3_3_48_1"
+  ],
+  [
+   "cot",
+   "crossref",
+   "arxiv",
+   "e_1_3_3_41_1"
   ]
  ],
  "scireview": [
@@ -2427,6 +3027,42 @@
    "arxiv",
    "title",
    "bib.bib441"
+  ],
+  [
+   "dsagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib109"
+  ],
+  [
+   "discoveryworld",
+   "arxiv",
+   "title",
+   "bib.bib146"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib181"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib230"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib352"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "arxiv",
+   "bib.bib407"
   ]
  ],
  "eval-survey": [
@@ -2495,6 +3131,24 @@
    "crossref",
    "arxiv",
    "e_1_3_2_1_126_1"
+  ],
+  [
+   "agentboard",
+   "crossref",
+   "title",
+   "e_1_3_2_1_8_1"
+  ],
+  [
+   "gorilla",
+   "crossref",
+   "arxiv",
+   "e_1_3_2_1_75_1"
+  ],
+  [
+   "webshop",
+   "crossref",
+   "title",
+   "e_1_3_2_1_103_1"
   ]
  ],
  "manufacturingdata": [
@@ -2515,6 +3169,12 @@
    "crossref",
    "title",
    "10.1016/j.procir.2025.09.043_bib5"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.procir.2025.09.043_bib3"
   ]
  ],
  "phm": [
@@ -2567,6 +3227,12 @@
    "crossref",
    "title",
    "e_1_3_2_1_60_1"
+  ],
+  [
+   "dspy",
+   "crossref",
+   "title",
+   "e_1_3_2_1_24_1"
   ]
  ],
  "sop": [
@@ -2587,6 +3253,12 @@
    "crossref",
    "arxiv",
    "e_1_3_2_1_36_1"
+  ],
+  [
+   "gorilla",
+   "crossref",
+   "title",
+   "e_1_3_2_1_23_1"
   ]
  ],
  "coala": [
@@ -2661,6 +3333,36 @@
    "arxiv",
    "arxiv",
    "bib.bib236"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "arxiv",
+   "bib.bib37"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib95"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib118"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib203"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib223"
   ]
  ],
  "autogen": [
@@ -2699,6 +3401,18 @@
    "arxiv",
    "arxiv",
    "bib.bib47"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib22"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib33"
   ]
  ],
  "toolformer": [
@@ -2707,6 +3421,12 @@
    "arxiv",
    "arxiv",
    "bib.bib53"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "arxiv",
+   "bib.bib14"
   ]
  ],
  "caragents": [
@@ -2759,6 +3479,24 @@
    "arxiv",
    "arxiv",
    "bib.bib58"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib37"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib60"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "arxiv",
+   "bib.bib68"
   ]
  ],
  "gap": [
@@ -2983,6 +3721,66 @@
    "arxiv",
    "title",
    "bib.bib1"
+  ],
+  [
+   "selfrag",
+   "arxiv",
+   "arxiv",
+   "bib.bib228"
+  ],
+  [
+   "spider2v",
+   "arxiv",
+   "title",
+   "bib.bib119"
+  ],
+  [
+   "deepbench",
+   "arxiv",
+   "arxiv",
+   "bib.bib172"
+  ],
+  [
+   "dsagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib111"
+  ],
+  [
+   "agentexpt",
+   "arxiv",
+   "title",
+   "bib.bib45"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib225"
+  ],
+  [
+   "srscientist",
+   "arxiv",
+   "title",
+   "bib.bib22"
+  ],
+  [
+   "datawise",
+   "arxiv",
+   "title",
+   "bib.bib26"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "arxiv",
+   "bib.bib240"
+  ],
+  [
+   "ai-nature",
+   "arxiv",
+   "title",
+   "bib.bib11"
   ]
  ],
  "matter": [
@@ -3039,6 +3837,30 @@
    "arxiv",
    "arxiv",
    "bib.bib66"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib11"
+  ],
+  [
+   "dspy",
+   "arxiv",
+   "arxiv",
+   "bib.bib24"
+  ],
+  [
+   "agentboard",
+   "arxiv",
+   "arxiv",
+   "bib.bib31"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "arxiv",
+   "bib.bib61"
   ]
  ],
  "topref": [
@@ -3065,6 +3887,12 @@
    "arxiv",
    "arxiv",
    "bib.bib31"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib34"
   ]
  ],
  "llambo": [
@@ -3073,6 +3901,12 @@
    "arxiv",
    "arxiv",
    "bib.bib29"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib19"
   ]
  ],
  "reevo": [
@@ -3123,6 +3957,12 @@
    "arxiv",
    "arxiv",
    "bib.bib91"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib56"
   ]
  ],
  "eoh": [
@@ -3149,6 +3989,12 @@
    "arxiv",
    "arxiv",
    "bib.bib89"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib82"
   ]
  ],
  "optimus": [
@@ -3169,6 +4015,18 @@
    "arxiv",
    "title",
    "bib.bib31"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib12"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib28"
   ]
  ],
  "clarify": [
@@ -3195,6 +4053,24 @@
    "arxiv",
    "title",
    "bib.bib21"
+  ],
+  [
+   "vlcad",
+   "arxiv",
+   "title",
+   "bib.bib22"
+  ],
+  [
+   "seekcad",
+   "arxiv",
+   "title",
+   "bib.bib23"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib36"
   ]
  ],
  "dabench": [
@@ -3227,6 +4103,24 @@
    "arxiv",
    "title",
    "bib.bib68"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib33"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib51"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib59"
   ]
  ],
  "researchagent": [
@@ -3253,6 +4147,12 @@
    "arxiv",
    "title",
    "bib.bib30"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib23"
   ]
  ],
  "mlagent": [
@@ -3347,6 +4247,18 @@
    "arxiv",
    "title",
    "bib.bib100"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib20"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib83"
   ]
  ],
  "mle": [
@@ -3393,6 +4305,30 @@
    "arxiv",
    "arxiv",
    "bib.bib41"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib8"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib20"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib38"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "arxiv",
+   "bib.bib43"
   ]
  ],
  "lats": [
@@ -3443,6 +4379,48 @@
    "arxiv",
    "title",
    "bib.bib59"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib13"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib19"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib33"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib52"
+  ],
+  [
+   "agent95",
+   "arxiv",
+   "title",
+   "bib.bib53"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib57"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "title",
+   "bib.bib61"
   ]
  ],
  "toolllm": [
@@ -3475,6 +4453,18 @@
    "arxiv",
    "arxiv",
    "bib.bib45"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib21"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib39"
   ]
  ],
  "codeact": [
@@ -3543,6 +4533,30 @@
    "arxiv",
    "arxiv",
    "bib.bib68"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib16"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib39"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib60"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib66"
   ]
  ],
  "critic": [
@@ -3563,6 +4577,30 @@
    "arxiv",
    "title",
    "bib.bib104"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "arxiv",
+   "bib.bib22"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib46"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib55"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib98"
   ]
  ],
  "camel": [
@@ -3589,6 +4627,18 @@
    "arxiv",
    "arxiv",
    "bib.bib135"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib123"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "arxiv",
+   "bib.bib134"
   ]
  ],
  "hugginggpt": [
@@ -3597,6 +4647,18 @@
    "arxiv",
    "arxiv",
    "bib.bib24"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib15"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "arxiv",
+   "bib.bib17"
   ]
  ],
  "adas": [
@@ -3683,6 +4745,36 @@
    "arxiv",
    "title",
    "bib.bib98"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib30"
+  ],
+  [
+   "dspy",
+   "arxiv",
+   "title",
+   "bib.bib39"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib44"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib54"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib94"
   ]
  ],
  "aflow": [
@@ -3727,6 +4819,24 @@
    "arxiv",
    "title",
    "bib.bib53"
+  ],
+  [
+   "dspy",
+   "arxiv",
+   "title",
+   "bib.bib13"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib19"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib37"
   ]
  ],
  "webarena": [
@@ -3753,6 +4863,30 @@
    "arxiv",
    "arxiv",
    "bib.bib48"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib7"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib9"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib43"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "arxiv",
+   "bib.bib46"
   ]
  ],
  "swebench": [
@@ -3767,6 +4901,18 @@
    "arxiv",
    "title",
    "bib.bib69"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib10"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib61"
   ]
  ],
  "eureka": [
@@ -3825,6 +4971,18 @@
    "arxiv",
    "arxiv",
    "bib.bib76"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib19"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib40"
   ]
  ],
  "timesurvey": [
@@ -3913,6 +5071,24 @@
    "arxiv",
    "title",
    "bib.bib78"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib33"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib65"
+  ],
+  [
+   "agent95",
+   "arxiv",
+   "title",
+   "bib.bib68"
   ]
  ],
  "adapt-survey": [
@@ -4077,6 +5253,30 @@
    "arxiv",
    "title",
    "bib.bib333"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib32"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "title",
+   "bib.bib56"
+  ],
+  [
+   "selfrag",
+   "arxiv",
+   "title",
+   "bib.bib104"
+  ],
+  [
+   "textgrad",
+   "arxiv",
+   "title",
+   "bib.bib102"
   ]
  ],
  "tomaster": [
@@ -4109,6 +5309,12 @@
    "arxiv",
    "arxiv",
    "bib.bib22"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib11"
   ]
  ],
  "topopt": [
@@ -4147,6 +5353,12 @@
    "arxiv",
    "title",
    "bib.bib43"
+  ],
+  [
+   "designagent",
+   "arxiv",
+   "title",
+   "bib.bib14"
   ]
  ],
  "riskset": [
@@ -4289,6 +5501,30 @@
    "arxiv",
    "title",
    "bib.bib68"
+  ],
+  [
+   "designagent",
+   "arxiv",
+   "doi",
+   "bib.bib9"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "arxiv",
+   "bib.bib24"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib35"
+  ],
+  [
+   "agentboard",
+   "arxiv",
+   "arxiv",
+   "bib.bib17"
   ]
  ],
  "dziner": [
@@ -4315,6 +5551,12 @@
    "arxiv",
    "arxiv",
    "bib.bib76"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib13"
   ]
  ],
  "codingcfd": [
@@ -4353,6 +5595,12 @@
    "arxiv",
    "arxiv",
    "bib.bib24"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "arxiv",
+   "bib.bib16"
   ]
  ],
  "foamrsi": [
@@ -4445,6 +5693,36 @@
    "arxiv",
    "title",
    "bib.bib50"
+  ],
+  [
+   "dspy",
+   "arxiv",
+   "title",
+   "bib.bib18"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib19"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib21"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "title",
+   "bib.bib26"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "title",
+   "bib.bib48"
   ]
  ],
  "turbulence": [
@@ -4531,6 +5809,24 @@
    "arxiv",
    "doi",
    "bib.bib78"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "doi",
+   "bib.bib83"
+  ],
+  [
+   "agent-primer",
+   "arxiv",
+   "doi",
+   "bib.bib128"
+  ],
+  [
+   "ai-nature",
+   "arxiv",
+   "doi",
+   "bib.bib45"
   ]
  ],
  "abaqus": [
@@ -4563,6 +5859,18 @@
    "arxiv",
    "title",
    "bib.bib33"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "arxiv",
+   "bib.bib9"
+  ],
+  [
+   "ai-nature",
+   "arxiv",
+   "title",
+   "bib.bib36"
   ]
  ],
  "caebench": [
@@ -4607,6 +5915,12 @@
    "arxiv",
    "title",
    "bib.bib35"
+  ],
+  [
+   "foam1",
+   "arxiv",
+   "title",
+   "bib.bib36"
   ]
  ],
  "numerics": [
@@ -4635,6 +5949,18 @@
    "arxiv",
    "title",
    "bib.bib23"
+  ],
+  [
+   "vlcad",
+   "arxiv",
+   "title",
+   "bib.bib14"
+  ],
+  [
+   "agent95",
+   "arxiv",
+   "title",
+   "bib.bib18"
   ]
  ],
  "cadsmith": [
@@ -4643,6 +5969,12 @@
    "arxiv",
    "arxiv",
    "bib.bib11"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "title",
+   "bib.bib4"
   ]
  ],
  "silentcad": [
@@ -4729,6 +6061,12 @@
    "arxiv",
    "title",
    "bib.bib36"
+  ],
+  [
+   "vlcad",
+   "arxiv",
+   "title",
+   "bib.bib19"
   ]
  ],
  "datasci": [
@@ -4927,6 +6265,24 @@
    "arxiv",
    "arxiv",
    "bib.bib110"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "title",
+   "bib.bib24"
+  ],
+  [
+   "dsagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib36"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib104"
   ]
  ],
  "paperqa2": [
@@ -4935,6 +6291,12 @@
    "arxiv",
    "arxiv",
    "bib.bib17"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib14"
   ]
  ],
  "autoscience": [
@@ -5009,6 +6371,12 @@
    "arxiv",
    "arxiv",
    "bib.bib47"
+  ],
+  [
+   "discoveryworld",
+   "arxiv",
+   "arxiv",
+   "bib.bib20"
   ]
  ],
  "feal": [
@@ -5099,6 +6467,18 @@
    "arxiv",
    "arxiv",
    "bib.bib34"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib16"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib32"
   ]
  ],
  "voyager": [
@@ -5119,6 +6499,12 @@
    "arxiv",
    "arxiv",
    "bib.bib82"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib46"
   ]
  ],
  "osworld": [
@@ -5145,6 +6531,24 @@
    "arxiv",
    "arxiv",
    "bib.bib66"
+  ],
+  [
+   "mind2web",
+   "arxiv",
+   "arxiv",
+   "bib.bib9"
+  ],
+  [
+   "agentboard",
+   "arxiv",
+   "arxiv",
+   "bib.bib34"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib58"
   ]
  ],
  "taubench": [
@@ -5201,6 +6605,12 @@
    "arxiv",
    "arxiv",
    "bib.bib29"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib27"
   ]
  ],
  "power": [
@@ -5307,6 +6717,1154 @@
    "arxiv",
    "title",
    "bib.bib20"
+  ],
+  [
+   "concrete",
+   "arxiv",
+   "doi",
+   "bib.bib9"
+  ],
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib22"
+  ],
+  [
+   "gorilla",
+   "arxiv",
+   "title",
+   "bib.bib23"
+  ]
+ ],
+ "genagents": [
+  [
+   "cot",
+   "crossref",
+   "arxiv",
+   "e_1_3_2_2_100_1"
+  ]
+ ],
+ "constructionsafety": [
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.aei.2026.104681_b0195"
+  ]
+ ],
+ "mechatronics": [
+  [
+   "cot",
+   "crossref",
+   "title",
+   "ref17"
+  ]
+ ],
+ "agent00": [
+  [
+   "agent95",
+   "crossref",
+   "doi",
+   "10.1016/S0004-3702(99)00107-1_ID062"
+  ]
+ ],
+ "foam1": [
+  [
+   "rise",
+   "crossref",
+   "doi",
+   "10.1016/j.cma.2026.119271_b15"
+  ],
+  [
+   "react",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2026.119271_b16"
+  ],
+  [
+   "allfem",
+   "crossref",
+   "doi",
+   "10.1016/j.cma.2026.119271_b25"
+  ],
+  [
+   "nextcae",
+   "crossref",
+   "doi",
+   "10.1016/j.cma.2026.119271_b26"
+  ],
+  [
+   "opengpt",
+   "crossref",
+   "doi",
+   "10.1016/j.cma.2026.119271_b28"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2026.119271_b29"
+  ],
+  [
+   "reflexion",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2026.119271_b34"
+  ],
+  [
+   "aicfd",
+   "crossref",
+   "title",
+   "10.1016/j.cma.2026.119271_b52"
+  ]
+ ],
+ "multirobot": [
+  [
+   "auto-manuf",
+   "crossref",
+   "title",
+   "10.1016/j.rcim.2026.103308_b42"
+  ]
+ ],
+ "ccmfcc": [
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.rcim.2025.103145_bib0050"
+  ]
+ ],
+ "twinassembly": [
+  [
+   "agent-survey",
+   "crossref",
+   "doi",
+   "10.1016/j.rcim.2025.103176_bib0015"
+  ]
+ ],
+ "bimsearch": [
+  [
+   "sweagent",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107260_b9"
+  ],
+  [
+   "twinchat",
+   "crossref",
+   "doi",
+   "10.1016/j.autcon.2026.107260_b23"
+  ],
+  [
+   "react",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107260_b29"
+  ],
+  [
+   "codeact",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107260_b31"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107260_b40"
+  ],
+  [
+   "reflexion",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107260_b41"
+  ]
+ ],
+ "energysim": [
+  [
+   "agent-survey",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2025.106244_bb0115"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2025.106244_bb0120"
+  ],
+  [
+   "gorilla",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2025.106244_bb0125"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2025.106244_bb0130"
+  ],
+  [
+   "react",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2025.106244_bb0155"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2025.106244_bb0200"
+  ]
+ ],
+ "trussdraw": [
+  [
+   "mas-survey",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107010_bb0340"
+  ],
+  [
+   "autogen",
+   "crossref",
+   "title",
+   "10.1016/j.autcon.2026.107010_bb0350"
+  ]
+ ],
+ "windassembly": [
+  [
+   "metagpt",
+   "crossref",
+   "title",
+   "e_1_3_2_9_1"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "e_1_3_2_14_1"
+  ],
+  [
+   "manconcept",
+   "crossref",
+   "doi",
+   "e_1_3_2_24_1"
+  ],
+  [
+   "hugginggpt",
+   "crossref",
+   "title",
+   "e_1_3_2_28_1"
+  ],
+  [
+   "tot",
+   "crossref",
+   "title",
+   "e_1_3_2_41_1"
+  ]
+ ],
+ "designagent": [
+  [
+   "caragents",
+   "crossref",
+   "doi",
+   "e_1_3_2_17_1"
+  ],
+  [
+   "metagpt",
+   "crossref",
+   "title",
+   "e_1_3_2_20_1"
+  ],
+  [
+   "text2cad",
+   "crossref",
+   "doi",
+   "e_1_3_2_24_1"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "e_1_3_2_31_1"
+  ],
+  [
+   "genagents",
+   "crossref",
+   "doi",
+   "e_1_3_2_44_1"
+  ],
+  [
+   "hugginggpt",
+   "crossref",
+   "doi",
+   "e_1_3_2_55_1"
+  ],
+  [
+   "reflexion",
+   "crossref",
+   "title",
+   "e_1_3_2_56_1"
+  ],
+  [
+   "voyager",
+   "crossref",
+   "title",
+   "e_1_3_2_62_1"
+  ],
+  [
+   "agent-survey",
+   "crossref",
+   "doi",
+   "e_1_3_2_64_1"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "e_1_3_2_67_1"
+  ],
+  [
+   "rise",
+   "crossref",
+   "doi",
+   "e_1_3_2_72_1"
+  ],
+  [
+   "tot",
+   "crossref",
+   "doi",
+   "e_1_3_2_75_1"
+  ]
+ ],
+ "autosurr": [
+  [
+   "react",
+   "crossref",
+   "title",
+   "10.1016/j.aei.2026.105058_b53"
+  ]
+ ],
+ "agentmpc": [
+  [
+   "funsearch",
+   "crossref",
+   "doi",
+   "10.1016/j.aei.2026.105062_b0195"
+  ],
+  [
+   "autogen",
+   "crossref",
+   "arxiv",
+   "10.1016/j.aei.2026.105062_b0275"
+  ]
+ ],
+ "automo": [
+  [
+   "evolution",
+   "crossref",
+   "doi",
+   "ref14"
+  ],
+  [
+   "funsearch",
+   "crossref",
+   "doi",
+   "ref18"
+  ],
+  [
+   "eoh",
+   "crossref",
+   "title",
+   "ref21"
+  ],
+  [
+   "reevo",
+   "crossref",
+   "arxiv",
+   "ref23"
+  ]
+ ],
+ "amquality": [
+  [
+   "printmind",
+   "crossref",
+   "doi",
+   "10.1016/j.jii.2026.101182_bib0019"
+  ],
+  [
+   "auto-manuf",
+   "crossref",
+   "doi",
+   "10.1016/j.jii.2026.101182_bib0042"
+  ],
+  [
+   "react",
+   "crossref",
+   "title",
+   "10.1016/j.jii.2026.101182_bib0051"
+  ]
+ ],
+ "rollcontrol": [
+  [
+   "agent-survey",
+   "crossref",
+   "doi",
+   "10.1016/j.jmsy.2026.04.005_b8"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "10.1016/j.jmsy.2026.04.005_b9"
+  ],
+  [
+   "twinfault",
+   "crossref",
+   "title",
+   "10.1016/j.jmsy.2026.04.005_b42"
+  ]
+ ],
+ "allocation": [
+  [
+   "genagents",
+   "crossref",
+   "title",
+   "10.1016/j.jmsy.2026.04.028_b15"
+  ],
+  [
+   "shopfloor",
+   "crossref",
+   "doi",
+   "10.1016/j.jmsy.2026.04.028_b19"
+  ],
+  [
+   "a4ps",
+   "crossref",
+   "doi",
+   "10.1016/j.jmsy.2026.04.028_b38"
+  ]
+ ],
+ "react": [
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib18"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib34"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "arxiv",
+   "bib.bib37"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "arxiv",
+   "bib.bib39"
+  ]
+ ],
+ "text2cad": [
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib51"
+  ]
+ ],
+ "leastmost": [
+  [
+   "cot",
+   "arxiv",
+   "title",
+   "bib.bib27"
+  ]
+ ],
+ "selfrag": [
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib21"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib27"
+  ],
+  [
+   "toolformer",
+   "arxiv",
+   "arxiv",
+   "bib.bib43"
+  ],
+  [
+   "lats",
+   "arxiv",
+   "arxiv",
+   "bib.bib57"
+  ]
+ ],
+ "dspy": [
+  [
+   "pal",
+   "arxiv",
+   "title",
+   "bib.bib17"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib31"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib33"
+  ],
+  [
+   "toolformer",
+   "arxiv",
+   "arxiv",
+   "bib.bib48"
+  ],
+  [
+   "reflexion",
+   "arxiv",
+   "arxiv",
+   "bib.bib50"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib59"
+  ],
+  [
+   "opro",
+   "arxiv",
+   "arxiv",
+   "bib.bib61"
+  ],
+  [
+   "react",
+   "arxiv",
+   "arxiv",
+   "bib.bib63"
+  ]
+ ],
+ "selfrefine": [
+  [
+   "pal",
+   "arxiv",
+   "arxiv",
+   "bib.bib15"
+  ],
+  [
+   "reflexion",
+   "arxiv",
+   "arxiv",
+   "bib.bib41"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib48"
+  ]
+ ],
+ "gorilla": [
+  [
+   "pal",
+   "arxiv",
+   "arxiv",
+   "bib.bib14"
+  ],
+  [
+   "toolformer",
+   "arxiv",
+   "arxiv",
+   "bib.bib33"
+  ],
+  [
+   "hugginggpt",
+   "arxiv",
+   "arxiv",
+   "bib.bib35"
+  ],
+  [
+   "reflexion",
+   "arxiv",
+   "arxiv",
+   "bib.bib36"
+  ],
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib44"
+  ],
+  [
+   "react",
+   "arxiv",
+   "arxiv",
+   "bib.bib46"
+  ]
+ ],
+ "pal": [
+  [
+   "cot",
+   "arxiv",
+   "arxiv",
+   "bib.bib42"
+  ],
+  [
+   "react",
+   "arxiv",
+   "arxiv",
+   "bib.bib44"
+  ],
+  [
+   "leastmost",
+   "arxiv",
+   "arxiv",
+   "bib.bib45"
+  ]
+ ],
+ "mind2web": [
+  [
+   "gorilla",
+   "arxiv",
+   "arxiv",
+   "bib.bib26"
+  ],
+  [
+   "toolformer",
+   "arxiv",
+   "arxiv",
+   "bib.bib29"
+  ],
+  [
+   "hugginggpt",
+   "arxiv",
+   "arxiv",
+   "bib.bib30"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "arxiv",
+   "bib.bib40"
+  ],
+  [
+   "react",
+   "arxiv",
+   "arxiv",
+   "bib.bib41"
+  ]
+ ],
+ "agentboard": [
+  [
+   "mind2web",
+   "arxiv",
+   "arxiv",
+   "bib.bib8"
+  ],
+  [
+   "metagpt",
+   "arxiv",
+   "arxiv",
+   "bib.bib13"
+  ],
+  [
+   "agentbench",
+   "arxiv",
+   "arxiv",
+   "bib.bib22"
+  ],
+  [
+   "selfrefine",
+   "arxiv",
+   "arxiv",
+   "bib.bib24"
+  ],
+  [
+   "gaia",
+   "arxiv",
+   "title",
+   "bib.bib25"
+  ],
+  [
+   "toolllm",
+   "arxiv",
+   "arxiv",
+   "bib.bib32"
+  ],
+  [
+   "reflexion",
+   "arxiv",
+   "title",
+   "bib.bib40"
+  ],
+  [
+   "voyager",
+   "arxiv",
+   "arxiv",
+   "bib.bib46"
+  ],
+  [
+   "webshop",
+   "arxiv",
+   "title",
+   "bib.bib57"
+  ],
+  [
+   "react",
+   "arxiv",
+   "title",
+   "bib.bib58"
+  ],
+  [
+   "webarena",
+   "arxiv",
+   "arxiv",
+   "bib.bib61"
+  ]
+ ],
+ "deepbench": [
+  [
+   "mle",
+   "arxiv",
+   "arxiv",
+   "bib.bib2"
+  ],
+  [
+   "sciencebench",
+   "arxiv",
+   "arxiv",
+   "bib.bib3"
+  ],
+  [
+   "metagpt",
+   "arxiv",
+   "arxiv",
+   "bib.bib8"
+  ],
+  [
+   "swebench",
+   "arxiv",
+   "arxiv",
+   "bib.bib10"
+  ],
+  [
+   "agentbench",
+   "arxiv",
+   "arxiv",
+   "bib.bib14"
+  ],
+  [
+   "gaia",
+   "arxiv",
+   "title",
+   "bib.bib16"
+  ],
+  [
+   "laboratory",
+   "arxiv",
+   "title",
+   "bib.bib24"
+  ],
+  [
+   "sweagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib34"
+  ],
+  [
+   "webarena",
+   "arxiv",
+   "arxiv",
+   "bib.bib39"
+  ]
+ ],
+ "discoveryworld": [
+  [
+   "mlagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib8"
+  ],
+  [
+   "funsearch",
+   "arxiv",
+   "title",
+   "bib.bib22"
+  ],
+  [
+   "react",
+   "arxiv",
+   "arxiv",
+   "bib.bib35"
+  ],
+  [
+   "webarena",
+   "arxiv",
+   "title",
+   "bib.bib36"
+  ]
+ ],
+ "dsagent": [
+  [
+   "datainter",
+   "arxiv",
+   "arxiv",
+   "bib.bib14"
+  ],
+  [
+   "mlagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib16"
+  ],
+  [
+   "rag",
+   "arxiv",
+   "title",
+   "bib.bib25"
+  ],
+  [
+   "funsearch",
+   "arxiv",
+   "title",
+   "bib.bib35"
+  ],
+  [
+   "hugginggpt",
+   "arxiv",
+   "title",
+   "bib.bib37"
+  ],
+  [
+   "reflexion",
+   "arxiv",
+   "title",
+   "bib.bib39"
+  ],
+  [
+   "react",
+   "arxiv",
+   "title",
+   "bib.bib49"
+  ]
+ ],
+ "dacode": [
+  [
+   "spider2v",
+   "arxiv",
+   "title",
+   "bib.bib2"
+  ],
+  [
+   "dabench",
+   "arxiv",
+   "arxiv",
+   "bib.bib5"
+  ],
+  [
+   "mlagent",
+   "arxiv",
+   "arxiv",
+   "bib.bib6"
+  ],
+  [
+   "swebench",
+   "arxiv",
+   "title",
+   "bib.bib9"
+  ],
+  [
+   "reflexion",
+   "arxiv",
+   "title",
+   "bib.bib16"
+  ],
+  [
+   "codeact",
+   "arxiv",
+   "arxiv",
+   "bib.bib22"
+  ],
+  [
+   "osworld",
+   "arxiv",
+   "arxiv",
+   "bib.bib25"
+  ],
+  [
+   "react",
+   "arxiv",
+   "title",
+   "bib.bib28"
+  ]
+ ],
+ "deepanalyze": [
+  [
+   "dsagent",
+   "arxiv",
+   "title",
+   "bib.bib10"
+  ],
+  [
+   "datainter",
+   "arxiv",
+   "arxiv",
+   "bib.bib12"
+  ],
+  [
+   "dsbench",
+   "arxiv",
+   "title",
+   "bib.bib16"
+  ],
+  [
+   "autogen",
+   "arxiv",
+   "title",
+   "bib.bib48"
+  ],
+  [
+   "react",
+   "arxiv",
+   "title",
+   "bib.bib53"
+  ],
+  [
+   "datasci",
+   "arxiv",
+   "arxiv",
+   "bib.bib57"
+  ]
+ ],
+ "ai-nature": [
+  [
+   "mle",
+   "crossref",
+   "title",
+   "10265_CR7"
+  ],
+  [
+   "alab",
+   "crossref",
+   "doi",
+   "10265_CR14"
+  ],
+  [
+   "adas",
+   "crossref",
+   "title",
+   "10265_CR23"
+  ],
+  [
+   "researchagent",
+   "crossref",
+   "doi",
+   "10265_CR24"
+  ],
+  [
+   "mlagent",
+   "crossref",
+   "title",
+   "10265_CR26"
+  ],
+  [
+   "eureka",
+   "crossref",
+   "title",
+   "10265_CR28"
+  ],
+  [
+   "toolformer",
+   "crossref",
+   "doi",
+   "10265_CR32"
+  ],
+  [
+   "agent-survey",
+   "crossref",
+   "doi",
+   "10265_CR49"
+  ],
+  [
+   "reflexion",
+   "crossref",
+   "doi",
+   "10265_CR51"
+  ]
+ ],
+ "agent-primer": [
+  [
+   "alab",
+   "crossref",
+   "doi",
+   "534_CR15"
+  ],
+  [
+   "laboratory",
+   "crossref",
+   "doi",
+   "534_CR38"
+  ],
+  [
+   "ai-nature",
+   "crossref",
+   "doi",
+   "534_CR43"
+  ],
+  [
+   "coala",
+   "crossref",
+   "title",
+   "534_CR69"
+  ],
+  [
+   "amem",
+   "crossref",
+   "title",
+   "534_CR78"
+  ],
+  [
+   "sciagentgym",
+   "crossref",
+   "title",
+   "534_CR80"
+  ],
+  [
+   "scientist2",
+   "crossref",
+   "arxiv",
+   "534_CR94"
+  ],
+  [
+   "react",
+   "crossref",
+   "title",
+   "534_CR96"
+  ],
+  [
+   "sciagents",
+   "crossref",
+   "doi",
+   "534_CR98"
+  ],
+  [
+   "coscientist",
+   "crossref",
+   "doi",
+   "534_CR123"
+  ],
+  [
+   "sciencebench",
+   "crossref",
+   "title",
+   "534_CR127"
+  ],
+  [
+   "agentbench",
+   "crossref",
+   "title",
+   "534_CR128"
+  ],
+  [
+   "microscopy",
+   "crossref",
+   "doi",
+   "534_CR172"
+  ],
+  [
+   "reflexion",
+   "crossref",
+   "doi",
+   "534_CR180"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "534_CR181"
+  ],
+  [
+   "voyager",
+   "crossref",
+   "title",
+   "534_CR182"
+  ],
+  [
+   "toolllm",
+   "crossref",
+   "title",
+   "534_CR198"
+  ],
+  [
+   "rag",
+   "crossref",
+   "title",
+   "534_CR202"
+  ],
+  [
+   "discoveryworld",
+   "crossref",
+   "title",
+   "534_CR254"
+  ]
+ ],
+ "textgrad": [
+  [
+   "sweagent",
+   "crossref",
+   "title",
+   "8661_CR4"
+  ],
+  [
+   "dspy",
+   "crossref",
+   "title",
+   "8661_CR5"
+  ],
+  [
+   "selfrefine",
+   "crossref",
+   "title",
+   "8661_CR19"
+  ],
+  [
+   "reflexion",
+   "crossref",
+   "title",
+   "8661_CR23"
+  ],
+  [
+   "opro",
+   "crossref",
+   "title",
+   "8661_CR31"
+  ],
+  [
+   "cot",
+   "crossref",
+   "title",
+   "8661_CR42"
   ]
  ]
 }

@@ -55,6 +55,17 @@
     "index": "SCIE",
     "issn": "0141-1187"
   },
+  "Artificial Intelligence": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=1957",
+    "cas": 2,
+    "field": "计算机科学",
+    "top": false,
+    "index": "SCIE",
+    "issn": "0004-3702",
+    "ccf": "A",
+    "name": "Artificial Intelligence",
+    "category": "人工智能"
+  },
   "Artificial Intelligence Review": {
     "source": "https://sci.justscience.cn/details.html?sci=1&id=8354",
     "cas": 1,
@@ -280,6 +291,14 @@
     "index": "SCIE",
     "issn": "2041-1723"
   },
+  "Nature Reviews Methods Primers": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=22733",
+    "cas": 1,
+    "field": "综合性期刊",
+    "top": true,
+    "index": "ESCI",
+    "issn": "2662-8449"
+  },
   "NeurIPS": {
     "ccf": "A",
     "category": "人工智能",
@@ -319,6 +338,14 @@
     "ccf": "A",
     "category": "交叉/综合/新兴",
     "name": "Science China-Information Sciences"
+  },
+  "The Knowledge Engineering Review": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=4718",
+    "cas": 3,
+    "field": "计算机科学",
+    "top": false,
+    "index": "SCIE",
+    "issn": "0269-8889"
   },
   "UIST": {
     "ccf": "A",

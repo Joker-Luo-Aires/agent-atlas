@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from radar import DATA, keys, classify, combine
 from citations import extract, matches
 
-EDITION_HOSTS = {"iclr.cc","icml.cc","proceedings.mlr.press","neurips.cc",
+EDITION_HOSTS = {"iclr.cc","proceedings.iclr.cc","openreview.net","icml.cc","proceedings.mlr.press","neurips.cc",
                  "proceedings.neurips.cc","aclanthology.org","www.ijcai.org","kdd2026.kdd.org"}
 
 def check_sources(papers):
@@ -65,7 +65,7 @@ def validate():
             assert p["area"] in areas and p["title"].strip() and p["venue"].strip(),key
             assert p["authors"] and all(a.strip() for a in p["authors"]), key
             dt=p["date"]
-            assert re.fullmatch(r"20\d\d(-\d\d(-\d\d)?)?",dt),key
+            assert re.fullmatch(r"(?:19|20)\d\d(-\d\d(-\d\d)?)?",dt),key
             assert datetime.fromisoformat((dt+"-01-01")[:10]).date()<=stamp.date() or formal,key
             assert p.get("arxiv") or p.get("doi") or p.get("edition"),key
             if p.get("edition"):
@@ -79,11 +79,28 @@ def validate():
                 assert re.fullmatch("[a-z0-9-]+",key),key
                 assert p["level"] in (1,2,3) and p["tags"] and p["zh"] and p["summary"],key
                 assert p["type"] in ("应用","方法","系统","综述","基准"),key
+                for prop in ("volume","issue","pages","articleNumber"):
+                    if prop in p:
+                        assert re.fullmatch(r"[a-zA-Z0-9.,_ /:–-]{1,48}",p[prop]),key
                 if p["level"]==2:
                     assert len(p["notes"])==2 and all(p["notes"]),key
                 if p["level"]==3:
                     d=p["detail"]
                     assert d["steps"] and d["source"] and d["question"] and len(d["sections"])>=3,key
+                    assert all(len(row)==2 and all(row) for row in d["sections"]),key
+                    if "url" in d:
+                        assert d["url"]=="https://www.nature.com/articles/"+p["doi"].split("/",1)[1],key
+                    else:
+                        assert p.get("arxiv"),key
+                    if "page" in d:
+                        assert type(d["page"]) is int and d["page"]>0 and p.get("arxiv"),key
+                    if "anchor" in d:
+                        assert re.fullmatch(r"[a-zA-Z0-9_.-]+",d["anchor"]),key
+                    if "chart" in d:
+                        chart=d["chart"]
+                        assert chart["title"] and chart["caption"] and d["anchor"] and chart["rows"],key
+                        for label,value in chart["rows"]:
+                            assert label and type(value) in (int,float) and 0<=value<=100,key
             else:
                 assert "level" not in p and "summary" not in p,key
     check_sources(papers)

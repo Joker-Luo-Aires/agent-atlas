@@ -21,11 +21,12 @@ function rankMatch(p,v){
   default:return (r.cas&&v==='cas'+r.cas)||(r.ccf&&v==='ccf'+r.ccf)
  }
 }
-function matchesPublication(p){
- return (!s.pub||(s.pub==='published'?kind(p)!=='preprint':s.pub===kind(p)))&&rankMatch(p,s.rank);
-}
 function pubControls(items){
- const counts=options=>options.map(([k,label])=>[k,k?label+' · '+items.filter(p=>options===pubOptions?(k==='published'?kind(p)!=='preprint':kind(p)===k):rankMatch(p,k)).length:label]);
+ const counts=options=>{
+  const key=options===pubOptions?'pub':'rank';
+  const base=items.filter(p=>match(p,key));
+  return options.map(([k,label])=>[k,k?label+' · '+base.filter(p=>key==='pub'?(k==='published'?kind(p)!=='preprint':kind(p)===k):rankMatch(p,k)).length:label]);
+ };
  return '<hr><h2>发表与分区</h2>'+select('pub','发表类型',counts(pubOptions))+select('rank','期刊分区和 CCF 等级',counts(rankOptions))+
  '<button class="legend-link" data-act="standards">'+ic('info',14)+'中科院 2025 · CCF 2026</button>'
 }
@@ -50,7 +51,7 @@ function publicationLinks(p){
  const doi=p.doi&&'https://doi.org/'+p.doi;
  const ax=p.arxiv&&'https://arxiv.org/abs/'+p.arxiv;
  const formal=formalUrl(p);
- let links=formal?ext(formal,p.edition&&!formal.startsWith('https://doi.org')?'会议原文':'出版原文','btn primary'):'';
+ let links=formal?ext(formal,kind(p)!=='journal'&&p.edition&&!formal.startsWith('https://doi.org')?'会议原文':'出版原文','btn primary'):'';
  if(formal&&doi&&formal!==doi)links+=ext(doi,'DOI','btn');
  if(!formal&&doi)links+=ext(doi,'存档 DOI','btn');
  if(ax)links+=ext(ax,'arXiv 原文',formal?'btn':'btn primary');

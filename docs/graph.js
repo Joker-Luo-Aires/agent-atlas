@@ -11,20 +11,22 @@ function graphJump(p){
  const caption=incoming.length+outgoing.length?`库内被引 ${incoming.length} · 引用 ${outgoing.length}`:'暂无库内引用记录';
  return `<div class="map-jump">
  <a href="${mapUrl({node:p.area})}" data-act="graph-jump">${ic('network',16)} 探索研究方向</a>
+ <a href="#map?graph=time&node=${p.area}" data-act="graph-jump">${ic('history',16)} 研究脉络</a>
  <a href="${esc(citeUrl(p.id))}" data-act="graph-jump">${ic('workflow',16)} 论文引用 <span>${caption}</span>${ic('chevron-right',15)}</a></div>`
 }
 function renderGraph(){
  const edges=Object.values(citations).flat();
  const covered=new Set([...Object.keys(citations),...edges.map(e=>e[0])]);
- const cite=s.graph==='cite';
+ const cite=s.graph==='cite',time=s.graph==='time';
  const totalTags=new Set(lib.flatMap(p=>p.tags)).size;
  $('#content').innerHTML=`<div class="graph-head"><div class="graph-tabs">
- <a href="${s.node||s.networkTag?esc(link({graph:'',id:'',p:1})):'#map'}" ${cite?'':'aria-current="page"'}>${ic('network')}领域关联</a>
+ <a href="${s.node||s.networkTag||s.rank?esc(link({graph:'',id:'',p:1})):'#map'}" ${!cite&&!time?'aria-current="page"':''}>${ic('network')}领域关联</a>
+ <a href="${esc(mapUrl({graph:'time',node:s.node||'design'}))}" ${time?'aria-current="page"':''}>${ic('history')}研究脉络</a>
  <a href="${esc(link({graph:'cite',id:'',p:1}))}" ${cite?'aria-current="page"':''}>${ic('workflow')}论文引用</a></div>
  <span>${cite?`库内已匹配 <b>${edges.length}</b> 条引用 · 涉及 ${covered.size} 篇`:`<b>${lib.length}</b> 篇论文 · ${Object.keys(areas).length} 个方向 · ${totalTags} 个标签`}</span></div>
- ${cite?citationGraph():subjectMap()}`;
+ ${cite?citationGraph():time?timeline():subjectMap()}`;
  if(cite)setupFinder();
- else setupHighlight();
+ else if(!time)setupHighlight();
 }
 const graphReset=()=>`<button class="soft-link" data-act="graph-clear">${ic('rotate-ccw',14)}重置</button>`;
 const areaTone={design:'#3676ee',sim:'#089bb2',industry:'#168263',other:'#c27a2b',science:'#955aca',general:'#5964cd'};
@@ -101,10 +103,11 @@ function setupHighlight(){
 function citationGraph(){
  const p=index.get(s.focus||'mech')||lib[0];
  const {incoming,outgoing}=citationRows(p.id);
- const shortcuts=['mech','turboagent','foam2','scientist','react'].filter(k=>index.has(k));
+ const shortcuts=['mech','turboagent','foam2','scientist','react','phm'].filter(k=>index.has(k));
  return `<section class="atlas-box citations">
  <div class="graph-tools"><div class="finder">${ic('search',17)}<input type="search" placeholder="按中英文题名、作者或 DOI 定位论文" aria-label="定位中心论文" autocomplete="off"><div class="suggest" hidden></div></div>
- <div class="examples">${shortcuts.map((k,i)=>`<a href="${esc(citeUrl(k))}" ${k===p.id?'aria-current="true"':''}>${['机械设计','TurboAgent','Foam-Agent','AI Scientist','ReAct'][i]}</a>`).join('')}</div></div>
+ <div class="examples">${shortcuts.map((k,i)=>`<a href="${esc(citeUrl(k))}" ${k===p.id?'aria-current="true"':''}>${['机械设计','TurboAgent','Foam-Agent','AI Scientist','ReAct','PHMForge'][i]}</a>`).join('')}</div></div>
+ <div class="cite-info">分区按中科院 2025 大类，等级按 CCF 2026。无已核实等级时显示发表类型。<button class="soft-link" data-act="standards">查看依据 ${ic('info',14)}</button></div>
  <div class="citation-layout">
  ${branches(incoming,true)}
  <div class="hub-wrap"><div class="hub">
@@ -150,12 +153,8 @@ function branches(rows,incoming,page=0){
 function setupFinder(){
  const field=$('.finder input'),box=$('.suggest');
  const show=()=>{
-  const terms=field.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-  const rows=lib.filter(p=>terms.every(t=>p.keys.includes(t)));
-  const q=normalize(field.value);
-  const score=p=>Number(normalize(p.title).startsWith(q)||p.id===q)*2+Number(normalize(p.zh).includes(q));
-  if(q)rows.sort((a,b)=>score(b)-score(a));
-  box.innerHTML=rows.map(p=>`<a href="${esc(citeUrl(p.id))}"><b>${esc(p.zh)}</b><span>${esc(p.title)} · ${p.date.slice(0,4)}</span></a>`).join('')||'<p>没有找到匹配的论文</p>';
+  const rows=searchRows(lib,field.value);
+  box.innerHTML=rows.map(p=>`<a href="${esc(citeUrl(p.id))}"><b>${esc(p.zh)}</b><span>${esc(p.title)} · ${p.date.slice(0,4)}</span>${ranks(p)}</a>`).join('')||'<p>没有找到匹配的论文</p>';
   box.hidden=false
  };
  field.oninput=field.onfocus=show;
@@ -194,4 +193,59 @@ function graphAction(act,button){
     ${ext(url,'打开 '+label+' 记录','btn primary')}</div>`);break;
   }
  }
+}
+// The timeline links representative records by editorial theme, without asserting direct citations.
+const milestones={
+ design:[
+  ['从哪里选下一个设计点？','把优化拆成初始化、候选生成和打分。对照语言模型参与选点与演化策略代码的两种做法。','llambo','eoh'],
+  ['评估一次设计要付出多少成本？','工程基准提供可比较的环境，多保真优化则提示如何分配廉价近似和高成本仿真。','engibench','mfbo'],
+  ['谁做了决策，谁验证了结果？','把叶片生成、性能预测和 CFD 复核逐一拆开，再检查限时、限次数时能交付多少可行设计。','turboagent','physdesign']
+ ],
+ sim:[
+  ['如何从自然语言启动工程软件？','一条路线把描述转成可编辑几何，另一条从已有教程提取配置。都要保留可执行的中间产物。','text2cad','metacfd'],
+  ['怎样让模型获得可用反馈？','几何生成可以从形体结果中学习，仿真则可通过执行工具获得日志。先定位哪一步提供了纠错信号。','cadcoder','foam2'],
+  ['能跑通之后，怎样验收？','把尺寸和装配要求写成独立测试，再用有限元结果核对物理要求。区分单项通过和整体通过。','cadtests','cadfea'],
+  ['自动化流程能否迁移？','把专用系统与等预算通用基线放在一起看，再检查同一份求解程序能否处理未参与开发的工况。','harness','caebench']
+ ],
+ industry:[
+  ['如何把数据问题变成可执行分析？','从可复用的案例切入，检查输出能否由独立程序评分。','dsagent','dabench'],
+  ['一次数据错误会牵连多少后续结果？','沿任务依赖关系检查重算范围，再看时序选模的验证窗口和组合方式。','datainter','tss'],
+  ['专业工具是否改善最终决策？','在设备诊断和健康预测任务上，分别追踪首次通过率、估计误差与专家建议采纳情况。','phm','specialist']
+ ],
+ science:[
+  ['谁给候选假设打分？','并读可执行的函数评分与机器人实验反馈，比较两种环境下获得新证据的代价。','funsearch','alab'],
+  ['能否串起完整的研究过程？','从文献检索与核查到编写代码、运行实验和撰写论文，逐步检查出处能否追溯。','paperqa2','scientist'],
+  ['让系统探索更多实验分支','对比实验树中的软件反馈和实验仪器上的测量反馈，留意仪器校准与人工介入。','scientist2','microscopy'],
+  ['怎样读懂自动科研的发表证据？','把 Nature 研究中人工筛选、自动评审和研讨会反馈分开，再对照方法导论，检查哪些步骤可以迁移到工程仿真。','ai-nature','agent-primer'],
+  ['怎样区分发现、记忆与复现？','改变物理规律后再做实验，或把已有项目的关键函数移除。两类任务对“独立完成”的要求不同。','newton','replication']
+ ],
+ other:[
+  ['怎样协调多个生产资源？','以模拟加工为起点，标出每个角色接收的任务、发送的指令和确认完成的条件。','auto-manuf'],
+  ['什么信息可以直接用于调度？','对照车间事件流与数字孪生状态，区分观察、解释和向设备下发动作的权限。','factory','twinfault'],
+  ['控制代码怎样进入工程验收？','比较可编程控制器的规格检查和预测控制器的建模过程，把每条动作约束落实到可检查的环节。','plc','agentmpc']
+ ],
+ general:[
+  ['什么是自主智能体？','把自主性、反应和主动行为放在同一个环境里考察，为后来分析语言模型系统提供坐标。','agent95'],
+  ['如何用智能体组织软件？','从单个实体转向责任分解、交互和组织关系。画出你自己的软件模块之间需要交换的信息。','agent00'],
+  ['知识从哪里来？','检索增强将外部文档纳入生成过程。工程手册、标准和历史案例因此可以按任务调取。','rag'],
+  ['推理要如何接受外部纠正？','把工具观察引入当前决策，并把失败经验留给下一轮尝试。检查两类反馈的作用时间。','react','reflexion'],
+  ['多角色协作如何评估？','对照对话式协作框架与多环境评测，把长程任务拆开，检查角色分工和决策失败出现在哪个阶段。','autogen','agentbench'],
+  ['失败发生在哪一步？','对照失败轨迹、角色贡献与计算开销，定位最早能纠正的决策。给简单方案同样的尝试预算。','masfailure','credit','matter'],
+  ['在哪些变化下仍然可靠？','把执行轨迹与泛化评测结合起来，追踪任务、环境或指令变化后出现的失效环节。','trajectory','generalization']
+ ]
+};
+function timeline(){
+ const key=s.node||'design';
+ const years=lib.filter(p=>p.area===key).map(p=>p.date.slice(0,4));
+ const numbers=[...new Set(years)].sort().map(y=>[y,years.filter(x=>x===y).length]);
+ const high=Math.max(...numbers.map(([,count])=>count));
+ return `<div class="tracks">${Object.keys(areas).map(id=>`<a class="${id===key?'chosen':''}" href="#map?graph=time&node=${id}">${ic(areas[id][1],17)}${areas[id][0]}</a>`).join('')}</div>
+ <div class="epoch-layout" style="--tone:${areaTone[key]}"><div class="epochs">
+ ${milestones[key].map(([title,focus,...keys])=>`<section class="epoch"><time>${index.get(keys[0]).date.slice(0,4)}</time><div>
+ <h2>${title}</h2><p>${focus}</p>${keys.map(id=>quickRow(index.get(id))).join('')}</div></section>`).join('')}</div>
+ <aside class="counts-box atlas-box"><h3>${areas[key][0]}</h3><p>库内年代分布 · ${years.length} 篇</p>
+ ${numbers.map(([year,n])=>`<a href="#library?area=${key}&year=${year}" class="year-bar"><span>${year}</span><i style="width:${n/high*100}%"></i><b>${n}</b></a>`).join('')}
+ <small>年份按本站题录。各阶段为选读线索，篇数只反映本库选样，不能推断全领域的增长速度或直接引用关系。</small>
+ <a class="btn" href="#paths?route=${key}">${ic('route',16)}打开学习指南</a>
+ <a class="btn" href="#library?area=${key}&sort=new">${ic('library',16)}浏览这个方向</a></aside></div>`;
 }
