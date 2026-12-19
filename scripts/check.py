@@ -1,0 +1,65 @@
+"""Validate the public catalog, editorial levels and discovery invariants."""
+from datetime import datetime
+import json
+from pathlib import Path
+import re
+from radar import DATA, keys, classify, combine
+
+def validate():
+    papers=json.loads((DATA/"library.json").read_text(encoding="utf-8"))
+    feed=json.loads((DATA/"radar.json").read_text(encoding="utf-8"))
+    assert 0 < feed["completed"] <= feed["total"]
+    stamp=datetime.fromisoformat(feed["checked"])
+    areas={"design","general","sim","industry","science","other"}
+    ids,seen=set(),set()
+    assert areas=={p["area"] for p in papers}
+    for group,formal in [(papers,True),(feed["items"],False)]:
+        for p in group:
+            key=p["id"]
+            assert key not in ids and not (seen & keys(p)), key
+            ids.add(key)
+            seen.update(keys(p))
+            assert p["area"] in areas and p["title"].strip() and p["venue"].strip(),key
+            assert p["authors"] and all(a.strip() for a in p["authors"]), key
+            dt=p["date"]
+            assert re.fullmatch(r"20\d\d(-\d\d(-\d\d)?)?",dt),key
+            assert datetime.fromisoformat((dt+"-01-01")[:10]).date()<=stamp.date() or formal,key
+            assert p.get("arxiv") or p.get("doi"),key
+            if p.get("arxiv"):
+                assert re.fullmatch(r"\d{4}\.\d{4,5}",p["arxiv"]),key
+            if p.get("doi"):
+                assert re.fullmatch(r"10\.\d{4,9}/[^\s<>\"]+",p["doi"]),key
+            if formal:
+                assert re.fullmatch("[a-z0-9-]+",key),key
+                assert p["level"] in (1,2,3) and p["tags"] and p["zh"] and p["summary"],key
+                assert p["type"] in ("应用","方法","系统","综述","基准"),key
+                if p["level"]==2:
+                    assert len(p["notes"])==2 and all(p["notes"]),key
+                if p["level"]==3:
+                    d=p["detail"]
+                    assert d["steps"] and d["source"] and d["question"] and len(d["sections"])>=3,key
+            else:
+                assert "level" not in p and "summary" not in p,key
+    assert not list(DATA.parent.rglob("*.pdf"))
+    print(f"Catalog checked: {len(papers)} library papers; {len(feed['items'])} candidates; no duplicates.")
+
+def sample_tests():
+    assert classify("LLM agents for time series forecasting")=="industry"
+    assert classify("AI agents in CAD and OpenFOAM")=="sim"
+    assert classify("Check Field Detection Agent (CFD-Agent)") is None
+    assert classify("A survey of agentic AI")=="general"
+    assert classify("Wind power forecasting") is None
+    now=datetime(2026,1,21).date()
+    p={"title":"LLM Agents in CAD","date":"2026-01-20","authors":["Tester"],"arxiv":"2601.01001"}
+    other=dict(p,title="LLM Agents: in CAD!",arxiv="2601.01002")
+    assert len(combine([],[],[p,other],now))==1
+    assert not combine([p],[],[other],now)
+    assert not combine([],[],[dict(p,date="2025-12-15")],now)
+    assert not combine([],[],[dict(p,date="2026-01-22")],now)
+    old=dict(p,date="2026-01-01",area="sim")
+    assert len(combine([],[old],[],now))==1
+    assert not combine([p],[old],[],now)
+
+if __name__=="__main__":
+    sample_tests()
+    validate()

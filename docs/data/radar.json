@@ -1,0 +1,509 @@
+{
+  "checked": "2026-12-20T00:55+08:00",
+  "completed": 6,
+  "total": 6,
+  "sources": [
+    "arxiv",
+    "crossref"
+  ],
+  "items": [
+    {
+      "id": "doi-10.3390/e28121410",
+      "title": "Fault Diagnosis of Industrial Sensor Streams Based on Self-Growing Frequent-Pattern Evidence: Anytime Threshold-Free Mining with LLM Grounding",
+      "venue": "Entropy",
+      "date": "2026-12-17",
+      "doi": "10.3390/e28121410",
+      "authors": [
+        "Xinjiang Zhang",
+        "Wei Yu",
+        "Jun Yang",
+        "Yalong Zhang"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.29395",
+      "arxiv": "2612.29395",
+      "title": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
+      "date": "2026-12-17",
+      "venue": "arXiv",
+      "authors": [
+        "Sebastian Benthall"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.29183",
+      "arxiv": "2612.29183",
+      "title": "EarthDataBench: Benchmarking LLM Agents for Long-Horizon Scientific Data Production",
+      "date": "2026-12-17",
+      "venue": "arXiv",
+      "authors": [
+        "Hao Chen",
+        "Zhe Jiang",
+        "Jun Zhu",
+        "Feng Liu",
+        "Fenghua Ling",
+        "Peiqin Zhuang",
+        "Haobo Li",
+        "Xinyu Gu",
+        "Lei Bai"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.29081",
+      "arxiv": "2612.29081",
+      "title": "From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents",
+      "date": "2026-12-17",
+      "venue": "arXiv",
+      "authors": [
+        "Hao Zhou",
+        "Yan Xin",
+        "Mandar Kulkarni",
+        "William Xia",
+        "Eyong Kim",
+        "Jianzhong",
+        "Zhang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.26456",
+      "arxiv": "2612.26456",
+      "title": "KG-Based Memory of Intervention Scenarios and Decisions for Agents Assisting Industrial Maintenance",
+      "date": "2026-12-16",
+      "venue": "arXiv",
+      "authors": [
+        "Krysto Dagues de la Hellerie",
+        "Mokhtar Boumedyen Billami",
+        "Catherine Faron",
+        "Fabien Gandon",
+        "Pierre Monnin"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.26367",
+      "arxiv": "2612.26367",
+      "title": "Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies",
+      "date": "2026-12-16",
+      "venue": "arXiv",
+      "authors": [
+        "Maximilian Leutschafft",
+        "Angela Dai"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.26678",
+      "arxiv": "2612.26678",
+      "title": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?",
+      "date": "2026-12-16",
+      "venue": "arXiv",
+      "authors": [
+        "Yuyang Wu",
+        "Qiyao Xue",
+        "Zhaoyang Chu",
+        "Yueqi Song",
+        "Yue Huang",
+        "Xujian Wang",
+        "Weichen Liu",
+        "Guanxing Lu",
+        "Filipp Nikitin",
+        "Runtian Gao",
+        "Sihan Chen",
+        "Yuhsiang Wang",
+        "Shaoning Hsu",
+        "Jingping Nie",
+        "Xiangliang Zhang",
+        "Graham Neubig",
+        "Olexandr Isayev"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.26821",
+      "arxiv": "2612.26821",
+      "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+      "date": "2026-12-16",
+      "venue": "arXiv",
+      "authors": [
+        "Yinshuai Li",
+        "Jinyan Xu",
+        "Liangwei Qiu",
+        "Wei Peng",
+        "Yinqian Zhang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.26750",
+      "arxiv": "2612.26750",
+      "title": "Silent Failures in Tool-Using LLM Agents",
+      "date": "2026-12-16",
+      "venue": "arXiv",
+      "authors": [
+        "Adnan Malkani"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "doi-10.3390/electronics15245910",
+      "title": "ScopeBench: A Simulation Benchmark and LLM Agent for Sequential Measurement Selection in Active Fault Diagnosis",
+      "venue": "Electronics",
+      "date": "2026-12-15",
+      "doi": "10.3390/electronics15245910",
+      "authors": [
+        "Peng Wang",
+        "Wenrui Duan",
+        "Qiantong Guo"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.23474",
+      "arxiv": "2612.23474",
+      "title": "LLM Tool Use over MCP: Tool-Level Experience and Cross-Server Interoperability in Engineering Design",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Amir Behbahanian",
+        "Kyungjin Moon"
+      ],
+      "area": "design"
+    },
+    {
+      "id": "ax-2612.23943",
+      "arxiv": "2612.23943",
+      "title": "An AI scientist for verifiable wireless communications research",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Yuan Guo",
+        "Zixiang Ren",
+        "Xianghao Yu",
+        "Han Hu",
+        "Liang Hong",
+        "Jie Xu"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.24915",
+      "arxiv": "2612.24915",
+      "title": "AMS-LayoutBench: Graded Physical Verification and Mismatch-Aware Evaluation of LLM Agents for Analog and Mixed-Signal Circuit Layout",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Tianrun Gou",
+        "Qingyao Yang",
+        "Vincent Xu",
+        "Charles Chen",
+        "Kevin Li",
+        "Bei Yu",
+        "Ngai Wong",
+        "Elvis Zhang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.24625",
+      "arxiv": "2612.24625",
+      "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Enhao Huang",
+        "Kaichun Hu",
+        "Yiming Li",
+        "Mengze Hong",
+        "Di Jiang",
+        "Wangze Ni",
+        "Zhan Qin",
+        "Kui Ren"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.25873",
+      "arxiv": "2612.25873",
+      "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Xiaoyu Xu",
+        "Minxin Du",
+        "Zi Liang",
+        "Yulin Jin",
+        "Shiming Wang",
+        "Zhicong Huang",
+        "Cheng Hong",
+        "Qingqing Ye",
+        "Haibo Hu"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.24264",
+      "arxiv": "2612.24264",
+      "title": "An LLM agent harness for plan-execution question answering in STEP-NC-based CNC machining",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Mingkang Zhang",
+        "Wenlei Xiao",
+        "Songyuan Xue"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.24075",
+      "arxiv": "2612.24075",
+      "title": "Measurable planning signals rarely govern action in chain-of-thought language agents",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Yujie Huang",
+        "Wenwu He",
+        "Yang Liu",
+        "Dong Liang",
+        "Zhuo-Xu Cui"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.23724",
+      "arxiv": "2612.23724",
+      "title": "VeriTile: Machine-Checked Verification of Triton Kernels with LLM Agents",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Zenan Li",
+        "Ziran Yang",
+        "Mike He",
+        "Zhaoyu Li",
+        "Aarti Gupta",
+        "Kaiyu Yang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.23601",
+      "arxiv": "2612.23601",
+      "title": "VeriMA: Memory-Enhanced LLM Agents for Verilog Code Generation",
+      "date": "2026-12-15",
+      "venue": "arXiv",
+      "authors": [
+        "Zhao Yuxin",
+        "Zhang Zhiqin",
+        "Zhang Ni",
+        "Hu Jinhai",
+        "Lin Zhuoyi",
+        "Cao Zhiguang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "doi-10.3390/logistics10120306",
+      "title": "Multi-Agent Reinforcement Learning for Smart Manufacturing: Progress, Evidence, and Industrial Readiness",
+      "venue": "Logistics",
+      "date": "2026-12-14",
+      "doi": "10.3390/logistics10120306",
+      "authors": [
+        "Fouad Bahrpeyma",
+        "Dirk Reichelt"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.22224",
+      "arxiv": "2612.22224",
+      "title": "Zero-Shot Fault Diagnosis of an Aircraft Fuel System via Model Context Protocol-Based Knowledge Graph Querying and LLMs",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Franz Christopher Kunze",
+        "Felix Leonhard Janzen",
+        "Manjinder Singh",
+        "Tom Westermann",
+        "Alexander Diedrich",
+        "Gianluca Manca",
+        "Felix Gehlhoff",
+        "Oliver Niggemann",
+        "Alexander Fay"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.21679",
+      "arxiv": "2612.21679",
+      "title": "A Neuro-Symbolic Architecture for Safe and Feasible Self-Recovery in Multi-Agent Manufacturing Systems",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Jonghan Lim",
+        "Shih-Jie Shih",
+        "Jiabao Zhao",
+        "Evan Watts",
+        "Rômulo Meira-Góes",
+        "Ilya Kovalenko"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.21257",
+      "arxiv": "2612.21257",
+      "title": "InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Tianle Niu",
+        "Junjie Chen",
+        "Yuhang Han",
+        "Qinming Zhou",
+        "Delin Mao",
+        "Haocong He",
+        "Xi Fang",
+        "Qingyan Wei",
+        "Duo Xu",
+        "Kang An",
+        "Chenxu Du",
+        "Siheng Chen",
+        "Qibing Ren",
+        "Weinan E",
+        "Linfeng Zhang",
+        "Linfeng Zhang"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.22551",
+      "arxiv": "2612.22551",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Anton Sokolov"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.21593",
+      "arxiv": "2612.21593",
+      "title": "SKETCH-AND-ACT: Rethinking Planning for Diffusion Language Agents",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Chengwei Zhou",
+        "Zhaoyan Jia",
+        "Massoud Pedram",
+        "Gourav Datta"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.21578",
+      "arxiv": "2612.21578",
+      "title": "Mooring: Scaling AI Agent Sandboxing with Memory Tiering and Pooling over CXL",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Igjae Kim",
+        "Kwanghoon Choi",
+        "Hongjin Kim",
+        "Minho Ha",
+        "Jeongseob Ahn",
+        "Jaehyuk Huh"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.21492",
+      "arxiv": "2612.21492",
+      "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+      "date": "2026-12-14",
+      "venue": "arXiv",
+      "authors": [
+        "Muhammad Salman Al Farisi",
+        "Tian Huat Tan"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.20681",
+      "arxiv": "2612.20681",
+      "title": "SSGM: A Framework and Evaluation Protocol for Governed Memory in Agentic AI Systems",
+      "date": "2026-12-13",
+      "venue": "arXiv",
+      "authors": [
+        "Chingkwun Lam",
+        "Jiaxin Li",
+        "KoPang",
+        "Lingfei Zhang",
+        "Zhao Kuo"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.19555",
+      "arxiv": "2612.19555",
+      "title": "A Multi-Agent Prover-Verifier Framework for Root Cause Analysis in Semiconductor Manufacturing",
+      "date": "2026-12-12",
+      "venue": "arXiv",
+      "authors": [
+        "Koushik Ghosh",
+        "Avishek Arora",
+        "Crispin Velez",
+        "Neelima Reddy",
+        "Hafizul Adli Bin Juraimi",
+        "Jinhua Ding"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.19882",
+      "arxiv": "2612.19882",
+      "title": "AI Agent Governance with Formal Verification",
+      "date": "2026-12-12",
+      "venue": "arXiv",
+      "authors": [
+        "Jie-Jing Shao",
+        "Xiao-Wen Yang",
+        "Tao Han",
+        "Lan-Zhe Guo",
+        "Haiyan Yin"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.18004",
+      "arxiv": "2612.18004",
+      "title": "Ontology-Driven Agents for Industrial Asset Operations",
+      "date": "2026-12-11",
+      "venue": "arXiv",
+      "authors": [
+        "Z. Zhang",
+        "Y. Liu",
+        "H. Chen"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.16239",
+      "arxiv": "2612.16239",
+      "title": "State-Grouped Task Memory and Repeated Reads in LLM Agents for Batch Verification",
+      "date": "2026-12-10",
+      "venue": "arXiv",
+      "authors": [
+        "Zehua Zhang",
+        "Han Zhang",
+        "Shiyuan Wang",
+        "Weilun Liu",
+        "Yifan Yang",
+        "Lanyu Li"
+      ],
+      "area": "general"
+    }
+  ]
+}
