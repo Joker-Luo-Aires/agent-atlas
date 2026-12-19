@@ -90,7 +90,7 @@ function activeFlags(){
 function search(){
  const hint=isRadar()?'搜索候选题名、作者或编号':isShelf()?'搜索已收藏的论文':innerWidth<370?'搜索论文、作者或 DOI':'搜索论文、作者、关键词或 DOI';
  return `<form role="search" id="searchbox"><span>${ic('search',21)}</span><input type="search" autocomplete="off" aria-label="搜索论文" maxlength="180" value="${esc(s.q)}" placeholder="${hint}">
- <button type="button" data-act="clear" aria-label="清空搜索" ${s.q?'':'hidden'}>${ic('x',17)}</button><kbd>/</kbd><button class="search-go">搜索</button></form>`
+ <button type="button" data-act="clear" aria-label="清空搜索" ${s.q?'':'hidden'}>${ic('x',17)}</button><kbd>/</kbd><button type="submit" class="search-go" aria-label="搜索" title="搜索">${ic('arrow-right',22)}</button></form>`
 }
 function bindSearch(){
  const form=$('#searchbox');
@@ -145,24 +145,34 @@ function showBookmarks(){
 }
 function navigation(){
  $('#nav').innerHTML=Object.entries(pages).map(([key,[name,icon]])=>`<a href="#${key}" ${s.view===key?'aria-current="page"':''}>${ic(icon,20)}<span>${name}</span>${key==='radar'?`<small>${feed.items.length}</small>`:key==='shelf'?'<small id="shelf-size"></small>':''}</a>`).join('');
- $('#crumb').innerHTML=`${iconBtn('collapse','panel-left','折叠或展开侧边栏',19,`aria-controls="rail"`)}
- <a class="mini-brand" href="#library"><img src="assets/atlas.svg" width="29" height="29" alt="">Agent Atlas</a>
+ $('#crumb').innerHTML=`${iconBtn('collapse','panel-left','折叠或展开侧边栏',19,`aria-controls="rail" aria-expanded="${!document.body.classList.contains('compact')}"`)}
+ <a class="mini-brand" href="#library"><img src="assets/atlas.svg?v=2" width="29" height="29" alt="">Agent Atlas</a>
  <b>${pages[s.view][0]}</b><span id="section-label"></span>`;
- $('#tools').innerHTML=`<button class="spotlight" data-act="find" title="全库搜索">${ic('search',16)}<span>快速查找</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>
- ${iconBtn('history','history','最近阅读',19)}
+ $('#quick').innerHTML=`<button class="spotlight" data-act="find" aria-label="快速查找" title="全库搜索">${ic('search',18)}<span>快速查找</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>`;
+ $('#tools').innerHTML=`${iconBtn('history','history','最近阅读',19)}
  ${iconBtn('compare','scale','论文对读',19)}
- ${iconBtn('help','circle-help','使用指南',19)}`;
+ ${iconBtn('help','circle-help','使用指南',19)}
+ ${iconBtn('more','ellipsis','更多工具',20,'aria-haspopup="dialog"')}`;
+}
+function moreTools(){
+ const tool=(act,icon,label)=>`<button data-act="${act}">${ic(icon,20)}${label}${ic('chevron-right',16)}</button>`;
+ popup('更多工具',`<div class="tool-menu">
+ ${tool('history','history','最近阅读')}${tool('bookmarks','folder-open','保存的检索')}${tool('notes','notebook-text','我的笔记')}
+ ${libPage()||isShelf()?tool('titles','book-text',read('title','zh')==='zh'?'英文题名优先':'中文题名优先'):''}
+ <a data-act="goto" href="#library?rank=elite">${ic('star',20)}一区 / CCF A${ic('chevron-right',16)}</a>
+ <a data-act="goto" href="#map?graph=cite&focus=mech">${ic('workflow',20)}论文引用${ic('chevron-right',16)}</a>
+ ${tool('help','circle-help','使用指南')}</div>`);
 }
 function updateSide(){
  if(!$('#section-label'))return;
  $('#shelf-size').textContent=shelf.size||'';
  $('#section-label').innerHTML=(s.area||s.route||s.node)?ic('chevron-right',14)+areas[s.area||s.route||s.node][0]:'';
  const current=libPage()?s.area:s.view==='paths'?s.route||'general':s.view==='map'?s.node:'';
- $('#directions').innerHTML='<h2>研究方向</h2>'+Object.entries(areas).map(([id,[name,icon]])=>{
+ $('#directions').innerHTML=Object.entries(areas).map(([id,[name,icon]])=>{
   const url=s.view==='paths'?'#paths?route='+id:s.view==='map'?'#map?'+(s.graph==='time'?'graph=time&':'')+'node='+id:libPage()?link({area:current===id?'':id,p:1,id:''}):'#library?area='+id;
   return `<a href="${esc(url)}" style="--tone:${areaTone[id]}" ${current===id?'aria-current="true"':''}>${ic(icon,18)}${name}<small>${lib.filter(p=>p.area===id).length}</small></a>`;
  }).join('');
- $('#shortcuts').innerHTML=`<h2>快捷访问</h2>
+ $('#shortcuts').innerHTML=`
  <a href="#library?rank=elite">${ic('star')}一区 / CCF A<small>${lib.filter(p=>rankMatch(p,'elite')).length}</small></a>
  <a href="#map?graph=cite&focus=mech">${ic('workflow')}论文引用</a>
  <button data-act="bookmarks">${ic('folder-open')}保存的检索</button>
@@ -213,8 +223,15 @@ function handleDiscovery(action,button){
    editor.value=lines.join('\n');editor.oninput();break;
   }
   case 'find':finder();break;
-  case 'collapse':save('compact',document.body.classList.toggle('compact')?'1':'0');break;
-  case 'titles':save('title',read('title','zh')==='zh'?'en':'zh');list();break;
+  case 'more':moreTools();break;
+  case 'collapse':{
+   const collapsed=document.body.classList.toggle('compact');
+   save('compact',collapsed?'1':'0');
+   button.setAttribute('aria-expanded',String(!collapsed));break;
+  }
+  case 'titles':
+   if(panel.open)closePanel();
+   save('title',read('title','zh')==='zh'?'en':'zh');list();break;
   case 'help':help();break;
   case 'pin-search':pinSearch();break;
   case 'bookmarks':showBookmarks();break;
@@ -227,14 +244,48 @@ function handleDiscovery(action,button){
  }
  return true;
 }
+// List changes rebuild the controls. Preserve keyboard focus and move only the selection background.
+function switchSegment(group,button,update){
+ const index=Array.from(button.parentElement.children).indexOf(button);
+ const old=$(group+' [aria-pressed=true]').getBoundingClientRect();
+ const focused=button===document.activeElement;
+ update();
+ if(focused)$(group).children[index]?.focus({preventScroll:true});
+ if(!old.width||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const next=$(group+' [aria-pressed=true]'),rect=next.getBoundingClientRect();
+ if(!rect.width||old.left===rect.left)return;
+ next.style.setProperty('--offset',(old.left-rect.left)+'px');
+ next.style.setProperty('--scale',old.width/rect.width);
+ next.classList.add('sliding');
+}
 function prepareDesk(){
  for(const edges of Object.values(citations))for(const [id] of edges)countsById.set(id,(countsById.get(id)||0)+1);
  if(read('compact')==='1')document.body.classList.add('compact');
+ const toolbar=$('.toolbar');
+ const pinToolbar=()=>toolbar.classList.toggle('pinned',window.scrollY>8);
+ pinToolbar();
+ window.addEventListener('scroll',pinToolbar,{passive:true});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',event=>{
+  if(!read('theme')){
+   document.documentElement.dataset.theme=event.matches?'dark':'light';
+   theme();
+  }
+ });
  document.addEventListener('keydown',e=>{
   if(paper.open||panel.open||e.isComposing)return;
   const keyboard=e.key.toLowerCase();
   if((e.metaKey||e.ctrlKey)&&keyboard==='k'){e.preventDefault();finder();return}
   if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const group=e.target.closest('.tabs,.modes');
+  if(group&&['arrowleft','arrowright','home','end'].includes(keyboard)){
+   e.preventDefault();
+   const options=Array.from(group.children),i=options.indexOf(e.target);
+   const move=keyboard==='arrowleft'?-1:1;
+   const next=keyboard==='home'?0:keyboard==='end'?options.length-1:(i+move+options.length)%options.length;
+   options[next].focus();
+   if(options[next].getAttribute('aria-pressed')!=='true')options[next].click();
+   return;
+  }
   if(keyboard==='/'){
    e.preventDefault();const field=$('#searchbox input');
    if(field)field.focus();else finder();

@@ -9,6 +9,7 @@ const data = name => JSON.parse(read('data/'+name+'.json'));
 const stub = {addEventListener(){}, dataset:{}};
 const context = vm.createContext({
   assert, data, URLSearchParams, console,
+  editionIds: Array.from(read('assets/editions.svg').matchAll(/<symbol\s+id="([^"]+)"/g),m=>m[1]),
   document:{querySelector:()=>({...stub}),documentElement:stub,addEventListener(){}},
   localStorage:{getItem:()=>null}, location:{hash:'#library'},
   // Suspend the automatic network bootstrap and use the validated snapshots instead.
@@ -50,8 +51,12 @@ function check(){
     }
   }
   assert.equal(routes.length,Object.keys(areas).length);
+  assert.deepEqual([...editionIds].sort(),Object.keys(areas).sort(),'Expected one illustration per research direction');
+  for(const p of feed.items)assert.equal(edition(p),'','Candidates do not have a publication type');
   for(const p of lib){
-    assert(card(p).includes(ranks(p)),p.id);
+    const entry=card(p);
+    assert(entry.includes(ranks(p)),p.id);
+    assert(entry.includes('href="assets/editions.svg#'+p.area+'"'),p.id);
     assert(bib(p).includes(src(p)),p.id);
     assert(ris(p).includes('TI  - '+p.title),p.id);
     if(p.detail){

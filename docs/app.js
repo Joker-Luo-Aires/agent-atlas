@@ -41,7 +41,10 @@ const ext=(url,label,cls='')=>`<a class="${cls}" href="${esc(url)}" rel="noopene
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('on'),2450)}
 function theme(){
  const dark=document.documentElement.dataset.theme==='dark';
- $('#theme').innerHTML=ic(dark?'sun':'moon',20);$('#theme').title=dark?'浅色模式':'深色模式';
+ const toggle=$('#theme');
+ toggle.innerHTML=ic(dark?'sun':'moon',20);
+ toggle.ariaLabel=toggle.title=dark?'切换至浅色模式':'切换至深色模式';
+ $('meta[name="theme-color"]').content=dark?'#101728':'#eff5ff';
 }
 $('#theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=v;save('theme',v);theme()};
 theme();
@@ -77,7 +80,7 @@ function hero(){
  const stats=[[lib.length,'篇论文'],[lib.filter(p=>p.level===3).length,'篇核心精读'],[Object.keys(areas).length,'个方向']];
  $('#hero').className=libPage()?'hero':'hero small '+s.view;
  $('#hero').innerHTML=`<div class="wrap hero-inner"><div class="art" aria-hidden="true"></div><div class="intro">
- ${libPage()?`<h1>智能体论文库</h1><div class="stats">${stats.map(([n,t])=>`<span><b>${n}</b> ${t}</span>`).join('')}</div>`:`<h1>${pages[s.view][0]}</h1><p>${desc[s.view]}</p>`}
+ ${libPage()?`<h1>智能体论文库</h1><div class="stats">${stats.map(([n,t])=>`<span><b>${n}</b> ${t}</span>`).join('')}</div>`:`<h1><span class="section-mark">${ic(pages[s.view][1],24)}</span>${pages[s.view][0]}</h1><p>${desc[s.view]}</p>`}
  ${!['paths','map'].includes(s.view)?search():''}
  </div>${isShelf()?`<button class="btn" data-act="share-shelf">${ic('share2',16)}复制书架链接</button>`:''}</div>`;
  bindSearch();
@@ -130,19 +133,27 @@ function meta(p){
 function tagRow(p,full=false){
  const group=areas[p.area];
  return `<div class="tag-row">${badge(p)}<button class="area ${p.area}" data-filter="area" data-value="${p.area}">${group[0]}</button>
- ${(p.tags||[]).slice(0,full?99:3).map(t=>`<button data-filter="tag" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
+ ${(p.tags||[]).filter(t=>full||t!==group[0]).slice(0,full?99:3).map(t=>`<button data-filter="tag" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
  ${full?`<span>${esc(p.type||'候选')}</span>`:''}</div>`;
+}
+// Original topic artwork, independent of a paper's venue or ranking.
+function edition(p){
+ if(!p.level)return '';
+ return `<div class="edition ${esc(p.area)}" aria-hidden="true">
+ <svg viewBox="0 0 100 132"><use href="assets/editions.svg#${esc(p.area)}" width="100" height="132"></use></svg>
+ <span>${esc(p.type)}</span></div>`;
 }
 function card(p){
  const cn=p.zh&&read('title','zh')==='zh';
  return `<article class="entry${p.level?'':' candidate'}" ${withId(p.id)}>
- <div class="entry-head"><div><h3><a href="${esc(link({id:p.id}))}" data-open ${withId(p.id)}>${esc(cn?p.zh:p.title)}</a></h3>
- ${p.zh?`<div class="subtitle">${esc(cn?p.title:p.zh)}</div>`:''}</div>${mark(p)}</div>
+ ${edition(p)}<div class="entry-main">
+ <div class="entry-head"><h3><a href="${esc(link({id:p.id}))}" data-open ${withId(p.id)}>${esc(cn?p.zh:p.title)}</a></h3>${mark(p)}</div>
+ ${p.zh?`<div class="subtitle">${esc(cn?p.title:p.zh)}</div>`:''}
  <div class="byline">${meta(p)}${ranks(p)}${!p.level&&watched(p).length?`<span class="watch-note">${ic('radio',14)}${esc(watched(p).join(' / '))}</span>`:''}</div>
  ${p.summary?`<p>${esc(p.summary)}</p>`:''}
  <div class="entry-foot">${tagRow(p)}<div class="end">${isShelf() ? select('read','阅读进度',states.map(t=>[t,t]),'',shelf.get(p.id)):isRadar()&&queue.has(p.id)?'<span class="selected-text">已选择</span>':''}
  ${p.level?`<a class="cite-count" href="${esc(citeUrl(p.id))}" title="查看库内引用关系" aria-label="库内被引 ${citedCount(p)} 次，查看引用关系">${ic('workflow',15)}${citedCount(p)}</a>${compareButton(p)}`:''}
- ${ext(src(p),'原文','external')}</div></div></article>`
+ ${ext(src(p),'原文','external')}</div></div></div></article>`
 }
 function pager(n,current){
  if(n<=1)return '';
@@ -320,7 +331,7 @@ document.addEventListener('click',e=>{
  if(!button&&(!c||window.getSelection()?.toString()))return;
  const id=(button||c).closest('[data-id]')?.dataset.id;
  const act=button?.dataset.act;
- if(button?.matches('#nav a,.brand,.rail a[href^="#"]')){
+ if(button?.matches('#nav a,.brand,.mini-brand,.rail a[href^="#"]')){
   if(!e.ctrlKey&&!e.metaKey){window.scrollTo(0,0);if(location.hash===button.hash)render()}
   return;
  }
@@ -332,6 +343,7 @@ document.addEventListener('click',e=>{
   else history.pushState({inPaper:true},'',link({id}));
   readState();detail(index.get(id));document.title=index.get(id).title+' · Agent Atlas';return;
  }
+ if(button.dataset.filter==='tab')return switchSegment('.tabs',button,()=>filter('tab',button.dataset.value));
  if(button.dataset.filter)return filter(button.dataset.filter,button.dataset.value);
  if(!act)return;
  if(handleDiscovery(act,button)||handleLearning(act,button,id))return;
@@ -347,7 +359,7 @@ document.addEventListener('click',e=>{
  if(act==='queue')return toggle(id,queue,'1');
  if(act==='bib')return copy(bib(index.get(id)));
  if(act==='link')return copy(location.href);
- if(act==='grid'||act==='list'){mode=act;save('mode',mode);return list()}
+ if(act==='grid'||act==='list')return switchSegment('.modes',button,()=>{mode=act;save('mode',mode);list()});
  if(act==='back'||act==='next')return filter('p',s.p+(act==='back'?-1:1));
  if(act==='copy-queue')return review();
  if(act==='remove-queue'){queue.delete(id);save('queue',JSON.stringify([...queue]));list();return review()}
