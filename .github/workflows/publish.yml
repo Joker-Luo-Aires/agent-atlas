@@ -45,6 +45,21 @@ jobs:
             git commit -m 'Refresh recent agent papers'
             git push origin HEAD:main
           fi
+      - name: Version scripts and styles in the published page
+        working-directory: docs
+        shell: python
+        run: |
+          from hashlib import sha256
+          from pathlib import Path
+
+          index = Path("index.html")
+          html = index.read_text(encoding="utf-8")
+          for asset in Path(".").rglob("*"):
+              if asset.suffix in {".js", ".css"}:
+                  version = sha256(asset.read_bytes()).hexdigest()[:12]
+                  url = asset.as_posix()
+                  html = html.replace(f'"{url}"', f'"{url}?v={version}"')
+          index.write_text(html, encoding="utf-8")
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs
