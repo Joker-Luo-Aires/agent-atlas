@@ -32,7 +32,7 @@
 .map-jump span{font-weight:400;color:var(--muted);margin-left:5px}
 /* Shelf */
 .sync-bar,.sync-bar>div,.graph-head,.graph-tabs,.graph-tabs a,.graph-tools,.node-head,.graph-note,.graph-title,.route-call,.graph-bottom,.graph-flip,
-.branch-head,.examples,.finder,.hub>span,.citation-node>div{display:flex;align-items:center}
+.branch-head,.examples,.finder,.hub>span,.citation-meta,.citation-foot,.citation-actions{display:flex;align-items:center}
 .sync-bar,.atlas-box{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:0}
 .sync-bar{justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 21px;margin-bottom:24px}
 .sync-bar>div{gap:12px}
@@ -100,9 +100,10 @@
 .map-entries a,.refocus{font-size:14px;font-weight:600;line-height:1.55}
 .map-entries a:hover,.refocus:hover,.hub h2 a:hover,.citation-node button:hover{color:var(--blue);text-decoration:underline}
 .map-source{margin-top:5px;font-size:12px;color:var(--muted);gap:6px}
-.map-source>span,.citation-node>div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.map-source .ranks,.hub .ranks{font-size:11px}
-.map-source .ranks span,.hub .ranks span{padding:2px 6px}
+.map-source>span,.citation-meta>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.map-source>span{flex:1}
+.map-source .ranks,.citation-layout .ranks{font-size:11px}
+.map-source .ranks span,.citation-layout .ranks span{padding:2px 6px;white-space:nowrap}
 .graph-bottom{margin-top:12px}
 .graph-flip{white-space:nowrap;gap:4px;color:var(--muted);font-size:12px}
 .graph-flip button{height:29px;width:27px}
@@ -139,7 +140,9 @@
 .citation-node,.hub{padding:12px 15px;border-radius:10px;background:var(--paper);border:1px solid color-mix(in srgb,var(--inkline) 23%,var(--line));box-shadow:0 2px 7px #20355808}
 .citation-node:hover{border-color:var(--inkline)}
 .refocus{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
-.citation-node>div{font-size:12px;color:var(--muted);margin-top:5px;gap:9px}
+.citation-meta{font-size:12px;color:var(--muted);margin-top:3px;gap:4px}
+.citation-foot{flex-wrap:wrap;gap:4px 8px;margin-top:6px}
+.citation-actions{margin-left:auto;gap:10px;font-size:12px}
 .citation-node button{color:var(--blue)}
 .hub{border:1.5px solid var(--blue);padding:20px;background:linear-gradient(var(--hero),var(--paper));box-shadow:0 6px 24px #194c9712}
 .hub>span{font-size:13px;color:var(--blue);gap:5px;font-weight:600}

@@ -140,9 +140,10 @@ function branches(rows,incoming,page=0){
   const evidence=source==='crossref'?'https://api.crossref.org/works/'+encodeURIComponent(citing.doi):'https://arxiv.org/html/'+citing.arxiv+'#'+encodeURIComponent(ref);
   return `<div class="branch-row"><div class="citation-node">
    <a class="refocus" href="${esc(citeUrl(p.id))}" title="${esc(p.title)}">${esc(p.zh)}</a>
-   <div><span>${esc(p.venue)} · ${p.date.slice(0,4)}</span>
+   <div class="citation-meta"><span title="${esc(p.venue)}">${esc(p.venue)}</span> · <time>${p.date.slice(0,4)}</time></div>
+   <div class="citation-foot">${ranks(p)}<div class="citation-actions">
    <button data-open ${withId(p.id)}>详情</button>
-   <button data-act="graph-evidence" data-url="${esc(evidence)}" data-key="${esc(ref)}" data-source="${source}" data-method="${method}" data-from="${from}" data-to="${to}">依据</button></div></div></div>`
+   <button data-act="graph-evidence" data-url="${esc(evidence)}" data-key="${esc(ref)}" data-source="${source}" data-method="${method}" data-from="${from}" data-to="${to}">依据</button></div></div></div></div>`
  }).join('')||'<p>暂无库内匹配</p>'}</div>
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg></div></section>`
 }
