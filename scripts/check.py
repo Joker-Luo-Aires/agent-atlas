@@ -3,7 +3,50 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from radar import DATA, keys, classify, combine
+from citations import extract, matches
+
+EDITION_HOSTS = {"iclr.cc","icml.cc","proceedings.mlr.press","neurips.cc",
+                 "proceedings.neurips.cc","aclanthology.org","www.ijcai.org","kdd2026.kdd.org"}
+
+def check_sources(papers):
+    catalog={p["id"]:p for p in papers}
+    venues=json.loads((DATA/"venues.json").read_text(encoding="utf-8"))
+    edges=json.loads((DATA/"citations.json").read_text(encoding="utf-8"))
+    for venue,row in venues.items():
+        assert "cas" in row or "ccf" in row,venue
+        if "cas" in row:
+            assert row["cas"] in (1,2,3,4) and row["field"] and type(row["top"]) is bool,venue
+            assert re.fullmatch(r"\d{4}-\d{3}[0-9X]",row["issn"]),venue
+            assert row["index"] in ("SCIE","ESCI","SSCI","SCIE/SSCI"),venue
+            assert re.fullmatch(r"https://sci\.justscience\.cn/details\.html\?sci=1&id=\d+",row["source"]),venue
+        if "ccf" in row:
+            assert row["ccf"] in ("A","B","C") and row["category"] and row["name"],venue
+    for p in papers:
+        key=p["id"]
+        assert p["kind"] in ("journal","conference","track","preprint"),key
+        assert len(p["tags"])==len(set(p["tags"])) and all(t.strip() for t in p["tags"]),key
+        if p["kind"] in ("track","preprint"):
+            assert p["venue"] not in venues,key
+        if p["kind"]=="preprint":
+            assert p.get("arxiv"),key
+        else:
+            assert p.get("doi") or p.get("edition"),key
+        if "cas" in venues.get(p["venue"],{}):
+            assert p["kind"]=="journal",key
+    linked=set()
+    for source,rows in edges.items():
+        assert source in catalog and rows,source
+        targets=set()
+        for target,provider,method,ref in rows:
+            assert target in catalog and target!=source and target not in targets,(source,target)
+            targets.add(target)
+            assert provider in ("crossref","arxiv") and isinstance(ref,str) and ref.strip(),source
+            assert catalog[source].get("doi" if provider=="crossref" else "arxiv"),source
+            assert method in ("title","doi","arxiv") and catalog[target].get(method),target
+        linked.update(targets|{source})
+    print(f"Checked {len(venues)} publication sources and {sum(map(len,edges.values()))} references linking {len(linked)} papers.")
 
 def validate():
     papers=json.loads((DATA/"library.json").read_text(encoding="utf-8"))
@@ -24,7 +67,10 @@ def validate():
             dt=p["date"]
             assert re.fullmatch(r"20\d\d(-\d\d(-\d\d)?)?",dt),key
             assert datetime.fromisoformat((dt+"-01-01")[:10]).date()<=stamp.date() or formal,key
-            assert p.get("arxiv") or p.get("doi"),key
+            assert p.get("arxiv") or p.get("doi") or p.get("edition"),key
+            if p.get("edition"):
+                url=urlsplit(p["edition"])
+                assert url.scheme=="https" and url.netloc in EDITION_HOSTS and url.path.strip("/"),key
             if p.get("arxiv"):
                 assert re.fullmatch(r"\d{4}\.\d{4,5}",p["arxiv"]),key
             if p.get("doi"):
@@ -40,10 +86,17 @@ def validate():
                     assert d["steps"] and d["source"] and d["question"] and len(d["sections"])>=3,key
             else:
                 assert "level" not in p and "summary" not in p,key
+    check_sources(papers)
     assert not list(DATA.parent.rglob("*.pdf"))
     print(f"Catalog checked: {len(papers)} library papers; {len(feed['items'])} candidates; no duplicates.")
 
 def sample_tests():
+    sample=b'<li class="ltx_bibitem" id="bib.bib2"><a href="https://arxiv.org/abs/2210.03629v2">ReAct</a></li>'
+    target={"id":"react","arxiv":"2210.03629","title":"ReAct: Synergizing Reasoning and Acting in Language Models"}
+    assert list(matches([target],extract(sample,"arxiv")))==[("react","arxiv","bib.bib2")]
+    ref={"message":{"reference":[{"key":"test","article-title":target["title"]}]}}
+    assert list(matches([target],extract(json.dumps(ref),"crossref")))==[("react","title","test")]
+    assert not list(matches([target],[("ref","Other work, using related tags")]))
     assert classify("LLM agents for time series forecasting")=="industry"
     assert classify("AI agents in CAD and OpenFOAM")=="sim"
     assert classify("Check Field Detection Agent (CFD-Agent)") is None

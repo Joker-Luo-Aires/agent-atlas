@@ -1,12 +1,38 @@
 {
-  "checked": "2026-12-20T01:13+08:00",
-  "completed": 6,
-  "total": 6,
+  "checked": "2026-12-20T01:47+08:00",
+  "completed": 9,
+  "total": 9,
   "sources": [
     "arxiv",
-    "crossref"
+    "crossref",
+    "journals",
+    "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.36074/logos-18.12.2026.032",
+      "title": "A METHOD FOR REDUCING LLM TOKEN COSTS IN A DECISION SUPPORT SYSTEM FOR DAIRY PRODUCTION BASED ON DIGITAL TWIN DATA",
+      "venue": "Collection of scientific papers «ΛΌГOΣ» with Proceedings of the XII International Scientific and Practical Conference «Theoretical and empirical scientific research: concept and trends» (Oxford, United Kingdom; December 18, 2026)",
+      "date": "2026-12-18",
+      "doi": "10.36074/logos-18.12.2026.032",
+      "authors": [
+        "Maksym Butenko"
+      ],
+      "kind": "track",
+      "area": "other"
+    },
+    {
+      "id": "doi-10.1117/12.3139495",
+      "title": "Trusted multi-dimensional comprehensive evaluation method and system for AI agents in power grid dispatching auxiliary decision-making",
+      "venue": "International Conference on Electronics, Electrical, and Information Engineering (ICEEIE 2026)",
+      "date": "2026-12-18",
+      "doi": "10.1117/12.3139495",
+      "authors": [
+        "Yuhang Chen"
+      ],
+      "kind": "track",
+      "area": "general"
+    },
     {
       "id": "doi-10.3390/e28121410",
       "title": "Fault Diagnosis of Industrial Sensor Streams Based on Self-Growing Frequent-Pattern Evidence: Anytime Threshold-Free Mining with LLM Grounding",
@@ -67,6 +93,18 @@
         "Zhang"
       ],
       "area": "general"
+    },
+    {
+      "id": "doi-10.1117/12.3139395",
+      "title": "Temporal text-to-segment retrieval with Chinese vision-language models for aerospace simulation analysis",
+      "venue": "Second International Conference on Intelligent Computing and System Simulation (ICSS 2026)",
+      "date": "2026-12-16",
+      "doi": "10.1117/12.3139395",
+      "authors": [
+        "Tianliang Han"
+      ],
+      "kind": "track",
+      "area": "other"
     },
     {
       "id": "ax-2612.26456",
@@ -317,6 +355,20 @@
       "area": "other"
     },
     {
+      "id": "doi-10.26418/icosin.2026.26",
+      "title": "Implementation of RAG Architecture with AI Agents for Fact Verification in Indonesian Online News",
+      "venue": "Proceedings of the International Conference on Smart Informatics",
+      "date": "2026-12-14",
+      "doi": "10.26418/icosin.2026.26",
+      "authors": [
+        "Arya Dwi Putra",
+        "Rudy Dwi Nyoto",
+        "Desepta Isna Ulumi"
+      ],
+      "kind": "track",
+      "area": "general"
+    },
+    {
       "id": "ax-2612.22224",
       "arxiv": "2612.22224",
       "title": "Zero-Shot Fault Diagnosis of an Aircraft Fuel System via Model Context Protocol-Based Knowledge Graph Querying and LLMs",
@@ -431,6 +483,23 @@
       "area": "general"
     },
     {
+      "id": "doi-10.1145/3801927.3858413",
+      "title": "Memory as Middleware for Self-Improving AI Agents",
+      "venue": "Proceedings of the 27th International Middleware Conference",
+      "date": "2026-12-13",
+      "doi": "10.1145/3801927.3858413",
+      "authors": [
+        "K. R. Jayaram",
+        "Vatche Isahagian",
+        "Vinod Muthusamy",
+        "Gegi Thomas",
+        "Punleuk Oum",
+        "Gaodan Fang"
+      ],
+      "kind": "track",
+      "area": "general"
+    },
+    {
       "id": "ax-2612.20681",
       "arxiv": "2612.20681",
       "title": "SSGM: A Framework and Evaluation Protocol for Governed Memory in Agentic AI Systems",
@@ -444,6 +513,23 @@
         "Zhao Kuo"
       ],
       "area": "general"
+    },
+    {
+      "id": "doi-10.1093/rasti/rzag106",
+      "title": "ASTER - Agentic Science Toolkit for Exoplanet Research",
+      "venue": "RAS Techniques and Instruments",
+      "date": "2026-12-12",
+      "doi": "10.1093/rasti/rzag106",
+      "authors": [
+        "Emilie Panek",
+        "Alexander Roman",
+        "Gaurav Shukla",
+        "Leonardo Pagliaro",
+        "Katia Matcheva",
+        "Konstantin Matchev"
+      ],
+      "kind": "journal",
+      "area": "science"
     },
     {
       "id": "ax-2612.19555",

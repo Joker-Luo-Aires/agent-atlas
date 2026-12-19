@@ -32,8 +32,9 @@ jobs:
       - name: Check the catalog and website
         run: |
           python3 scripts/check.py
-          node --check docs/app.js
-          node --check docs/assets/icons.js
+          for script in docs/*.js docs/assets/*.js; do
+            node --check "$script"
+          done
       - name: Save validated radar snapshot
         if: github.event_name == 'schedule' || inputs.refresh
         run: |

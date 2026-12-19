@@ -12,7 +12,7 @@ const areas={
   other:['其他工程应用','factory','智能制造 工业控制 engineering manufacturing'],
   general:['通用智能体','brain-circuit','general agents 智能体基础']
 };
-const pages={library:['论文库','library-big'],radar:['论文雷达','radar'],paths:['阅读路线','route'],shelf:['我的书架','bookmark']};
+const pages={library:['论文库','library-big'],map:['研究图谱','network'],radar:['论文雷达','radar'],paths:['阅读路线','route'],shelf:['我的书架','bookmark']};
 const states=['待读','在读','已读','已复现'];
 const levels=['候选','普通收录','重要解读','核心精读'];
 const iconBtn=(action,icon,label,size=19,attr='')=>`<button class="icon-btn" data-act="${action}" title="${esc(label)}" aria-label="${esc(label)}" ${attr}>${ic(icon,size)}</button>`;
@@ -36,7 +36,7 @@ const isRadar=()=>s.view==='radar';
 const isShelf=()=>s.view==='shelf';
 const paper=$('#paper'),panel=$('#panel');
 const withId=id=>`data-id="${esc(id)}"`;
-const src=p=>p.arxiv?'https://arxiv.org/abs/'+p.arxiv:'https://doi.org/'+p.doi;
+const src=p=>formalUrl(p)||'https://arxiv.org/abs/'+p.arxiv;
 const ext=(url,label,cls='')=>`<a class="${cls}" href="${esc(url)}" rel="noopener noreferrer" target="_blank">${label}${ic('arrow-up-right',15)}</a>`;
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('on'),2450)}
 function theme(){
@@ -48,7 +48,7 @@ theme();
 const normalize=str=>String(str).toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
 const synonyms=[['多智能体','multiagent','多代理'],['规划','planning'],['工具调用','tool use','tool calling'],['计算流体力学','CFD','流体仿真'],['有限元','FEA','FEM'],['检索增强','RAG'],['时间序列','时序','time series'],['压气机','compressor','叶轮机械'],['记忆','memory'],['综述','survey','review'],['智能体','agent'],['大语言模型','LLM'],['自主科研','自动科研','科学智能体','AI Scientist'],['深度精读','核心精读','L3'],['重要解读','L2'],['普通收录','L1']].map(a=>a.map(normalize));
 function corpus(p){
- const txt=normalize([p.title,p.zh,p.summary,p.venue,p.arxiv,p.doi,p.type,p.date,levels[p.level||0],...p.authors,...(p.tags||[]),...(p.area==="sim"?[areas.sim[2]]:areas[p.area]),...(p.notes||[]),p.detail?.sections?.flat().join(' ')].join(' '));
+ const txt=normalize([p.title,p.zh,p.summary,p.venue,p.arxiv,p.doi,p.type,p.date,p.first,rankText(p),levels[p.level||0],...p.authors,...(p.tags||[]),...(p.area==="sim"?[areas.sim[2]]:areas[p.area]),...(p.notes||[]),p.detail?.sections?.flat().join(' ')].join(' '));
  return txt+synonyms.filter(g=>g.some(t=>txt.includes(t))).flat().join('');
 }
 function readState(){
@@ -57,6 +57,9 @@ function readState(){
  s={view:Object.hasOwn(pages,view)?view:'library',q:(p.get('q')||'').slice(0,180),area:val('area',Object.keys(areas)),
   tab:val('tab',['3','2','1','survey',...states,'selected']),type:val('type',['综述','方法','应用','基准','系统']),
   tag:(p.get('tag')||'').slice(0,80),year:val('year',[...new Set(lib.map(p=>p.date.slice(0,4)))]),
+  pub:val('pub',pubOptions.map(x=>x[0])),rank:val('rank',rankOptions.map(x=>x[0])),
+  graph:val('graph',['cite']),node:val('node',Object.keys(areas)),focus:index.get(p.get('focus'))?.level?p.get('focus'):'',
+  networkTag:val('networkTag',lib.flatMap(row=>row.tags)),
   sort:val('sort',['new','old','az','main']),p:Math.max(1,Number.parseInt(p.get('p'))||1),id:p.get('id')||'',route:val('route',Object.keys(areas))};
  if(isRadar()&&!s.sort)s.sort='new';
 }
@@ -67,7 +70,7 @@ function link(opts={}){
 }
 function change(items,replace=false){
  const hash=link({p:1,...items});
- if(replace){history.replaceState(null,'',hash);readState();if(s.view==='paths')renderPaths();else list();}
+ if(replace){history.replaceState(null,'',hash);readState();renderContent();}
  else if(location.hash===hash){render()}else location.hash=hash;
 }
 function search(){
@@ -78,11 +81,11 @@ function hero(){
  const time=feed.checked.slice(0,10).replaceAll('-','.');
  const areaCount=Object.keys(areas).length;
  const stats=`<div class="stats"><span>${ic('book-open',17)} <b>${lib.length}</b> 篇论文</span><span>${ic('layers',17)} <b>${areaCount}</b> 个研究方向</span><span>${ic('calendar-days',16)} ${time} 更新</span></div>`;
- const desc={radar:`近 30 天的候选文献，按标题自动筛选。选好后可复制收录清单交给 Codex。`,shelf:'收藏和阅读进度保存在当前浏览器。可复制书架链接，在另一台电脑合并进度。',paths:'从一个问题出发，按顺序读懂关键方法、实验依据与工程边界。'};
+ const desc={map:'从研究方向找到关键技术，或沿参考文献追溯一篇论文的方法来源。',radar:`近 30 天的候选文献，按标题自动筛选。选好后可复制收录清单交给 Codex。`,shelf:'管理收藏和阅读进度。连接 GitHub 后，可以在多台设备间自动同步。',paths:'从一个问题出发，按顺序读懂关键方法、实验依据与工程边界。'};
  $('#hero').className=libPage()?'hero':'hero small '+s.view;
  $('#hero').innerHTML=`<div class="wrap hero-inner"><div class="art" aria-hidden="true"></div><div class="intro">
  ${libPage()?`<h1>智能体论文库</h1>${stats}`:`<h1>${pages[s.view][0]}</h1><p>${desc[s.view]}</p>`}
- ${s.view!=='paths'?search():''}
+ ${!['paths','map'].includes(s.view)?search():''}
  </div>${isShelf()?`<button class="btn" data-act="share-shelf">${ic('share2',16)}复制书架链接</button>`:''}</div>`;
  const form=$('#searchbox');
  if(form){
@@ -101,7 +104,7 @@ function sidebar(items){
  const types=['综述','方法','应用','基准','系统'].map(x=>filterBtn('type',x,x,s.type===x)).join('');
  const years=[...new Set(lib.map(p=>p.date.slice(0,4)))].sort().reverse();
  const tags=[...new Set([...['多智能体','CFD','工具调用','自主科研','有限元','时间序列','CAD','检索增强','任务规划','自进化','评测','迭代优化'],...lib.flatMap(p=>p.tags)])];
- return `<h2>研究方向</h2><div class="area-nav">${areasNav}</div>`+(isRadar()?`<div class="footnote">${ic('refresh-cw',16)}<b>每日追踪</b><p>北京时间每日 13:23 计划检索 arXiv 和 Crossref。候选文献不会自动进入正式库。</p></div>`:`
+ return `<h2>研究方向</h2><div class="area-nav">${areasNav}</div>${pubControls(items)}`+(isRadar()?`<div class="footnote">${ic('refresh-cw',16)}<b>每日追踪</b><p>北京时间每日 13:23 计划检索 arXiv 和 Crossref。候选文献不会自动进入正式库。</p></div>`:`
  <hr><h2>论文类型</h2><div class="chips">${types}</div>
  <hr><h2>发表年份</h2>${select('year','发表年份',[['','全部年份'],...years.map(y=>[y,y])])}
  <hr><h2>技术标签</h2><div class="chips tags-nav">${tags.slice(0,8).map(t=>filterBtn('tag',t,t,t===s.tag)).join('')}</div>
@@ -111,7 +114,7 @@ function select(name,label,items,pre='',value=s[name]){
  return `<label class="select ${name}">${pre}<select aria-label="${label}" data-select="${name}">${items.map(([v,t])=>`<option value="${esc(v)}" ${value===v?'selected':''}>${esc(t)}</option>`).join('')}</select>${ic('chevron-down',15)}</label>`
 }
 function match(p){
- return (!s.area||s.area===p.area)&&(!s.type||s.type===p.type)&&(!s.tag||p.tags?.includes(s.tag))&&(!s.year||s.year===p.date.slice(0,4))&&(!s.tab||(s.tab==='survey'?p.type==='综述':isShelf()?shelf.get(p.id)===s.tab:isRadar()?queue.has(p.id):String(p.level)===s.tab));
+ return matchesPublication(p)&&(!s.area||s.area===p.area)&&(!s.type||s.type===p.type)&&(!s.tag||p.tags?.includes(s.tag))&&(!s.year||s.year===p.date.slice(0,4))&&(!s.tab||(s.tab==='survey'?p.type==='综述':isShelf()?shelf.get(p.id)===s.tab:isRadar()?queue.has(p.id):String(p.level)===s.tab));
 }
 function selected(){
  return feed.items.filter(p=>queue.has(p.id))
@@ -142,7 +145,7 @@ function tagRow(p,full=false){
 function card(p){
  return `<article class="entry${p.level?'':' candidate'}" ${withId(p.id)}>
  <div class="entry-head"><h3><a href="${esc(link({id:p.id}))}" data-open ${withId(p.id)}>${esc(p.title)}</a></h3>${mark(p)}</div>
- ${meta(p)}
+ <div class="byline">${meta(p)}${ranks(p)}</div>
  ${p.summary?`<p>${esc(p.summary)}</p>`:''}
  <div class="entry-foot">${tagRow(p)}<div class="end">${isShelf() ? select('read','阅读进度',states.map(t=>[t,t]),'',shelf.get(p.id)):isRadar()&&queue.has(p.id)?'<span class="selected-text">已选择</span>':''}${ext(src(p),'原文','external')}</div></div></article>`
 }
@@ -165,11 +168,11 @@ function list(){
  else if(terms.length)items.sort((a,b)=>Number(terms.every(t=>normalize(b.title+b.zh).includes(t)))-Number(terms.every(t=>normalize(a.title+a.zh).includes(t))));
  const count=items.length, size=12, n=Math.max(1,Math.ceil(count/size));
  s.p=Math.min(s.p,n);items=items.slice((s.p-1)*size,s.p*size);
- let flags=[['area',areas[s.area]?.[0]],['type',s.type],['tag',s.tag],['year',s.year],['q',s.q]].filter(([,v])=>v);
+ let flags=[['area',areas[s.area]?.[0]],['pub',s.pub&&pubOptions.find(x=>x[0]===s.pub)[1]],['rank',s.rank&&rankOptions.find(x=>x[0]===s.rank)[1]],['type',s.type],['tag',s.tag],['year',s.year],['q',s.q]].filter(([,v])=>v);
  let sort=isRadar()?[['new','最新发布'],['old','最早发布']]:[['',isShelf()?'最近收藏':'推荐排序'],['new','最新发布'],['old','最早发布']];
  const d=feed.checked.replace('T',' ').slice(0,16);
  const radarInfo=isRadar()?`<div class="feed-status"><span>${ic('refresh-cw',15)}${d} 检索 · ${feed.completed}/${feed.total} 组完成${feed.completed===0?' · 暂时不可用':''}</span><button class="btn primary" data-act="copy-queue">${ic('clipboard-list',16)}收录清单 (${queue.size})</button></div>`:'';
- $('#content').innerHTML=`${radarInfo}<div class="columns"><aside class="filters">${sidebar(base)}</aside>
+ $('#content').innerHTML=`${radarInfo}${isShelf()?shelfBanner():''}<div class="columns"><aside class="filters">${sidebar(base)}</aside>
  <section class="results" aria-label="论文列表">
  <div class="bar"><div class="tabs">${tabs()}</div><div class="bar-right">
  ${select('sort','排序方式',[...sort,['az','标题 A–Z']],ic('arrow-down-wide-narrow',17))}
@@ -189,8 +192,8 @@ function renderPaths(){
 }
 function bib(p){
  const id=p.authors[0].split(' ').at(-1).replace(/[^\p{L}]/gu,'')+p.date.slice(0,4)+p.id.replace(/[^a-z0-9]/gi,'');
- const published=p.venue!=='arXiv';
- const conference=/proceedings|conference|association for computational linguistics/i.test(p.venue);
+ const published=kind(p)!=='preprint';
+ const conference=['conference','track'].includes(kind(p));
  const fields={title:'{'+p.title+'}',author:p.authors.join(' and '),year:p.date.slice(0,4),url:src(p)};
  if(published)fields[conference?'booktitle':'journal']=p.venue;
  if(p.doi)fields.doi=p.doi;
@@ -209,13 +212,14 @@ function detail(p){
  <div class="dlg-body" ${withId(p.id)}>
  ${tagRow(p,true)}<h2 id="dlg-title">${esc(p.title)}</h2>${p.zh?'<h3 class="zh">'+esc(p.zh)+'</h3>':''}
  <p class="authors">${esc(p.authors.join(', '))}</p><div class="citation">${esc(p.venue)} · ${esc(p.date)}${p.first?' · 预印本首发 '+esc(p.first):''}</div>
+ ${rankInfo(p)}
  <div class="actions">
- ${ext(src(p),p.arxiv?'arXiv 原文':'出版原文','btn primary')}
- ${p.arxiv&&p.doi?ext('https://doi.org/'+p.doi,'DOI','btn'):''}
+ ${publicationLinks(p)}
  <button class="btn" data-act="bib">${ic('quote',15)}BibTeX</button><button class="btn" data-act="link">${ic('link2',16)}复制链接</button>
  <button class="btn" data-act="${p.level?'save':'queue'}">${ic(p.level?'bookmark':queue.has(p.id)?'check':'plus',16)}${actionText}</button></div>
  ${p.level?`<div class="blurb">${esc(p.summary)}</div><div class="progress"><b>阅读状态</b>${select('read','阅读状态',[['','未收藏'],...states.map(t=>[t,t])],'',shelf.get(p.id)||'')}</div>${reading}`:`<p class="blurb">该记录由标题匹配得到，尚未正式收录。请通过原文核对内容和研究方向。</p>`}
  <div class="refs">${[p.arxiv?'arXiv '+esc(p.arxiv):'',p.doi?'DOI '+esc(p.doi):''].filter(Boolean).join(' · ')}</div>
+ ${p.level?graphJump(p):''}
  <div class="related"><h3>相关论文</h3>${related.map(([o])=>`<a href="${esc(link({id:o.id}))}" data-open ${withId(o.id)}>${esc(o.title)}${ic('arrow-up-right',16)}</a>`).join('')}</div>
  </div><div role="status" class="paper-status"></div>`;
  if(!paper.open)paper.showModal();
@@ -242,6 +246,11 @@ async function copy(text){
  catch{popup('复制内容',`<textarea readonly aria-label="待复制内容">${esc(text)}</textarea>`);$('#panel textarea').select()}
 }
 const params=()=>new URLSearchParams(location.hash.split('?')[1]||'');
+function renderContent(){
+ if(s.view==='map')renderGraph();
+ else if(s.view==='paths')renderPaths();
+ else list();
+}
 function render(){
  readState();
  const incoming=params().get('books');
@@ -252,7 +261,7 @@ function render(){
  const p=index.get(s.id);
  document.title=(p?p.title:libPage()?'智能体论文库':pages[s.view][0])+' · Agent Atlas';
  hero();
- if(s.view==='paths')renderPaths();else list();
+ renderContent();
  if(p)detail(p);else if(paper.open)paper.close();
  if(s.id&&!p)toast('这条记录可能已移出近期候选，请在论文库搜索');
 }
@@ -267,8 +276,9 @@ function toggle(id,map,def){
 function persist(id,map){
  const yes=map===shelf;
  save(yes?'shelf':'queue',JSON.stringify([...map]));
+ if(yes)queueShelf(id);
  const scroll=paper.scrollTop;
- if(s.view==='paths')renderPaths();else list();
+ renderContent();
  if(paper.open){detail(index.get(id));paper.scrollTop=scroll}
  notify(map.has(id)?yes?'已保存到书架 · '+shelf.get(id):'已加入收录清单':yes?'已从书架移除':'已移出收录清单');
 }
@@ -282,7 +292,7 @@ function closePanel(){
 }
 function filter(k,v){
  if(panel.open)closePanel();
- if(paper.open||(s.view==='paths'&&k!=='route')){paper.close();window.scrollTo(0,0);location.hash=link({view:isRadar()?'radar':'library',id:'',area:'',tab:'',type:'',tag:'',year:'',q:'',p:1,[k]:v});return}
+ if(paper.open||(s.view==='paths'&&k!=='route')){paper.close();window.scrollTo(0,0);location.hash=(isRadar()?'radar':'library')+'?'+new URLSearchParams({[k]:v});return}
  if(k==='type'&&s.tab==='survey')s.tab='';
  if(k==='tab'&&v==='survey')s.type='';
  change({[k]:k!=='route'&&k!=='p'&&s[k]===v?'':v},true);
@@ -308,6 +318,9 @@ document.addEventListener('click',e=>{
  }
  if(button.dataset.filter)return filter(button.dataset.filter,button.dataset.value);
  if(!act)return;
+ if(act==='standards')return standards();
+ if(act.startsWith('sync-'))return syncAction(act);
+ if(act.startsWith('graph-'))return graphAction(act,button);
  if(act==='filters')return popup('筛选论文','<div class="filters">'+$('.filters').innerHTML+'</div><button class="btn" data-act="reset">清空筛选</button>',true);
  if(act==='close-paper')return closePaper();
  if(act==='close-panel')return closePanel();
@@ -329,7 +342,7 @@ document.addEventListener('click',e=>{
  if(act==='merge'){
   for(const item of (params().get('books')||'').split(',')){
    const [k,i]=item.split(':');
-   if(index.get(k)?.level&&/^[0-3]$/.test(i)&&states.indexOf(shelf.get(k))<Number(i))shelf.set(k,states[Number(i)]);
+   if(index.get(k)?.level&&/^[0-3]$/.test(i)&&states.indexOf(shelf.get(k))<Number(i)){shelf.set(k,states[Number(i)]);queueShelf(k)}
   }
   save('shelf',JSON.stringify([...shelf]));closePanel();render();toast('书架已合并');
  }
@@ -337,6 +350,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const k=e.target.dataset.select,v=e.target.value;
  const id=e.target.closest('[data-id]')?.dataset.id;
+ if(k?.startsWith('graph-'))return graphSelect(k,v);
  if(k==='read'){
   if(v)shelf.set(id,v);else shelf.delete(id);persist(id,shelf);return;
  }
@@ -361,11 +375,11 @@ async function loadData(name){
  return r.json();
 }
 async function start(){
- [lib,feed]=await Promise.all([loadData('library'),loadData('radar').catch(()=>({items:[],checked:'未知',completed:0,total:6}))]);
+ [lib,venues,citations,feed]=await Promise.all([loadData('library'),loadData('venues'),loadData('citations'),loadData('radar').catch(()=>({items:[],checked:'未知',completed:0,total:9}))]);
  for(const p of [...lib,...feed.items]){p.keys=corpus(p);index.set(p.id,p)}
  shelf=restore('shelf',states);
  queue=restore('queue',['1','2','3']);
- render();
+ startSync();render();
  window.addEventListener('hashchange',()=>{render();if(!s.id&&!history.state?.inPaper&&location.hash.indexOf('?')<0)window.scrollTo(0,0)});
 }
 start().catch(error=>{

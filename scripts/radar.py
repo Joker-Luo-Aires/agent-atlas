@@ -58,18 +58,36 @@ def arxiv(query):
                    date=item.findtext("{*}published")[:10], venue="arXiv",
                    authors=[clean(a.text) for a in item.findall("{*}author/{*}name")])
 
-def crossref(query):
-    params = {"query.title": query, "filter":f"from-pub-date:{SINCE},until-pub-date:{TODAY},type:journal-article",
-              "rows":60, "select":"title,author,DOI,published,published-online,container-title"}
+def crossref(query, doc_type="journal-article", issns=()):
+    filters = [f"from-pub-date:{SINCE}",f"until-pub-date:{TODAY}","type:"+doc_type]
+    filters.extend("issn:"+value for value in issns)
+    params = {"query.title": query, "filter":",".join(filters),
+              "rows":70, "select":"title,author,DOI,published,published-online,container-title,ISSN"}
+    venues=json.loads((DATA/"venues.json").read_text(encoding="utf8"))
+    journal_names={v["issn"]:name for name,v in venues.items() if "issn" in v}
     data = json.loads(fetch("https://api.crossref.org/works?"+urllib.parse.urlencode(params)))
     for r in data["message"]["items"]:
         dt = r.get("published-online",r.get("published",{})).get("date-parts",[[]])[0]
         doi = r.get("DOI","").lower()
         if len(dt)!=3 or not doi.startswith("10.") or not r.get("title") or not r.get("container-title"):
             continue
-        yield dict(id="doi-"+doi, title=clean(r["title"][0]), venue=clean(r["container-title"][0]),
-                   date=date(*dt).isoformat(), doi=doi,
-                   authors=[clean(a.get("given","")+" "+a.get("family",a.get("name",""))) for a in r.get("author",[])])
+        venue=clean(r["container-title"][0])
+        if doc_type=="journal-article":
+            venue=next((journal_names[i] for i in r.get("ISSN",[]) if i in journal_names),venue)
+        authors=[clean(a.get("given","")+" "+a.get("family",a.get("name",""))) for a in r.get("author",[])]
+        yield dict(id="doi-"+doi, title=clean(r["title"][0]), venue=venue,
+                   date=date(*dt).isoformat(), doi=doi,authors=list(filter(None,authors)),
+                   kind="journal" if doc_type=="journal-article" else "track")
+
+def journals(query):
+    venues=json.loads((DATA/"venues.json").read_text(encoding="utf8"))
+    # Repeated ISSN filters form a union in Crossref.
+    focus=[v["issn"] for v in venues.values() if v.get("cas") in (1,2) and v.get("index")=="SCIE"]
+    yield from crossref(query,issns=focus)
+
+def proceedings(query):
+    # Proceedings can include workshops and special tracks. Confirm individually before ranking.
+    yield from crossref(query,doc_type="proceedings-article")
 
 def classify(title):
     s = title.lower()
@@ -89,6 +107,8 @@ def keys(p):
     for field in ("arxiv","doi"):
         if p.get(field):
             result.add(field+":"+p[field].lower())
+    if p.get("edition") and not p["edition"].endswith("/papers/"):
+        result.add("edition:"+p["edition"].rstrip("/"))
     return result
 def combine(library, old, batch, today=TODAY):
     seen=set()
@@ -121,6 +141,9 @@ def main():
     batch,completed=[],[]
     jobs=[(arxiv,q) for q in QUERIES]+[(crossref,q) for q in
          ("LLM agent engineering design simulation", "agentic AI industrial fault diagnosis manufacturing","LLM agent scientific discovery")]
+    jobs.extend([(journals,"large language model agents engineering design manufacturing simulation"),
+                 (proceedings,"LLM agents engineering design CAD CFD industrial automation"),
+                 (proceedings,"language agents scientific discovery planning tool use")])
     for index,(source,q) in enumerate(jobs):
         if index:
             time.sleep(3.5 if source==arxiv else 1)

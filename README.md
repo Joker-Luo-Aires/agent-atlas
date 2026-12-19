@@ -1,48 +1,74 @@
 # Agent Atlas · 智能体论文库
 
-**[打开网站](https://joker-luo-aires.github.io/agent-atlas/)** · [论文雷达](https://joker-luo-aires.github.io/agent-atlas/#radar) · [阅读路线](https://joker-luo-aires.github.io/agent-atlas/#paths) · [更新记录](https://github.com/Joker-Luo-Aires/agent-atlas/actions/workflows/publish.yml)
+**[论文库](https://joker-luo-aires.github.io/agent-atlas/)** · [研究图谱](https://joker-luo-aires.github.io/agent-atlas/#map) · [论文雷达](https://joker-luo-aires.github.io/agent-atlas/#radar) · [阅读路线](https://joker-luo-aires.github.io/agent-atlas/#paths) · [我的书架](https://joker-luo-aires.github.io/agent-atlas/#shelf)
 
-面向工程应用与通用智能体研究的开放论文索引。可以从一条阅读路线开始，也可以直接检索论文，查看中文导读、原文链接和 BibTeX。
+这是一个面向工程应用与通用智能体研究的开放论文索引，提供中文导读、检索、研究图谱和原文入口。只保存论文信息、导读和链接，不托管论文 PDF。
 
-## 浏览与使用
+## 如何开始
 
-- 按 `/` 聚焦搜索框。空格连接的检索词需同时匹配，例如 `CFD 多智能体`、`有限元 反馈`。支持中英文题名、作者、年份、技术标签、导读、DOI 和 arXiv 编号。站内索引不含论文全文。
-- 按方向、年份、类型和技术标签筛选。点击论文标题查看详细资料，使用“复制链接”分享，也可以复制简版 BibTeX。正式引用时请对照出版页补全卷期、页码等字段。
-- 初次阅读可从[智能体基础](https://joker-luo-aires.github.io/agent-atlas/#paths?route=general)、[设计优化](https://joker-luo-aires.github.io/agent-atlas/#paths?route=design)或[建模与仿真](https://joker-luo-aires.github.io/agent-atlas/#paths?route=sim)开始。
-- 书架支持待读、在读、已读、已复现。网站内容和仓库完全公开。每位访客的收藏、阅读进度和待收录清单仅保存在当前浏览器。可复制书架链接，在另一台设备确认合并。链接中包含论文标识与进度，分享给他人时对方也能看到这些信息。
+- 想先了解一个方向，可以从[设计优化](https://joker-luo-aires.github.io/agent-atlas/#paths?route=design)、[建模与仿真](https://joker-luo-aires.github.io/agent-atlas/#paths?route=sim)或[智能体基础](https://joker-luo-aires.github.io/agent-atlas/#paths?route=general)的阅读路线开始。
+- 想找具体论文，按 `/` 聚焦搜索框。用空格连接检索词可以同时匹配，例如 `CFD 多智能体`。支持中英文题名、作者、出版来源、导读、技术标签、DOI 和 arXiv 编号。点标题查看详情，可复制链接和简版 BibTeX。正式引用前请核对出版页的卷期、页码与作者拼写。
+- 想追踪高水平期刊和会议，可以打开[中科院一区或 CCF A](https://joker-luo-aires.github.io/agent-atlas/#library?rank=elite)，再叠加方向、论文类型和年份。选择[期刊](https://joker-luo-aires.github.io/agent-atlas/#library?pub=journal)或[会议](https://joker-luo-aires.github.io/agent-atlas/#library?pub=conference)可以单独浏览。手机端在「筛选」中选择。
 
-## 收录与证据
+## 研究图谱
 
-首批于 2026-12-20 整理。围绕工程设计与优化、CAD / CAE / CFD、工业数据与决策、自主科研、其他工程应用、通用智能体六个方向，从 arXiv、OpenAlex 和 Crossref 检索，按工程相关性、方法代表性、评测价值和可核查性选取 122 篇，含 11 篇综述。选集不代表文献的穷尽统计或质量排名。部分相关文章以方法基础或对照基线收录。
+[领域关联](https://joker-luo-aires.github.io/agent-atlas/#map)来自每篇论文的主方向和技术标签。可以先选[建模与仿真](https://joker-luo-aires.github.io/agent-atlas/#map?node=sim)，再选「有限元」。也可以只选一个标签，比较它在不同工程领域的使用情况。线宽反映同时符合方向和标签的论文数。每篇有一个主方向，可以有多个标签，标签数不宜相加。图中优先展示代表标签，其他标签可从下拉菜单选取。
 
-| 整理深度 | 首批数量 | 内容 |
+[论文引用](https://joker-luo-aires.github.io/agent-atlas/#map?graph=cite&focus=mech)以单篇论文为中心。点相邻标题可把它切换为中心，点「依据」可核对来源和参考文献位置。箭头从引用方指向被引方。数据来自 Crossref 的 reference 字段和 arXiv HTML 参考文献表，按 DOI、arXiv 编号或规范化题名与库内论文匹配。引用到预印本的关系可能合并到正式版的同一条目。文献版本更新、元数据缺失和标题变化可能造成遗漏或误配。
+
+当前匹配到 **842 条库内引用，涉及 160 篇论文**。没有连线只表示尚未匹配，不能据此推断一篇论文的全网被引次数。领域连线只表示主题关联。
+
+## 收录与标注
+
+2026-12-20 的正式库有 184 篇，含 23 篇综述。六个方向覆盖工程设计与优化、CAD / CAE / CFD、工业数据与决策、自主科研、其他工程应用和通用智能体。选集依据工程相关性、方法代表性、评测价值和可核查性整理，也收录部分方法基础与对照基线。
+
+| 整理深度 | 篇数 | 内容 |
 | --- | ---: | --- |
-| 普通收录 | 94 | 题录、中文译题、简要导读、技术标签和原文入口 |
-| 重要解读 | 22 | 增加方法、证据与阅读注意事项 |
-| 核心精读 | 6 | 增加研究问题、技术步骤、关键实验、结论边界与原文定位 |
+| 普通收录 | 151 | 题录、中文译题、简要导读、技术标签和原文入口 |
+| 重要解读 | 27 | 增加方法、证据和阅读注意事项 |
+| 核心精读 | 6 | 增加研究问题、技术步骤、关键实验、结论边界和原文定位 |
 
-中文内容由 AI 辅助整理。核心精读核对公开全文，其余导读可依据题录与摘要整理。实验数据来自原作者报告，未在本站复现。复核建议和迁移思路属于编辑分析。本文库仅保存元数据、导读和链接，不托管 PDF。论文及其内容权利归原作者与出版方。
+检索来源包括 arXiv、OpenAlex、Crossref、出版商和会议官方论文页。中文内容由 AI 辅助整理。核心精读核对公开全文，其余导读可依据题录与摘要整理。实验数据来自原作者报告，本站未复现。复核建议和迁移思路属于编辑分析。论文及其内容权利归原作者与出版方。
 
-记录优先合并已核对的期刊版与预印本。日期取所列来源的出版日期或 arXiv 首次提交日期，保留来源提供的精度。仅标记 arXiv 的记录不表示已经同行评审，也不能据此断言没有正式发表。首页的更新日期为雷达最近一次成功获取候选数据的日期。
+58 篇为期刊论文，63 篇为会议论文，17 篇为专题轨道或其他论文集，46 篇暂按预印本或开放稿列出。已核实的正式版本与预印本尽量合并，保留现有标识和各版本入口。日期按来源精度展示。仅列出预印本的条目仍有可能存在后续发表版本。
+
+- **中科院 2025 年 3 月升级版大类分区**按刊名和 ISSN 匹配，对照 [ShowJCR 的分区表快照](https://github.com/hitfyd/ShowJCR/tree/4687a8f608f20aaf004299992f5d347dba009361/中科院分区表及JCR原始数据文件) 与 JustScience 对应年份记录。各期刊可从论文详情查看记录。一区 44 篇、二区 9 篇、三区 2 篇、四区 2 篇。Top 标识、SCIE 收录与大类分区分别展示，ESCI 期刊单独标明。此处没有采用 JCR 四分位。
+- **CCF 分级**采用上述 ShowJCR 快照的 `CCF2026-UTF8.csv` 匹配会议和期刊。A 类 55 篇、B 类 9 篇、C 类 6 篇。Findings、Workshop、专题轨道和未核实主会资格的记录不套用主会等级。正式认定请核对 [CCF 官方目录](https://www.ccf.org.cn/Academic_Evaluation/By_category/)。
+- 两套标注可同时存在，一区或 CCF A 去重后共 95 篇。未能核实的来源不推测等级。分区与等级用于筛选发表渠道，单篇论文仍需评估证据质量和适用条件。
+
+## 书架与跨设备同步
+
+默认情况下，访客的收藏、待读、在读、已读、已复现状态和待收录清单保存在当前浏览器。复制书架链接会把标识与进度放入链接，接收者可以选择合并。
+
+[公开书架](https://github.com/Joker-Luo-Aires/agent-atlas/blob/bookshelf/shelf.json)保存在本站同一仓库的 `bookshelf` 分支。所有人都能看到论文编号、进度和更新时间，包括 Git 历史中的旧记录和删除痕迹。待收录清单不参与同步。
+
+1. 只读设备可在「我的书架」点击「合并公开书架」，也可以勾选自动读取。此操作不会上传本机书架。
+2. 仓库所有者可以点击「连接 GitHub」，在 GitHub 创建短有效期的细粒度个人访问令牌。只选 `Joker-Luo-Aires/agent-atlas`，仅授予 `Contents` 读写权限和默认的 Metadata 读取权限。GitHub 的 Contents 写权限覆盖整个仓库，请妥善保管。
+3. 仅在可信设备的[正式站点](https://joker-luo-aires.github.io/agent-atlas/#shelf)输入令牌。令牌只保留在当前页面内存中，仅发送给 GitHub API。刷新、关页或断开后写入需重新授权。不要把令牌提交到仓库、贴进聊天或书架链接。可在 [GitHub 设置](https://github.com/settings/personal-access-tokens)撤销。
+4. 连接时合并本机记录，之后每次修改自动写入，窗口获得焦点和定时检查时拉取更新。离开前可点「立即同步」并确认成功。每篇论文按最近修改时间合并，请保持设备时钟准确。删除操作保留空状态以防旧收藏重新出现。发生并发写入冲突时重新读取最新文件再合并。网络失败时保留本机记录，可在恢复后重试。
 
 ## 每日追踪
 
-GitHub Actions 每日 UTC 05:23（北京时间 13:23）计划运行，平台可能排队或延迟。可在 [Actions](https://github.com/Joker-Luo-Aires/agent-atlas/actions/workflows/publish.yml) 中手动运行。查询分为 arXiv 与 Crossref 各三组，按标题识别研究主题，回看近 10 天，按日期和方向限量，保留近 30 天的候选。按 DOI、arXiv 编号和规范化标题去重。不同题名的版本仍需复核。标题匹配可能漏收或误收，周末可能没有新增预印本。
+GitHub Actions 计划于每天 UTC 05:23（北京时间 13:23）运行，平台可能排队或延迟。也可在 [Actions](https://github.com/Joker-Luo-Aires/agent-atlas/actions/workflows/publish.yml) 中手动运行。首页日期取雷达最近一次获取候选数据的日期。
 
-部分查询中断时显示实际完成数，全部失败时终止更新并保留原站。定时更新只写入 `docs/data/radar.json`。正式库和候选列表分开维护。选中候选后，在收录清单中指定整理深度，复制给 Codex。也可以把论文链接或 PDF 发给 Codex，核对出版信息、确认版本后再入库。
+目前包括 3 组 arXiv 查询、3 组 Crossref 期刊查询、1 组已标注中科院一区或二区的 SCIE 期刊定向检索、2 组 Crossref 会议论文集检索。回看近 10 天，按标题识别研究主题，按日期和方向限量，保留近 30 天候选。按 DOI、arXiv 编号、独立会议论文页和规范化题名去重。标题匹配可能漏收或误收，论文集候选的主会资格需人工核对。
+
+部分查询中断时显示实际完成数，全部失败时保留原站。定时更新只写入 `docs/data/radar.json`。正式库和候选分开维护。选中候选后，可在收录清单中指定整理深度，再复制给 Codex。也可以把论文链接或 PDF 发给 Codex，核对版本、整理内容后再入库。
 
 ## 维护
 
-- `docs/data/library.json` 是正式库，每篇使用稳定且唯一的 `id`。保持既有标识可避免读者的书架链接失效。
-- `scripts/radar.py` 实现候选追踪。复用前先在 Git 中同步最新雷达快照，避免覆盖定时提交。
-- `docs/app.js` 中的 `routes` 定义阅读路线，引用正式库标识。新增记录时请补齐中文导读、标签和来源；若候选已转正，同步移除对应候选。
-- 使用 Python 3.10+ 标准库和现代浏览器即可预览，前端不需要打包。推送到 main 后，工作流校验数据并只发布 `docs` 文件夹。
+- `docs/data/library.json` 存放正式库。请保持 `id` 唯一且稳定，保留已合并条目的预印本入口和首次提交日期。候选转正时移除雷达中的重复项。
+- `docs/data/venues.json` 仅存放本站已核对的来源标注及其出处。新增期刊须核对 ISSN 和同一版大类分区。`docs/app.js` 中的 `routes` 定义阅读路线。
+- 领域图谱从正式库实时计算。`docs/data/citations.json` 以引用论文 ID 为键，每条记录包括被引论文 ID、数据源、匹配方式和参考文献键。使用 `python scripts/citations.py 论文ID` 追踪新增论文的参考文献，或用 `--all` 检查全库是否有新增关系。脚本只追加关系，需人工审查变更并移除误配或失效的边。
+- `scripts/radar.py` 负责发现新论文。手动更新前先同步远程快照，避免覆盖定时提交。推送到 main 后，工作流校验数据和脚本并只发布 `docs` 文件夹。书架写入不触发 Pages 重建。
+
+本地预览使用 Python 3.10+ 标准库和现代浏览器，前端无需打包。
 
 ```sh
 python scripts/check.py
 python -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-通过 [本地预览](http://127.0.0.1:8080) 打开。手动刷新候选可以运行 `python scripts/radar.py`。无需在仓库中放置 API 密钥或访问令牌。
+打开[本地预览](http://127.0.0.1:8080)。手动刷新候选可运行 `python scripts/radar.py`。
 
-图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页多智能体协作图为本站绘制的 SVG 示意图。
+图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页为本站绘制的多智能体协作示意图。

@@ -55,7 +55,8 @@
         ]
       ],
       "source": "预印本第 3、4 节，表 1–2，第 22、24、28 页及期刊版摘要"
-    }
+    },
+    "kind": "journal"
   },
   {
     "id": "react",
@@ -78,9 +79,9 @@
       "Karthik Narasimhan",
       "Yuan Cao"
     ],
-    "date": "2022-10-06",
+    "date": "2023",
     "arxiv": "2210.03629",
-    "venue": "arXiv",
+    "venue": "ICLR",
     "level": 3,
     "detail": {
       "question": "模型什么时候应该继续推理，什么时候应该去获取新证据？",
@@ -109,7 +110,70 @@
         ]
       ],
       "source": "原文第 2–4 节，表 1–4 与附录中的交互示例"
-    }
+    },
+    "first": "2022-10-06",
+    "edition": "https://iclr.cc/virtual/2023/poster/11003",
+    "kind": "conference"
+  },
+  {
+    "id": "idesign",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "概念设计",
+      "多智能体",
+      "人机协作"
+    ],
+    "zh": "在概念设计中组织多智能体协作",
+    "summary": "iDesignGPT 让多个智能体协助设计者澄清问题、收集信息和形成概念方案，并用用户研究评估体验。",
+    "level": 2,
+    "notes": [
+      "可以沿设计方法中的各个步骤观察大模型的职责。哪些地方需要收敛需求，哪些地方应该保留多个候选，决定了角色之间交换什么信息。",
+      "研究报告新手设计者的主观认知负担有所下降。工程应用还应另测约束满足率、方案多样性和交付物可制造性。"
+    ],
+    "title": "iDesignGPT enhances conceptual design via large language model agentic workflows",
+    "doi": "10.1038/s41467-026-68672-1",
+    "date": "2026-01-24",
+    "authors": [
+      "Songkai Liu",
+      "Yanqing Shen",
+      "Yilun Zhang",
+      "Zhangli Hou",
+      "Xin Wang",
+      "Jianxi Luo",
+      "Zhinan Zhang"
+    ],
+    "venue": "Nature Communications",
+    "kind": "journal"
+  },
+  {
+    "id": "cadreview",
+    "area": "sim",
+    "type": "综述",
+    "tags": [
+      "CAD",
+      "多模态",
+      "参数化建模"
+    ],
+    "zh": "大语言模型在计算机辅助设计中的应用综述",
+    "summary": "梳理 CAD 研究中的输入模态、模型选择、数据集来源及工业应用，提供面向建模任务的文献入口。",
+    "level": 2,
+    "notes": [
+      "建议先按输出表示整理各条路线。生成建模命令、写脚本和输出几何结果，对编辑、复用与约束验证的要求不同。",
+      "比较不同论文的几何得分时，要检查是否使用同一数据划分、尺度和装配体定义。单零件的重建效果无法单独说明装配体质量。"
+    ],
+    "title": "Large Language Models for Computer-Aided Design: A Survey",
+    "doi": "10.1145/3787499",
+    "date": "2026-02-11",
+    "authors": [
+      "Licheng Zhang",
+      "Bach Le",
+      "Naveed Akhtar",
+      "Siew-Kei Lam",
+      "Duc Ngo"
+    ],
+    "venue": "ACM Computing Surveys",
+    "kind": "journal"
   },
   {
     "id": "foam2",
@@ -162,7 +226,57 @@
         ]
       ],
       "source": "原文基准测试与消融实验，表 1–4、代表算例的定性比较"
-    }
+    },
+    "kind": "preprint"
+  },
+  {
+    "id": "gaia",
+    "area": "general",
+    "type": "基准",
+    "tags": [
+      "工具调用",
+      "多模态",
+      "评测"
+    ],
+    "zh": "通用人工智能助手的现实问题基准",
+    "summary": "GAIA 选取需要组合推理、检索、多模态理解和工具使用的问题，用可核对的答案评价通用助手。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2024/poster/18176",
+    "date": "2024",
+    "kind": "conference",
+    "title": "GAIA: a benchmark for General AI Assistants",
+    "authors": [
+      "Grégoire Mialon",
+      "Clémentine Fourrier",
+      "Thomas Wolf",
+      "Yann LeCun",
+      "Thomas Scialom"
+    ]
+  },
+  {
+    "id": "airfoilagent",
+    "area": "design",
+    "type": "应用",
+    "tags": [
+      "气动优化",
+      "翼型",
+      "多智能体"
+    ],
+    "zh": "用大语言模型智能体协同优化翼型",
+    "summary": "AirfoilAgent 围绕翼型的气动性能优化组织多智能体协作，适合与知识图谱驱动的翼型设计流程对读。",
+    "level": 1,
+    "title": "AirfoilAgent: Airfoil aerodynamics optimization design via large language model multi-agent collaborations",
+    "doi": "10.1016/j.aei.2025.104246",
+    "date": "2026-04",
+    "authors": [
+      "Yi Fan",
+      "Hao Zhan",
+      "Mingxuan Zhang",
+      "Baigang Mi"
+    ],
+    "venue": "Advanced Engineering Informatics",
+    "kind": "journal"
   },
   {
     "id": "scientist",
@@ -215,7 +329,8 @@
         ]
       ],
       "source": "原文第 3、5、6 节，表 3–5 与案例分析"
-    }
+    },
+    "kind": "preprint"
   },
   {
     "id": "tss",
@@ -270,7 +385,8 @@
         ]
       ],
       "source": "原文第 3 节、第 4.1 节，表 1 与图 3、5、6"
-    }
+    },
+    "kind": "preprint"
   },
   {
     "id": "cadfea",
@@ -323,102 +439,38 @@
         ]
       ],
       "source": "预印本第 2.2、6 节，表 1–4 与图 1"
-    }
+    },
+    "kind": "preprint"
   },
   {
-    "id": "autogen",
-    "area": "general",
-    "type": "系统",
-    "tags": [
-      "多智能体",
-      "人机协作",
-      "工具调用"
-    ],
-    "zh": "用多智能体对话组织复杂任务",
-    "summary": "把模型、工具执行器与人类参与者抽象为可通信的角色，组合出不同的协作流程。",
-    "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
-    "authors": [
-      "Qingyun Wu",
-      "Gagan Bansal",
-      "Jieyu Zhang",
-      "Yiran Wu",
-      "Beibin Li",
-      "Erkang Zhu",
-      "Li Jiang",
-      "Xiaoyun Zhang",
-      "Shaokun Zhang",
-      "Jiale Liu",
-      "Ahmed Hassan Awadallah",
-      "Ryen W White",
-      "Doug Burger",
-      "Chi Wang"
-    ],
-    "date": "2023-08-16",
-    "arxiv": "2308.08155",
-    "venue": "arXiv",
-    "notes": [
-      "把角色的回复逻辑和对话的调度逻辑分开看。对同一工程任务，可比较固定流水线、自由讨论和带审查节点的三种流程。",
-      "角色数量增加会同时改变上下文和调用预算。实验需保留单智能体使用相同工具、得到相同信息的对照。"
-    ],
-    "level": 2
-  },
-  {
-    "id": "metacfd",
+    "id": "cadcoder",
     "area": "sim",
     "type": "方法",
     "tags": [
-      "OpenFOAM",
-      "CFD",
-      "多智能体",
-      "检索增强"
-    ],
-    "zh": "利用多智能体自动搭建 OpenFOAM 算例",
-    "summary": "检索 OpenFOAM 教程，让不同角色拆解仿真任务、撰写配置并修复运行错误。",
-    "title": "MetaOpenFOAM: an LLM-based multi-agent framework for CFD",
-    "authors": [
-      "Yuxuan Chen",
-      "Xu Zhu",
-      "Hua Zhou",
-      "Zhuyin Ren"
-    ],
-    "date": "2024-07-31",
-    "arxiv": "2407.21320",
-    "venue": "arXiv",
-    "notes": [
-      "作者在八个任务上报告了按次统计的 85% 通过率。阅读时可将教程匹配、配置生成与日志纠错视为三个独立环节。",
-      "八个任务的难度分布会显著影响均值。与后来的百例测试比较前，需要核对算例重合度、重试次数和判定标准。"
-    ],
-    "level": 2
-  },
-  {
-    "id": "cadbench",
-    "area": "sim",
-    "type": "基准",
-    "tags": [
       "CAD",
-      "CAE",
-      "有限元",
-      "机械设计"
+      "代码生成",
+      "强化学习"
     ],
-    "zh": "机械零件端到端开发基准",
-    "summary": "在交互环境内提供渲染和求解工具，用隔离的验证器检查真实尺寸与未见载荷下的表现。",
-    "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
-    "authors": [
-      "Jiale Liu",
-      "Guanguan Ke",
-      "Shaokun Zhang",
-      "Xinchen Zhang",
-      "Huazheng Wang",
-      "Qingyun Wu"
-    ],
-    "date": "2026-12-03",
-    "arxiv": "2612.06015",
-    "venue": "arXiv",
+    "zh": "通过几何奖励训练文本到 CAD 的生成模型",
+    "summary": "以 CadQuery 脚本为生成目标，先做监督微调，再把几何结果用于强化学习。",
+    "level": 2,
     "notes": [
-      "任务把建模和验证放在同一条轨迹上。智能体可在过程中查看结果，但最终评分还会检查事先看不到的载荷。",
-      "可以仿照该协议，允许设计阶段观察标称工况，再用独立变工况或制造扰动检查鲁棒性。"
+      "代码能否运行和生成几何是否符合目标是两种训练信号。阅读时可以把每种奖励与它检查的几何属性对应起来。",
+      "几何重建适合检验部件外形。用于承载结构时，还要独立核对材料、载荷和强度等工程要求。"
     ],
-    "level": 2
+    "venue": "NeurIPS",
+    "edition": "https://neurips.cc/virtual/2025/poster/118098",
+    "date": "2025",
+    "kind": "conference",
+    "title": "CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward",
+    "authors": [
+      "Yandong Guan",
+      "Xilin Wang",
+      "XiMing Xing",
+      "Jing Zhang",
+      "Dong Xu",
+      "Qian Yu"
+    ]
   },
   {
     "id": "agent-survey",
@@ -457,7 +509,215 @@
       "第一次阅读可用四个模块画一张表，标记每个系统拥有哪些状态、谁生成下一步计划、谁执行动作，以及结果如何被记录。",
       "早期分类适合建立词汇体系。对于可以修改工具或跨任务保留技能的系统，还要单独记录学习发生在训练期还是运行期。"
     ],
-    "level": 2
+    "level": 2,
+    "kind": "journal"
+  },
+  {
+    "id": "agents",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "桌面操作",
+      "记忆",
+      "任务规划"
+    ],
+    "zh": "通过图形界面使用计算机的智能体",
+    "summary": "Agent S 从过去的操作经验中组织任务知识，通过界面观察和分层规划操作计算机。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2025/poster/28525",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Agent S: An Open Agentic Framework that Uses Computers Like a Human",
+    "authors": [
+      "Saaket Agashe",
+      "Jiuzhou Han",
+      "Shuyu Gan",
+      "Jiachen Yang",
+      "Ang Li",
+      "Xin Wang"
+    ]
+  },
+  {
+    "id": "microscopy",
+    "area": "science",
+    "type": "应用",
+    "tags": [
+      "自主实验",
+      "工具调用",
+      "评测"
+    ],
+    "zh": "评估大语言模型智能体自动操作原子力显微镜的能力",
+    "summary": "通过校准、特征识别和材料性质测量等任务，检验智能体与实验仪器交互时的可靠性。",
+    "level": 2,
+    "notes": [
+      "作者用 AILA 执行难度递增的显微镜工作。可按仪器校准、目标检测、性质测量三个层次，找出每一步需要什么外部证据。",
+      "真实仪器的风险和测量代价不同。将结果迁移到其他设备前，需要重建安全限制、人工接管和判废标准。"
+    ],
+    "title": "Evaluating large language model agents for automation of atomic force microscopy",
+    "doi": "10.1038/s41467-025-64105-7",
+    "date": "2025-10-14",
+    "authors": [
+      "Indrajeet Mandal",
+      "Jitendra Soni",
+      "Mohd Zaki",
+      "Morten M. Smedskjaer",
+      "Katrin Wondraczek",
+      "Lothar Wondraczek",
+      "Nitya Nand Gosvami",
+      "N. M. Anoop Krishnan"
+    ],
+    "venue": "Nature Communications",
+    "kind": "journal"
+  },
+  {
+    "id": "masfailure",
+    "area": "general",
+    "type": "基准",
+    "tags": [
+      "多智能体",
+      "错误恢复",
+      "轨迹分析"
+    ],
+    "zh": "多智能体语言模型系统为什么会失败",
+    "summary": "基于多个框架的标注执行轨迹整理系统失败模式，帮助定位任务定义、协作与验证方面的问题。",
+    "level": 2,
+    "notes": [
+      "论文从七种框架收集超过 1600 条标注轨迹。分析时可按任务开始前的规格、角色之间的沟通和最终验证这三个位置追查错误。",
+      "多个角色都报告同一错误时，应先定位首个错误动作。直接按报错消息计数容易将后续连锁反应重复统计。"
+    ],
+    "venue": "NeurIPS · Datasets & Benchmarks",
+    "edition": "https://neurips.cc/virtual/2025/poster/121528",
+    "date": "2025",
+    "kind": "track",
+    "title": "Why Do Multi-Agent LLM Systems Fail?",
+    "authors": [
+      "Mert Cemri",
+      "Melissa Z Pan",
+      "Shuyi Yang",
+      "Lakshya A Agrawal",
+      "Bhavya Chopra",
+      "Rishabh Tiwari",
+      "Kurt Keutzer",
+      "Aditya Parameswaran",
+      "Dan Klein",
+      "Kannan Ramchandran",
+      "Matei A Zaharia",
+      "Joseph Gonzalez",
+      "Ion Stoica"
+    ]
+  },
+  {
+    "id": "mech",
+    "area": "design",
+    "type": "应用",
+    "tags": [
+      "有限元",
+      "结构设计",
+      "迭代优化"
+    ],
+    "zh": "用大语言模型设计机械结构",
+    "summary": "让语言模型提出二维桁架方案，读取有限元计算结果，再修改结构。",
+    "title": "Large language model agent as a mechanical designer",
+    "authors": [
+      "Yayati Jadhav",
+      "Amir Barati Farimani"
+    ],
+    "date": "2026-02-11",
+    "arxiv": "2404.17525",
+    "venue": "Journal of Engineering Design",
+    "doi": "10.1080/09544828.2026.2624356",
+    "first": "2024-04-26",
+    "notes": [
+      "把一次修改拆成三个可复核的量，即杆件变化、载荷条件和分析结果。观察语言模型能否把结构性能的变化归因到具体的几何决策。",
+      "二维桁架的连接关系容易用文本表达。将方法推广到连续曲面前，需要重新评估几何编码精度及网格误差。"
+    ],
+    "level": 2,
+    "kind": "journal"
+  },
+  {
+    "id": "agentbench",
+    "area": "general",
+    "type": "基准",
+    "tags": [
+      "评测",
+      "环境交互",
+      "长程任务"
+    ],
+    "zh": "在多种交互环境中评测语言智能体",
+    "summary": "用多类环境测试连续决策，分析长程推理和指令遵循带来的失败。",
+    "title": "AgentBench: Evaluating LLMs as Agents",
+    "authors": [
+      "Xiao Liu",
+      "Hao Yu",
+      "Hanchen Zhang",
+      "Yifan Xu",
+      "Xuanyu Lei",
+      "Hanyu Lai",
+      "Yu Gu",
+      "Hangliang Ding",
+      "Kaiwen Men",
+      "Kejuan Yang",
+      "Shudan Zhang",
+      "Xiang Deng",
+      "Aohan Zeng",
+      "Zhengxiao Du",
+      "Chenhui Zhang",
+      "Sheng Shen",
+      "Tianjun Zhang",
+      "Yu Su",
+      "Huan Sun",
+      "Minlie Huang",
+      "Yuxiao Dong",
+      "Jie Tang"
+    ],
+    "date": "2024",
+    "arxiv": "2308.03688",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-08-07",
+    "edition": "https://iclr.cc/virtual/2024/poster/17388",
+    "kind": "conference"
+  },
+  {
+    "id": "autogen",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "多智能体",
+      "人机协作",
+      "工具调用"
+    ],
+    "zh": "用多智能体对话组织复杂任务",
+    "summary": "把模型、工具执行器与人类参与者抽象为可通信的角色，组合出不同的协作流程。",
+    "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversations",
+    "authors": [
+      "Qingyun Wu",
+      "Gagan Bansal",
+      "Jieyu Zhang",
+      "Yiran Wu",
+      "Beibin Li",
+      "Eric Zhu",
+      "Li Jiang",
+      "Xiaoyun Zhang",
+      "Shaokun Zhang",
+      "Jiale Liu",
+      "Ahmed H Awadallah",
+      "Ryen W White",
+      "Doug Burger",
+      "Chi Wang"
+    ],
+    "date": "2024",
+    "arxiv": "2308.08155",
+    "venue": "COLM",
+    "notes": [
+      "把角色的回复逻辑和对话的调度逻辑分开看。对同一工程任务，可比较固定流水线、自由讨论和带审查节点的三种流程。",
+      "角色数量增加会同时改变上下文和调用预算。实验需保留单智能体使用相同工具、得到相同信息的对照。"
+    ],
+    "level": 2,
+    "first": "2023-08-16",
+    "doi": "10.52202/087200-0266",
+    "kind": "conference"
   },
   {
     "id": "opengpt",
@@ -486,64 +746,8 @@
       "先从相近物理问题中检索配置，再对照执行反馈修复错误。可重点读湍流模型选择和边界条件如何被传递到输入文件。",
       "模板覆盖率会影响任务成功率。评测时可将几何相似、物理模型相似和两者都不同的算例分开统计。"
     ],
-    "level": 2
-  },
-  {
-    "id": "airfoil",
-    "area": "design",
-    "type": "应用",
-    "tags": [
-      "知识图谱",
-      "多智能体",
-      "翼型",
-      "气动优化"
-    ],
-    "zh": "用设计知识和评审知识指导翼型优化",
-    "summary": "以 NACA 四位数翼型为例，用两套知识图谱分别支持设计与评审，在人工确认后进一步优化升阻比。",
-    "title": "Toward Autonomous Engineering Design: A Knowledge-Guided Multi-Agent Framework",
-    "authors": [
-      "Varun Kumar",
-      "George Em Karniadakis"
-    ],
-    "date": "2025-11-05",
-    "arxiv": "2511.03179",
-    "venue": "arXiv",
-    "notes": [
-      "设计智能体提出翼型，系统工程智能体依据需求返回定性和定量反馈。可沿每次修改追查它来自文献知识还是计算结果。",
-      "复现时可以固定计算次数，分别移除设计图谱和评审图谱，并记录人工确认次数，隔离额外信息带来的收益。"
-    ],
-    "level": 2
-  },
-  {
-    "id": "scientist2",
-    "area": "science",
-    "type": "系统",
-    "tags": [
-      "自主科研",
-      "树搜索",
-      "多模态"
-    ],
-    "zh": "用智能体树搜索扩展自动科研流程",
-    "summary": "用树搜索探索实验分支，通过视觉反馈修订图表，并报告真实研讨会投稿评审经历。",
-    "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
-    "authors": [
-      "Yutaro Yamada",
-      "Robert Tjarko Lange",
-      "Cong Lu",
-      "Shengran Hu",
-      "Chris Lu",
-      "Jakob Foerster",
-      "Jeff Clune",
-      "David Ha"
-    ],
-    "date": "2025-04-10",
-    "arxiv": "2504.08066",
-    "venue": "arXiv",
-    "notes": [
-      "与第一版对照时，重点看谁决定继续调参、换方法或停止，以及图表反馈如何影响稿件修改。",
-      "作者报告向 ICLR 研讨会提交了三篇自动生成的稿件。这个样本适合研究单次流程，无法稳定估算同行评审通过率。"
-    ],
-    "level": 2
+    "level": 2,
+    "kind": "journal"
   },
   {
     "id": "toolformer",
@@ -559,145 +763,26 @@
     "authors": [
       "Timo Schick",
       "Jane Dwivedi-Yu",
-      "Roberto Dessì",
+      "Roberto Dessi",
       "Roberta Raileanu",
       "Maria Lomeli",
+      "Eric Hambro",
       "Luke Zettlemoyer",
       "Nicola Cancedda",
       "Thomas Scialom"
     ],
-    "date": "2023-02-09",
+    "date": "2023",
     "arxiv": "2302.04761",
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "notes": [
       "重点读插入调用、执行和过滤三个步骤。外部结果提供训练信号，使模型学习工具类型、时机和参数。",
       "预测损失改善与工程任务成功是不同目标。对于昂贵求解器，还要纳入调用费用、超时与失败概率。"
     ],
-    "level": 2
-  },
-  {
-    "id": "auto-manuf",
-    "area": "other",
-    "type": "系统",
-    "tags": [
-      "智能制造",
-      "多智能体",
-      "人机协作"
-    ],
-    "zh": "用大语言模型增强多智能体制造系统",
-    "summary": "将自然语言指令与制造资源协同联系起来，研究系统如何适应动态生产任务。",
-    "title": "Large Language Model-Enabled Multi-Agent Manufacturing Systems",
-    "authors": [
-      "Jonghan Lim",
-      "Birgit Vogel-Heuser",
-      "Ilya Kovalenko"
-    ],
-    "date": "2024-06-04",
-    "arxiv": "2406.01893",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "datainter",
-    "area": "industry",
-    "type": "方法",
-    "tags": [
-      "数据分析",
-      "代码生成",
-      "任务规划"
-    ],
-    "zh": "把数据分析任务组织成可执行的计算图",
-    "summary": "动态拆分分析问题，生成可执行节点，并在中间结果变化时调整任务图。",
-    "title": "Data Interpreter: An LLM Agent For Data Science",
-    "authors": [
-      "Sirui Hong",
-      "Yizhang Lin",
-      "Bang Liu",
-      "Bangbang Liu",
-      "Binhao Wu",
-      "Ceyao Zhang",
-      "Chenxing Wei",
-      "Danyang Li",
-      "Jiaqi Chen",
-      "Jiayi Zhang",
-      "Jinlin Wang",
-      "Li Zhang",
-      "Lingyao Zhang",
-      "Min Yang",
-      "Mingchen Zhuge",
-      "Taicheng Guo",
-      "Tuo Zhou",
-      "Wei Tao",
-      "Xiangru Tang",
-      "Xiangtao Lu",
-      "Xiawu Zheng",
-      "Xinbing Liang",
-      "Yaying Fei",
-      "Yuheng Cheng",
-      "Zhibin Gou",
-      "Zongze Xu",
-      "Chenglin Wu"
-    ],
-    "date": "2024-02-28",
-    "arxiv": "2402.18679",
-    "venue": "arXiv",
-    "notes": [
-      "把数据读取、清洗、分析、绘图写成有依赖关系的节点。某一步失败时，可以沿依赖关系确定哪些结果需要重新计算。",
-      "代码运行成功只能检验可执行性。用于工业数据时还应独立核对量纲、工况分组和时间对齐。"
-    ],
-    "level": 2
-  },
-  {
-    "id": "paperqa",
-    "area": "science",
-    "type": "方法",
-    "tags": [
-      "文献检索",
-      "检索增强",
-      "引用"
-    ],
-    "zh": "用可追溯的文献证据回答研究问题",
-    "summary": "检索与问题相关的论文片段，筛选证据后生成带有出处的回答。",
-    "title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
-    "authors": [
-      "Jakub Lála",
-      "Odhran O'Donoghue",
-      "Aleksandar Shtedritski",
-      "Sam Cox",
-      "Samuel G. Rodriques",
-      "Andrew D. White"
-    ],
-    "date": "2023-12-08",
-    "arxiv": "2312.07559",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "mech",
-    "area": "design",
-    "type": "应用",
-    "tags": [
-      "有限元",
-      "结构设计",
-      "迭代优化"
-    ],
-    "zh": "用大语言模型设计机械结构",
-    "summary": "让语言模型提出二维桁架方案，读取有限元计算结果，再修改结构。",
-    "title": "Large language model agent as a mechanical designer",
-    "authors": [
-      "Yayati Jadhav",
-      "Amir Barati Farimani"
-    ],
-    "date": "2026-02-11",
-    "arxiv": "2404.17525",
-    "venue": "Journal of Engineering Design",
-    "doi": "10.1080/09544828.2026.2624356",
-    "first": "2024-04-26",
-    "notes": [
-      "把一次修改拆成三个可复核的量，即杆件变化、载荷条件和分析结果。观察语言模型能否把结构性能的变化归因到具体的几何决策。",
-      "二维桁架的连接关系容易用文本表达。将方法推广到连续曲面前，需要重新评估几何编码精度及网格误差。"
-    ],
-    "level": 2
+    "level": 2,
+    "first": "2023-02-09",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/d842425e4bf79ba039352da0f658a906-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/075280-2997"
   },
   {
     "id": "faultreview",
@@ -724,34 +809,8 @@
       "先按输入划分研究，原始信号、专家提取特征和检修文档分别要求怎样的模型。再看推理层何时需要调用外部工具。",
       "横向比较要核对数据是否来自同一设备、相同工况和相同故障标签体系。随机切窗容易高估跨设备泛化能力。"
     ],
-    "level": 2
-  },
-  {
-    "id": "gap",
-    "area": "science",
-    "type": "综述",
-    "tags": [
-      "自主科研",
-      "可复现性",
-      "评测"
-    ],
-    "zh": "自主科研系统的验证缺口",
-    "summary": "检查公开产物、人工介入、结果挑选与新颖性核验，区分代码可用和结论可验证。",
-    "title": "Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap",
-    "authors": [
-      "Tianyu Ding",
-      "Aditya Nannapaneni",
-      "Bingfan Liu",
-      "Ling Zhang"
-    ],
-    "date": "2026-06-29",
-    "arxiv": "2608.05179",
-    "venue": "arXiv",
-    "notes": [
-      "可以用论文中的审查维度检查科研助手，从可运行代码一路追踪到产生图表的配置、数据、执行记录及选择标准。",
-      "复现实验和支持论文全部主张的证据范围不同。读开放式发现工作时，应寻找未被选中的实验和失败轨迹。"
-    ],
-    "level": 2
+    "level": 2,
+    "kind": "journal"
   },
   {
     "id": "caragents",
@@ -774,46 +833,17 @@
       "Angela Dai",
       "Faez Ahmed"
     ],
-    "date": "2025-03-30",
+    "date": "2025-10-27",
     "arxiv": "2503.23315",
-    "venue": "arXiv",
-    "doi": "10.1115/DETC2025-169682",
+    "venue": "ASME IDETC · DAC",
+    "doi": "10.1115/detc2025-169682",
     "notes": [
       "汽车的风格需要人来判断，气动阻力则要经过数值计算。沿着文中的设计流程，可以逐项标出人和智能体分别做了哪些决定。",
       "比较代理模型和高保真计算的输入条件。若两者适用的几何分布不同，推理加速比不能直接换算成设计周期的缩短比例。"
     ],
-    "level": 2
-  },
-  {
-    "id": "physdesign",
-    "area": "design",
-    "type": "基准",
-    "tags": [
-      "物理验证",
-      "评测",
-      "仿真预算"
-    ],
-    "zh": "有限仿真预算下的物理工程设计评测",
-    "summary": "要求智能体在时间和仿真次数受限时交付设计，再独立检验物理可行性和性能。",
-    "title": "PhysDesignBench: Can AI Agents Perform Real-World Physics Engineering Design?",
-    "authors": [
-      "Ali Momeni",
-      "Babak Rahmani",
-      "Jiahui Wang",
-      "Amir Jafargholi",
-      "David Norris",
-      "Matthias Bethge",
-      "Nader Engheta",
-      "Romain Fleury"
-    ],
-    "date": "2026-11-29",
-    "arxiv": "2611.40007",
-    "venue": "arXiv",
-    "notes": [
-      "完成脚本、获得收敛解、超过基准性能是三个不同的里程碑。该基准用独立评估把注意力放到最终设计上。",
-      "复用这套思路时，可同时报告每轮真实求解次数和最佳可行解。应说明失败求解与并行试验如何计入预算。"
-    ],
-    "level": 2
+    "level": 2,
+    "first": "2025-03-30",
+    "kind": "conference"
   },
   {
     "id": "opro",
@@ -831,99 +861,21 @@
       "Xuezhi Wang",
       "Yifeng Lu",
       "Hanxiao Liu",
-      "Quoc V. Le",
+      "Quoc V Le",
       "Denny Zhou",
       "Xinyun Chen"
     ],
-    "date": "2023-09-07",
+    "date": "2024",
     "arxiv": "2309.03409",
-    "venue": "arXiv",
+    "venue": "ICLR",
     "notes": [
       "把历史解视为优化状态，目标函数提供标量反馈。提示中的历史长度、排序和采样温度都可能改变探索力度。",
       "用于昂贵仿真时，应与随机搜索和贝叶斯优化共享初始样本及查询预算。提示优化的收益需要在工程变量上重新验证。"
     ],
-    "level": 2
-  },
-  {
-    "id": "aicfd",
-    "area": "sim",
-    "type": "系统",
-    "tags": [
-      "OpenFOAM",
-      "CFD",
-      "物理验证",
-      "自主科研"
-    ],
-    "zh": "将物理校验引入开放式流体研究",
-    "summary": "从固定求解器的参数试验扩展到局部模型编译与假设搜索，引入视觉语言模型检查物理结果。",
-    "title": "AI CFD Scientist: Toward Open-Ended Computational Fluid Dynamics Discovery with Physics-Aware AI Agents",
-    "authors": [
-      "Nithin Somasekharan",
-      "Rabi Pathak",
-      "Manushri Dhanakoti",
-      "Tingwen Zhang",
-      "Ling Yue",
-      "Andy Zhu",
-      "Shaowu Pan"
-    ],
-    "date": "2026-05-07",
-    "arxiv": "2605.06607",
-    "venue": "arXiv",
-    "notes": [
-      "沿着固定求解器、编译新模型、开放假设三个阶段，观察可修改的对象怎样从参数扩大到方程实现。",
-      "视觉检查可能发现明显异常，但需要守恒残差、网格独立性或参考解来支持精度结论。"
-    ],
-    "level": 2
-  },
-  {
-    "id": "harness",
-    "area": "sim",
-    "type": "基准",
-    "tags": [
-      "CAE",
-      "OpenFOAM",
-      "消融实验",
-      "有限元"
-    ],
-    "zh": "通用智能体还需要多少仿真专用组件",
-    "summary": "固定可用信息与修复预算，比较单智能体、专用多智能体、执行反馈和教程检索。",
-    "title": "What Do CAE Simulation Agents Really Need Beyond a Generic Harness?",
-    "authors": [
-      "Jiasheng Shi",
-      "Tianhan Zhang"
-    ],
-    "date": "2026-09-03",
-    "arxiv": "2609.03718",
-    "venue": "arXiv",
-    "notes": [
-      "论文在 FoamBench 上报告，加入执行反馈修复后通过率从 71.8% 提升到 96.4%。加入教程的另一组对照从 80.9% 提升到 96.4%，两项增益不能相加。",
-      "这为工程多智能体评测提供了强基线。对新求解器，应再次控制工具、上下文和重试次数，再检验分工本身的效果。"
-    ],
-    "level": 2
-  },
-  {
-    "id": "specialist",
-    "area": "industry",
-    "type": "基准",
-    "tags": [
-      "故障诊断",
-      "工具调用",
-      "可靠性"
-    ],
-    "zh": "接入专业诊断模型后，决策一定会更好吗",
-    "summary": "将语言模型、专用诊断器和两者的组合放在同一批样本上评估，追查正确建议为何被放弃。",
-    "title": "When LLMs Sit Above Diagnostic Tools: Unrealized Complementarity in Industrial Fault Diagnosis",
-    "authors": [
-      "Donghwan Kim"
-    ],
-    "date": "2026-10-04",
-    "arxiv": "2610.05031",
-    "venue": "arXiv",
-    "notes": [
-      "在 Tennessee Eastman 确认集上，作者报告语言模型单独使用时准确率为 64.67%，整合专用模型后为 77.43%，专用模型单独使用达到 83.33%。",
-      "评估集成系统需要保留最强单独组件作为基线，并分别统计采纳错误建议、丢弃正确建议的次数。其他设备上的差距需要单独测量。"
-    ],
-    "level": 2
+    "level": 2,
+    "first": "2023-09-07",
+    "edition": "https://iclr.cc/virtual/2024/poster/19209",
+    "kind": "conference"
   },
   {
     "id": "funsearch",
@@ -958,7 +910,8 @@
       "FunSearch 把开放式猜想转成有明确评分规则的程序搜索。评价器固定，候选函数可以变化，程序库保留多种有潜力的解。",
       "迁移到工程任务的首要问题是如何设计既便宜又可信的评分器。使用代理模型时应留出独立求解预算复核候选。"
     ],
-    "level": 2
+    "level": 2,
+    "kind": "journal"
   },
   {
     "id": "reflexion",
@@ -971,23 +924,379 @@
     ],
     "zh": "用语言反馈改进下一次尝试",
     "summary": "把失败原因写成可检索的经验，在后续试验中调整策略，无需逐轮更新模型权重。",
-    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "title": "Reflexion: language agents with verbal reinforcement learning",
     "authors": [
       "Noah Shinn",
       "Federico Cassano",
-      "Edward Berman",
       "Ashwin Gopinath",
       "Karthik Narasimhan",
       "Shunyu Yao"
     ],
-    "date": "2023-03-20",
+    "date": "2023",
     "arxiv": "2303.11366",
-    "venue": "arXiv",
+    "venue": "NeurIPS",
     "notes": [
       "对比执行者、评估者和反思模块各自看到的信息。反馈可能来自环境，也可能来自模型生成的解释，两者的可信度不同。",
       "引入反思常伴随额外尝试。公平比较应固定总执行次数，并测试错误反思会不会持续误导后续尝试。"
     ],
-    "level": 2
+    "level": 2,
+    "first": "2023-03-20",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/075280-0377"
+  },
+  {
+    "id": "plc",
+    "area": "other",
+    "type": "系统",
+    "tags": [
+      "工业控制",
+      "PLC",
+      "形式化验证",
+      "代码生成"
+    ],
+    "zh": "可编程控制器代码生成与验证",
+    "summary": "把自然语言需求、形式化规格与参考 PLC 程序关联起来，构建带验证反馈的生成流程。",
+    "title": "Agents4PLC: Automating Closed-Loop PLC Code Generation and Verification in Industrial Control Systems Using LLM-Based Agents",
+    "authors": [
+      "Zihan Liu",
+      "Ruinan Zeng",
+      "Dongxia Wang",
+      "Gengyun Peng",
+      "Xiaoxia Liu",
+      "Qiang Liu",
+      "Peiyu Liu",
+      "Wenhai Wang",
+      "Jingyi Wang"
+    ],
+    "date": "2026-05",
+    "arxiv": "2410.14209",
+    "venue": "IEEE Transactions on Software Engineering",
+    "notes": [
+      "代码可编译、满足形式化规格、吻合现场工艺分别需要不同证据。可沿基准构造过程检查自然语言是如何进入规格的。",
+      "形式验证对已有规格负责，现场遗漏的互锁条件需要单独的需求评审和设备级测试。"
+    ],
+    "level": 2,
+    "first": "2024-10-18",
+    "doi": "10.1109/tse.2026.3667895",
+    "kind": "journal"
+  },
+  {
+    "id": "metacfd",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "OpenFOAM",
+      "CFD",
+      "多智能体",
+      "检索增强"
+    ],
+    "zh": "利用多智能体自动搭建 OpenFOAM 算例",
+    "summary": "检索 OpenFOAM 教程，让不同角色拆解仿真任务、撰写配置并修复运行错误。",
+    "title": "MetaOpenFOAM: an LLM-based multi-agent framework for CFD",
+    "authors": [
+      "Yuxuan Chen",
+      "Xu Zhu",
+      "Hua Zhou",
+      "Zhuyin Ren"
+    ],
+    "date": "2024-07-31",
+    "arxiv": "2407.21320",
+    "venue": "arXiv",
+    "notes": [
+      "作者在八个任务上报告了按次统计的 85% 通过率。阅读时可将教程匹配、配置生成与日志纠错视为三个独立环节。",
+      "八个任务的难度分布会显著影响均值。与后来的百例测试比较前，需要核对算例重合度、重试次数和判定标准。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "cadbench",
+    "area": "sim",
+    "type": "基准",
+    "tags": [
+      "CAD",
+      "CAE",
+      "有限元",
+      "机械设计"
+    ],
+    "zh": "机械零件端到端开发基准",
+    "summary": "在交互环境内提供渲染和求解工具，用隔离的验证器检查真实尺寸与未见载荷下的表现。",
+    "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+    "authors": [
+      "Jiale Liu",
+      "Guanguan Ke",
+      "Shaokun Zhang",
+      "Xinchen Zhang",
+      "Huazheng Wang",
+      "Qingyun Wu"
+    ],
+    "date": "2026-12-03",
+    "arxiv": "2612.06015",
+    "venue": "arXiv",
+    "notes": [
+      "任务把建模和验证放在同一条轨迹上。智能体可在过程中查看结果，但最终评分还会检查事先看不到的载荷。",
+      "可以仿照该协议，允许设计阶段观察标称工况，再用独立变工况或制造扰动检查鲁棒性。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "airfoil",
+    "area": "design",
+    "type": "应用",
+    "tags": [
+      "知识图谱",
+      "多智能体",
+      "翼型",
+      "气动优化"
+    ],
+    "zh": "用设计知识和评审知识指导翼型优化",
+    "summary": "以 NACA 四位数翼型为例，用两套知识图谱分别支持设计与评审，在人工确认后进一步优化升阻比。",
+    "title": "Toward Autonomous Engineering Design: A Knowledge-Guided Multi-Agent Framework",
+    "authors": [
+      "Varun Kumar",
+      "George Em Karniadakis"
+    ],
+    "date": "2025-11-05",
+    "arxiv": "2511.03179",
+    "venue": "arXiv",
+    "notes": [
+      "设计智能体提出翼型，系统工程智能体依据需求返回定性和定量反馈。可沿每次修改追查它来自文献知识还是计算结果。",
+      "复现时可以固定计算次数，分别移除设计图谱和评审图谱，并记录人工确认次数，隔离额外信息带来的收益。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "scientist2",
+    "area": "science",
+    "type": "系统",
+    "tags": [
+      "自主科研",
+      "树搜索",
+      "多模态"
+    ],
+    "zh": "用智能体树搜索扩展自动科研流程",
+    "summary": "用树搜索探索实验分支，通过视觉反馈修订图表，并报告真实研讨会投稿评审经历。",
+    "title": "The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+    "authors": [
+      "Yutaro Yamada",
+      "Robert Tjarko Lange",
+      "Cong Lu",
+      "Shengran Hu",
+      "Chris Lu",
+      "Jakob Foerster",
+      "Jeff Clune",
+      "David Ha"
+    ],
+    "date": "2025-04-10",
+    "arxiv": "2504.08066",
+    "venue": "arXiv",
+    "notes": [
+      "与第一版对照时，重点看谁决定继续调参、换方法或停止，以及图表反馈如何影响稿件修改。",
+      "作者报告向 ICLR 研讨会提交了三篇自动生成的稿件。这个样本适合研究单次流程，无法稳定估算同行评审通过率。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "datainter",
+    "area": "industry",
+    "type": "方法",
+    "tags": [
+      "数据分析",
+      "代码生成",
+      "任务规划"
+    ],
+    "zh": "把数据分析任务组织成可执行的计算图",
+    "summary": "动态拆分分析问题，生成可执行节点，并在中间结果变化时调整任务图。",
+    "title": "Data Interpreter: An LLM Agent for Data Science",
+    "authors": [
+      "Sirui Hong",
+      "Yizhang Lin",
+      "Bang Liu",
+      "Bangbang Liu",
+      "Binhao Wu",
+      "Ceyao Zhang",
+      "Danyang Li",
+      "Jiaqi Chen",
+      "Jiayi Zhang",
+      "Jinlin Wang",
+      "Li Zhang",
+      "Lingyao Zhang",
+      "Min Yang",
+      "Mingchen Zhuge",
+      "Taicheng Guo",
+      "Tuo Zhou",
+      "Wei Tao",
+      "Robert Tang",
+      "Xiangtao Lu",
+      "Xiawu Zheng",
+      "Xinbing Liang",
+      "Yaying Fei",
+      "Yuheng Cheng",
+      "Yongxin Ni",
+      "Zhibin Gou",
+      "Zongze Xu",
+      "Yuyu Luo",
+      "Chenglin Wu"
+    ],
+    "date": "2025",
+    "arxiv": "2402.18679",
+    "venue": "Findings of ACL",
+    "notes": [
+      "把数据读取、清洗、分析、绘图写成有依赖关系的节点。某一步失败时，可以沿依赖关系确定哪些结果需要重新计算。",
+      "代码运行成功只能检验可执行性。用于工业数据时还应独立核对量纲、工况分组和时间对齐。"
+    ],
+    "level": 2,
+    "first": "2024-02-28",
+    "doi": "10.18653/v1/2025.findings-acl.1016",
+    "kind": "track"
+  },
+  {
+    "id": "gap",
+    "area": "science",
+    "type": "综述",
+    "tags": [
+      "自主科研",
+      "可复现性",
+      "评测"
+    ],
+    "zh": "自主科研系统的验证缺口",
+    "summary": "检查公开产物、人工介入、结果挑选与新颖性核验，区分代码可用和结论可验证。",
+    "title": "Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap",
+    "authors": [
+      "Tianyu Ding",
+      "Aditya Nannapaneni",
+      "Bingfan Liu",
+      "Ling Zhang"
+    ],
+    "date": "2026-06-29",
+    "arxiv": "2608.05179",
+    "venue": "arXiv",
+    "notes": [
+      "可以用论文中的审查维度检查科研助手，从可运行代码一路追踪到产生图表的配置、数据、执行记录及选择标准。",
+      "复现实验和支持论文全部主张的证据范围不同。读开放式发现工作时，应寻找未被选中的实验和失败轨迹。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "physdesign",
+    "area": "design",
+    "type": "基准",
+    "tags": [
+      "物理验证",
+      "评测",
+      "仿真预算"
+    ],
+    "zh": "有限仿真预算下的物理工程设计评测",
+    "summary": "要求智能体在时间和仿真次数受限时交付设计，再独立检验物理可行性和性能。",
+    "title": "PhysDesignBench: Can AI Agents Perform Real-World Physics Engineering Design?",
+    "authors": [
+      "Ali Momeni",
+      "Babak Rahmani",
+      "Jiahui Wang",
+      "Amir Jafargholi",
+      "David Norris",
+      "Matthias Bethge",
+      "Nader Engheta",
+      "Romain Fleury"
+    ],
+    "date": "2026-11-29",
+    "arxiv": "2611.40007",
+    "venue": "arXiv",
+    "notes": [
+      "完成脚本、获得收敛解、超过基准性能是三个不同的里程碑。该基准用独立评估把注意力放到最终设计上。",
+      "复用这套思路时，可同时报告每轮真实求解次数和最佳可行解。应说明失败求解与并行试验如何计入预算。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "aicfd",
+    "area": "sim",
+    "type": "系统",
+    "tags": [
+      "OpenFOAM",
+      "CFD",
+      "物理验证",
+      "自主科研"
+    ],
+    "zh": "将物理校验引入开放式流体研究",
+    "summary": "从固定求解器的参数试验扩展到局部模型编译与假设搜索，引入视觉语言模型检查物理结果。",
+    "title": "AI CFD Scientist: Toward Open-Ended Computational Fluid Dynamics Discovery with Physics-Aware AI Agents",
+    "authors": [
+      "Nithin Somasekharan",
+      "Rabi Pathak",
+      "Manushri Dhanakoti",
+      "Tingwen Zhang",
+      "Ling Yue",
+      "Andy Zhu",
+      "Shaowu Pan"
+    ],
+    "date": "2026-05-07",
+    "arxiv": "2605.06607",
+    "venue": "arXiv",
+    "notes": [
+      "沿着固定求解器、编译新模型、开放假设三个阶段，观察可修改的对象怎样从参数扩大到方程实现。",
+      "视觉检查可能发现明显异常，但需要守恒残差、网格独立性或参考解来支持精度结论。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "harness",
+    "area": "sim",
+    "type": "基准",
+    "tags": [
+      "CAE",
+      "OpenFOAM",
+      "消融实验",
+      "有限元"
+    ],
+    "zh": "通用智能体还需要多少仿真专用组件",
+    "summary": "固定可用信息与修复预算，比较单智能体、专用多智能体、执行反馈和教程检索。",
+    "title": "What Do CAE Simulation Agents Really Need Beyond a Generic Harness?",
+    "authors": [
+      "Jiasheng Shi",
+      "Tianhan Zhang"
+    ],
+    "date": "2026-09-03",
+    "arxiv": "2609.03718",
+    "venue": "arXiv",
+    "notes": [
+      "论文在 FoamBench 上报告，加入执行反馈修复后通过率从 71.8% 提升到 96.4%。加入教程的另一组对照从 80.9% 提升到 96.4%，两项增益不能相加。",
+      "这为工程多智能体评测提供了强基线。对新求解器，应再次控制工具、上下文和重试次数，再检验分工本身的效果。"
+    ],
+    "level": 2,
+    "kind": "preprint"
+  },
+  {
+    "id": "specialist",
+    "area": "industry",
+    "type": "基准",
+    "tags": [
+      "故障诊断",
+      "工具调用",
+      "可靠性"
+    ],
+    "zh": "接入专业诊断模型后，决策一定会更好吗",
+    "summary": "将语言模型、专用诊断器和两者的组合放在同一批样本上评估，追查正确建议为何被放弃。",
+    "title": "When LLMs Sit Above Diagnostic Tools: Unrealized Complementarity in Industrial Fault Diagnosis",
+    "authors": [
+      "Donghwan Kim"
+    ],
+    "date": "2026-10-04",
+    "arxiv": "2610.05031",
+    "venue": "arXiv",
+    "notes": [
+      "在 Tennessee Eastman 确认集上，作者报告语言模型单独使用时准确率为 64.67%，整合专用模型后为 77.43%，专用模型单独使用达到 83.33%。",
+      "评估集成系统需要保留最强单独组件作为基线，并分别统计采纳错误建议、丢弃正确建议的次数。其他设备上的差距需要单独测量。"
+    ],
+    "level": 2,
+    "kind": "preprint"
   },
   {
     "id": "matter",
@@ -1015,39 +1324,2906 @@
       "多次采样往往能以更高的调用成本换取更好的单题结果。画出成本与准确率的关系更容易识别哪些方案真正占优。",
       "工程任务还需报告壁钟时间、CPU 核时及失败求解次数。并行执行可以节省等待时间，同时消耗更多计算资源。"
     ],
-    "level": 2
+    "level": 2,
+    "kind": "preprint"
   },
   {
-    "id": "plc",
+    "id": "auto-manuf",
     "area": "other",
     "type": "系统",
     "tags": [
-      "工业控制",
-      "PLC",
-      "形式化验证",
+      "智能制造",
+      "多智能体",
+      "人机协作"
+    ],
+    "zh": "用大语言模型增强多智能体制造系统",
+    "summary": "将自然语言指令与制造资源协同联系起来，研究系统如何适应动态生产任务。",
+    "title": "Large Language Model-Enabled Multi-Agent Manufacturing Systems",
+    "authors": [
+      "Jonghan Lim",
+      "Birgit Vogel-Heuser",
+      "Ilya Kovalenko"
+    ],
+    "date": "2024-08-28",
+    "arxiv": "2406.01893",
+    "venue": "IEEE CASE",
+    "level": 1,
+    "first": "2024-06-04",
+    "doi": "10.1109/case59546.2024.10711432",
+    "kind": "conference"
+  },
+  {
+    "id": "rise",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "智能体架构",
+      "环境交互",
+      "多智能体"
+    ],
+    "zh": "语言模型智能体的兴起与潜力",
+    "summary": "从智能体的感知、内部决策和行动分析单体能力及多智能体互动。",
+    "title": "The rise and potential of large language model based agents: a survey",
+    "authors": [
+      "Zhiheng Xi",
+      "Wenxiang Chen",
+      "Xin Guo",
+      "Wei He",
+      "Yiwen Ding",
+      "Boyang Hong",
+      "Ming Zhang",
+      "Junzhe Wang",
+      "Senjie Jin",
+      "Enyu Zhou",
+      "Rui Zheng",
+      "Xiaoran Fan",
+      "Xiao Wang",
+      "Limao Xiong",
+      "Yuhao Zhou",
+      "Weiran Wang",
+      "Changhao Jiang",
+      "Yicheng Zou",
+      "Xiangyang Liu",
+      "Zhangyue Yin",
+      "Shihan Dou",
+      "Rongxiang Weng",
+      "Wenjuan Qin",
+      "Yongyan Zheng",
+      "Xipeng Qiu",
+      "Xuanjing Huang",
+      "Qi Zhang",
+      "Tao Gui"
+    ],
+    "date": "2025-01-17",
+    "arxiv": "2309.07864",
+    "venue": "Science China Information Sciences",
+    "level": 1,
+    "first": "2023-09-14",
+    "doi": "10.1007/s11432-024-4222-0",
+    "kind": "journal"
+  },
+  {
+    "id": "tool-survey",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "工具调用",
+      "工具学习",
+      "评测"
+    ],
+    "zh": "面向工具学习的语言模型智能体综述",
+    "summary": "从工具使用过程整理现有工作，帮助定位工具检索、参数生成与结果反馈中的误差。",
+    "venue": "Data Science and Engineering",
+    "date": "2025-06-26",
+    "doi": "10.1007/s41019-025-00296-9",
+    "authors": [
+      "Weikai Xu",
+      "Chengrui Huang",
+      "Shen Gao",
+      "Shuo Shang"
+    ],
+    "title": "LLM-Based Agents for Tool Learning: A Survey",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "manreview",
+    "area": "other",
+    "type": "综述",
+    "tags": [
+      "智能制造",
+      "评测",
+      "工业自动化"
+    ],
+    "zh": "制造业智能体的应用、设计与证据综述",
+    "summary": "按制造环节和系统设计整理应用证据，比较输出质量、任务完成和工业验证覆盖程度。",
+    "venue": "Machine Learning and Knowledge Extraction",
+    "date": "2026-12-01",
+    "doi": "10.3390/make8120414",
+    "authors": [
+      "Nastaran Moradzadeh Farid",
+      "Sara Shafiee"
+    ],
+    "title": "LLM-Based Agentic AI in Manufacturing: A Scoping Review of Applications, System Designs and Evaluation Practices",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "topref",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "拓扑优化",
+      "人机协作",
+      "设计偏好"
+    ],
+    "zh": "把主观造型偏好引入拓扑优化",
+    "summary": "通过多轮反馈，将设计者对树状分支等外观的偏好纳入结构修改过程。",
+    "title": "TO-Agents: a Multi-Agent AI Pipeline for Preference-Guided Topology Optimization",
+    "authors": [
+      "Isabella A. Stewart",
+      "Hongrui Chen",
+      "Faez Ahmed"
+    ],
+    "date": "2026-12-08",
+    "arxiv": "2605.21622",
+    "venue": "ASME IDETC · DTM",
+    "level": 1,
+    "first": "2026-05-20",
+    "doi": "10.1115/detc2026-194884",
+    "kind": "conference"
+  },
+  {
+    "id": "llambo",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "贝叶斯优化",
+      "少样本学习"
+    ],
+    "zh": "借助语言模型改进贝叶斯优化",
+    "summary": "把问题描述与少量观测用于初始化、代理建模和候选生成，研究先验知识在冷启动时的价值。",
+    "title": "Large Language Models to Enhance Bayesian Optimization",
+    "authors": [
+      "Tennison Liu",
+      "Nicolás Astorga",
+      "Nabeel Seedat",
+      "Mihaela van der Schaar"
+    ],
+    "date": "2024",
+    "arxiv": "2402.03921",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2024-02-06",
+    "edition": "https://iclr.cc/virtual/2024/poster/18743",
+    "kind": "conference"
+  },
+  {
+    "id": "reevo",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "进化搜索",
+      "反思",
+      "算法设计"
+    ],
+    "zh": "利用反思式进化搜索启发式算法",
+    "summary": "根据候选程序的表现差异生成语言反馈，再指导启发式规则的交叉与变异。",
+    "title": "ReEvo: Large Language Models as Hyper-Heuristics with Reflective Evolution",
+    "authors": [
+      "Haoran Ye",
+      "Jiarui Wang",
+      "Zhiguang Cao",
+      "Federico Berto",
+      "Chuanbo Hua",
+      "Haeyeon Kim",
+      "Jinkyoo Park",
+      "Guojie Song"
+    ],
+    "date": "2024",
+    "arxiv": "2402.01145",
+    "venue": "NeurIPS",
+    "level": 1,
+    "first": "2024-02-02",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4ced59d480e07d290b6f29fc8798f195-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/079017-1381"
+  },
+  {
+    "id": "eoh",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "进化搜索",
+      "算法设计"
+    ],
+    "zh": "启发式算法的自动进化设计",
+    "summary": "联合演化自然语言策略和可执行代码，用问题实例上的得分筛选后代。",
+    "title": "Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model",
+    "authors": [
+      "Fei Liu",
+      "Tong Xialiang",
+      "Mingxuan Yuan",
+      "Xi Lin",
+      "Fu Luo",
+      "Zhenkun Wang",
+      "Zhichao Lu",
+      "Qingfu Zhang"
+    ],
+    "date": "2024",
+    "arxiv": "2401.02051",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2024-01-04",
+    "edition": "https://proceedings.mlr.press/v235/liu24bs.html",
+    "kind": "conference"
+  },
+  {
+    "id": "optimus",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "运筹优化",
+      "数学建模",
+      "工具调用"
+    ],
+    "zh": "从自然语言到可求解的数学规划模型",
+    "summary": "按变量、约束和目标组织长问题描述，生成线性或混合整数规划，并借助求解器调试。",
+    "title": "OptiMUS: Scalable Optimization Modeling with (MI)LP Solvers and Large Language Models",
+    "authors": [
+      "Ali Ahmaditeshnizi",
+      "Wenzhi Gao",
+      "Madeleine Udell"
+    ],
+    "date": "2024",
+    "arxiv": "2402.10172",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2024-02-15",
+    "edition": "https://proceedings.mlr.press/v235/ahmaditeshnizi24a.html",
+    "kind": "conference"
+  },
+  {
+    "id": "hull",
+    "area": "design",
+    "type": "应用",
+    "tags": [
+      "船型设计",
+      "水动力学",
+      "检索增强"
+    ],
+    "zh": "高速无人艇船型的知识驱动设计",
+    "summary": "通过相似船型检索与水动力分析，辅助选取船底斜升角，并保存取舍依据。",
+    "venue": "Applied Ocean Research",
+    "date": "2026-12",
+    "doi": "10.1016/j.apor.2026.105350",
+    "authors": [
+      "Rameen Sheikh",
+      "Ashok Kumar",
+      "Pavlos Loizou",
+      "Agus Hasan",
+      "Dong Trong Nguyen"
+    ],
+    "title": "Agentic AI for knowledge-driven hull-form design in high-speed autonomous surface vessels",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "chatcfd",
+    "area": "sim",
+    "type": "系统",
+    "tags": [
+      "CFD",
+      "结构化知识",
+      "工具调用"
+    ],
+    "zh": "用结构化知识驱动端到端流体仿真",
+    "summary": "将领域知识嵌入从任务理解到代码生成的流程，同时考察算例完成情况与推理开销。",
+    "title": "ChatCFD: A Large Language Model‐Driven Agent for End‐to‐End Computational Fluid Dynamics Automation with Structured Knowledge and Reasoning",
+    "authors": [
+      "E Fan",
+      "Kang Hu",
+      "Zhuowen Wu",
+      "Jiangyang Ge",
+      "Jiawei Miao",
+      "Yuzhi Zhang",
+      "He Sun",
+      "Weizong Wang",
+      "Tianhan Zhang"
+    ],
+    "date": "2026-01-19",
+    "arxiv": "2506.02019",
+    "venue": "Advanced Intelligent Discovery",
+    "doi": "10.1002/aidi.202500174",
+    "first": "2025-05-28",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "copilot",
+    "area": "sim",
+    "type": "应用",
+    "tags": [
+      "CFD",
+      "MCP",
+      "后处理"
+    ],
+    "zh": "用领域模型和 MCP 协调 CFD 工作流",
+    "summary": "在仿真设置与纠错之外，通过 MCP 接入后处理工具，分开组织推理和计算。",
+    "venue": "Chinese Journal of Aeronautics",
+    "date": "2026-09",
+    "doi": "10.1016/j.cja.2026.104321",
+    "authors": [
+      "Zhehao DONG",
+      "Shanghai DU",
+      "Zhen LU",
+      "Yue YANG"
+    ],
+    "title": "CFD-copilot: Leveraging domain-adapted large language model and model context protocol to enhance simulation automation",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "cfdagent",
+    "area": "sim",
+    "type": "应用",
+    "tags": [
+      "CFD",
+      "多智能体",
+      "绕流"
+    ],
+    "zh": "自然语言驱动的复杂流动多智能体仿真",
+    "summary": "以不同雷诺数下的球体、立方体及圆柱绕流为例，测试自然语言到流场求解的过程。",
+    "venue": "Physics of Fluids",
+    "date": "2025-11-11",
+    "doi": "10.1063/5.0294696",
+    "authors": [
+      "Zhaoyue Xu",
+      "Long Wang",
+      "Chunyu Wang",
+      "Yixin Chen",
+      "Qingyong Luo",
+      "Hua-Dong Yao",
+      "Shizhao Wang",
+      "Guowei He"
+    ],
+    "title": "CFDAgent: A language-guided, zero-shot multi-agent system for complex flow simulation",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "modsol",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "Abaqus",
+      "有限元",
+      "代码生成",
+      "检索增强"
+    ],
+    "zh": "面向 Abaqus 的有限元代码生成",
+    "summary": "结合结构化推理、动态检索模板和迭代验证，减少建模与求解阶段的脚本错误。",
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "date": "2026-06",
+    "doi": "10.1109/tii.2026.3669495",
+    "authors": [
+      "Zidi Li",
+      "Hongwei Ge",
+      "Guozhi Tang",
+      "Yuxuan Liu"
+    ],
+    "title": "ModSolAgent: Automated Finite Element Code Generation for Abaqus via LLM-Based Agent",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "allfem",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "有限元",
+      "FEniCS",
+      "微调"
+    ],
+    "zh": "针对有限元求解微调语言模型",
+    "summary": "整理可验证的 FEniCS 脚本，覆盖不同方程、计算域和边界条件，用于训练代码生成模型。",
+    "title": "ALL-FEM: Agentic Large Language Models fine-tuned for finite element methods",
+    "authors": [
+      "Rushikesh Deotale",
+      "Adithya Srinivasan",
+      "Mahmoud Golestanian",
+      "Yuan Tian",
+      "Tianyi Zhang",
+      "Pavlos Vlachos",
+      "Hector Gomez"
+    ],
+    "date": "2026-08",
+    "arxiv": "2603.21011",
+    "venue": "Computer Methods in Applied Mechanics and Engineering",
+    "doi": "10.1016/j.cma.2026.118985",
+    "first": "2026-01-08",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "frame",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "有限元",
+      "场分析",
+      "多模态"
+    ],
+    "zh": "让智能体解释有限元场分布",
+    "summary": "研究如何从仿真场中提取物理含义，并把自动评价与领域专家审查进行对照。",
+    "venue": "npj Computational Materials",
+    "date": "2026-12-15",
+    "doi": "10.1038/s41524-026-02387-1",
+    "authors": [
+      "Mahish K. Guru",
+      "Vipul Gupta",
+      "Kartik Bali",
+      "Kevin Linka",
+      "Florian Pyczak",
+      "Noomane Ben Khalifa",
+      "Roland C. Aydin"
+    ],
+    "title": "FRAME: finite element reasoning and AI-agent model engine for generative physics understanding benchmark and fine-tuning",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "text2cad",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAD",
+      "参数化建模",
+      "生成式设计"
+    ],
+    "zh": "从不同专业程度的文本生成 CAD 序列",
+    "summary": "把由浅入深的文本说明与三维模型对应，学习可编辑的建模操作序列。",
+    "title": "Text2CAD: Generating Sequential CAD Designs from Beginner-to-Expert Level Text Prompts",
+    "authors": [
+      "Mohammad Sadil Khan",
+      "Sankalp Sinha",
+      "Talha Uddin Sheikh",
+      "Didier Stricker",
+      "Sk Aziz Ali",
+      "Muhammad Zeshan Afzal"
+    ],
+    "date": "2024",
+    "arxiv": "2409.17106",
+    "venue": "NeurIPS",
+    "level": 1,
+    "first": "2024-09-25",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/0e5b96f97c1813bb75f6c28532c2ecc7-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/079017-0242"
+  },
+  {
+    "id": "clarify",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAD",
+      "需求澄清",
+      "人机协作"
+    ],
+    "zh": "在画图之前补全设计需求",
+    "summary": "先检查文字规格是否含糊或自相矛盾，针对缺失信息提问，再将一致的需求转成建模代码。",
+    "title": "Clarify Before You Draw: Proactive Agents for Robust Text-to-CAD Generation",
+    "authors": [
+      "Bo Yuan",
+      "Zelin Zhao",
+      "Petr Molodyk",
+      "Bin Hu",
+      "Yongxin Chen"
+    ],
+    "date": "2026",
+    "arxiv": "2602.03045",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2026-02-03",
+    "edition": "https://icml.cc/virtual/2026/poster/66672",
+    "kind": "conference"
+  },
+  {
+    "id": "dabench",
+    "area": "industry",
+    "type": "基准",
+    "tags": [
+      "数据分析",
+      "表格推理",
+      "评测"
+    ],
+    "zh": "用可检查的答案评估数据分析智能体",
+    "summary": "将表格文件与分析问题配对，检验智能体能否借助代码输出可对照的结果。",
+    "title": "InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks",
+    "authors": [
+      "Xueyu Hu",
+      "Ziyu Zhao",
+      "Shuang Wei",
+      "Ziwei Chai",
+      "Qianli Ma",
+      "Guoyin Wang",
+      "Xuwu Wang",
+      "Jing Su",
+      "Jingjing Xu",
+      "Ming Zhu",
+      "Yao Cheng",
+      "Jianbo Yuan",
+      "Jiwei Li",
+      "Kun Kuang",
+      "Yang Yang",
+      "Hongxia Yang",
+      "Fei Wu"
+    ],
+    "date": "2024",
+    "arxiv": "2401.05507",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2024-01-10",
+    "edition": "https://proceedings.mlr.press/v235/hu24s.html",
+    "kind": "conference"
+  },
+  {
+    "id": "dsbench",
+    "area": "industry",
+    "type": "基准",
+    "tags": [
+      "数据分析",
+      "数据建模",
+      "评测"
+    ],
+    "zh": "智能体距离数据科学专家还有多远",
+    "summary": "同时测试现实场景中的数据分析与建模，关注多文件理解和迭代实验能力。",
+    "title": "DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?",
+    "authors": [
+      "Liqiang Jing",
+      "Zhehui Huang",
+      "Xiaoyang Wang",
+      "Wenlin Yao",
+      "Wenhao Yu",
+      "Kaixin Ma",
+      "Hongming Zhang",
+      "Xinya Du",
+      "Dong Yu"
+    ],
+    "date": "2025",
+    "arxiv": "2409.07703",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2024-09-12",
+    "edition": "https://iclr.cc/virtual/2025/poster/30458",
+    "kind": "conference"
+  },
+  {
+    "id": "logclean",
+    "area": "industry",
+    "type": "应用",
+    "tags": [
+      "预测性维护",
+      "日志分析",
+      "数据清洗"
+    ],
+    "zh": "用智能体清洗设备维护日志",
+    "summary": "处理检修文本中的拼写与记录错误，分析数据整理对预测性维护流程的影响。",
+    "title": "Cleaning Maintenance Logs with LLM Agents for Improved Predictive Maintenance",
+    "authors": [
+      "Valeriu Ionut Dimidov",
+      "Faisal Hawlader",
+      "Sasan Jafarnejad",
+      "Raphael Frank"
+    ],
+    "date": "2025",
+    "arxiv": "2511.05311",
+    "venue": "PHM Asia-Pacific",
+    "level": 1,
+    "first": "2025-11-07",
+    "doi": "10.36001/phmap.2025.v5i1.4486",
+    "kind": "conference"
+  },
+  {
+    "id": "collabfault",
+    "area": "industry",
+    "type": "应用",
+    "tags": [
+      "故障诊断",
+      "人机协作",
+      "信号处理"
+    ],
+    "zh": "按信号来源调度专用故障诊断模型",
+    "summary": "由语言模型解释诊断任务并识别信号来源，再路由到已注册的专用模型。",
+    "venue": "IET Collaborative Intelligent Manufacturing",
+    "date": "2026-09-10",
+    "doi": "10.1049/cim2.70080",
+    "authors": [
+      "Yiming He",
+      "Chao Zhao",
+      "Yunkang Cao",
+      "Weiming Shen"
+    ],
+    "title": "An LLM‐Enabled Human–Machine Collaborative Fault Diagnosis Framework via Industrial AI Agents",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "faultcontrol",
+    "area": "industry",
+    "type": "方法",
+    "tags": [
+      "容错控制",
+      "物理验证",
+      "过程工业"
+    ],
+    "zh": "从故障检测到可执行的容错控制",
+    "summary": "将候选控制动作交给确定性校验器，执行前检查联锁规则、操作范围与动态可行性。",
+    "venue": "Journal of Process Control",
+    "date": "2026-11",
+    "doi": "10.1016/j.jprocont.2026.103855",
+    "authors": [
+      "Javal Vyas",
+      "Milapji Singh Gill",
+      "Artan Markaj",
+      "Felix Gehlhoff",
+      "Mehmet Mercangöz"
+    ],
+    "title": "From detection to action: Using LLM agents for Fault-Tolerant Control",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "coscientist",
+    "area": "science",
+    "type": "系统",
+    "tags": [
+      "假设生成",
+      "多智能体",
+      "科学发现"
+    ],
+    "zh": "通过多智能体协作提出和筛选研究假设",
+    "summary": "围绕研究目标生成多种假设，用相互评议和迭代修订逐步缩小候选集。",
+    "title": "Accelerating scientific discovery with Co-Scientist",
+    "authors": [
+      "Juraj Gottweis",
+      "Wei-Hung Weng",
+      "Alexander Daryin",
+      "Tao Tu",
+      "Petar Sirkovic",
+      "Artiom Myaskovsky",
+      "Grzegorz Glowaty",
+      "Felix Weissenberger",
+      "Alessio Orlandi",
+      "Dan Popovici",
+      "Anil Palepu",
+      "Keran Rong",
+      "Ryutaro Tanno",
+      "Khaled Saab",
+      "Fan Zhang",
+      "Jacob Blum",
+      "Andrew Carroll",
+      "Kavita Kulkarni",
+      "Nenad Tomašev",
+      "Dina Zverinski",
+      "Ivor Rendulic",
+      "Elahe Vedadi",
+      "Florian Hasler",
+      "Luka Rimanic",
+      "Marina Boia",
+      "Ivan Budiselic",
+      "Ben Feinstein",
+      "Mathias Bellaiche",
+      "Tom Sheffer",
+      "Jan Freyberg",
+      "Jeremy Ratcliff",
+      "Ottavia Bertolli",
+      "Katherine Chou",
+      "Avinatan Hassidim",
+      "Burak Gokturk",
+      "Amin Vahdat",
+      "Yuan Guan",
+      "Vikram Dhillon",
+      "Eeshit Dhaval Vaishnav",
+      "Byron Lee",
+      "Tiago R. D. Costa",
+      "José R. Penadés",
+      "Gary Peltz",
+      "Yossi Matias",
+      "James Manyika",
+      "Demis Hassabis",
+      "Yunhan Xu",
+      "Pushmeet Kohli",
+      "Annalisa Pawlosky",
+      "Alan Karthikesalingam",
+      "Vivek Natarajan"
+    ],
+    "date": "2026-05-19",
+    "arxiv": "2502.18864",
+    "venue": "Nature",
+    "doi": "10.1038/s41586-026-10644-y",
+    "level": 1,
+    "first": "2025-02-26",
+    "kind": "journal"
+  },
+  {
+    "id": "researchagent",
+    "area": "science",
+    "type": "方法",
+    "tags": [
+      "文献检索",
+      "假设生成",
+      "反思"
+    ],
+    "zh": "基于相关论文迭代生成研究创意",
+    "summary": "从核心论文和关联文献提取实体，借助评审反馈逐轮修改问题、方法与实验设想。",
+    "title": "ResearchAgent: Iterative Research Idea Generation over Scientific Literature with Large Language Models",
+    "authors": [
+      "Jinheon Baek",
+      "Sujay Kumar Jauhar",
+      "Silviu Cucerzan",
+      "Sung Ju Hwang"
+    ],
+    "date": "2025",
+    "arxiv": "2404.07738",
+    "venue": "NAACL",
+    "level": 1,
+    "first": "2024-04-11",
+    "edition": "https://aclanthology.org/2025.naacl-long.342/",
+    "kind": "conference",
+    "doi": "10.18653/v1/2025.naacl-long.342"
+  },
+  {
+    "id": "mlagent",
+    "area": "science",
+    "type": "基准",
+    "tags": [
+      "实验设计",
+      "机器学习",
       "代码生成"
     ],
-    "zh": "可编程控制器代码生成与验证",
-    "summary": "把自然语言需求、形式化规格与参考 PLC 程序关联起来，构建带验证反馈的生成流程。",
-    "title": "Agents4PLC: Automating Closed-loop PLC Code Generation and Verification in Industrial Control Systems using LLM-based Agents",
+    "zh": "在机器学习实验中评测语言智能体",
+    "summary": "让智能体修改并运行代码，通过实验日志观察其能否有效提升模型性能。",
+    "title": "MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation",
     "authors": [
-      "Zihan Liu",
-      "Ruinan Zeng",
-      "Dongxia Wang",
-      "Gengyun Peng",
-      "Jingyi Wang",
-      "Qiang Liu",
-      "Peiyu Liu",
-      "Wenhai Wang"
+      "Qian Huang",
+      "Jian Vora",
+      "Percy Liang",
+      "Jure Leskovec"
     ],
-    "date": "2024-10-18",
-    "arxiv": "2410.14209",
+    "date": "2024",
+    "arxiv": "2310.03302",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2023-10-05",
+    "edition": "https://proceedings.mlr.press/v235/huang24y.html",
+    "kind": "conference"
+  },
+  {
+    "id": "sciencebench",
+    "area": "science",
+    "type": "基准",
+    "tags": [
+      "自主科研",
+      "数据分析",
+      "评测"
+    ],
+    "zh": "面向数据驱动科学发现的严格评估",
+    "summary": "把科学任务落实为可执行程序，同时核查结果、执行过程和调用成本。",
+    "title": "ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery",
+    "authors": [
+      "Ziru Chen",
+      "Shijie Chen",
+      "Yuting Ning",
+      "Qianheng Zhang",
+      "Boshi Wang",
+      "Botao Yu",
+      "Yifei Li",
+      "Zeyi Liao",
+      "Chen Wei",
+      "Zitong Lu",
+      "Vishal Dey",
+      "Mingyi Xue",
+      "Frazier N. Baker",
+      "Benjamin Burns",
+      "Daniel Adu-Ampratwum",
+      "Xuhui Huang",
+      "Xia Ning",
+      "Song Gao",
+      "Yu Su",
+      "Huan Sun"
+    ],
+    "date": "2025",
+    "arxiv": "2410.05080",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2024-10-07",
+    "edition": "https://iclr.cc/virtual/2025/poster/32108",
+    "kind": "conference"
+  },
+  {
+    "id": "mle",
+    "area": "science",
+    "type": "基准",
+    "tags": [
+      "机器学习",
+      "实验设计",
+      "评测"
+    ],
+    "zh": "用机器学习竞赛考察自主建模能力",
+    "summary": "在 75 项 Kaggle 竞赛任务中，用排行榜成绩衡量智能体完成机器学习工程的水平。",
+    "title": "MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering",
+    "authors": [
+      "Jun Shern Chan",
+      "Neil Chowdhury",
+      "Oliver Jaffe",
+      "James Aung",
+      "Dane Sherburn",
+      "Evan Mays",
+      "Giulio Starace",
+      "Kevin Liu",
+      "Leon Maksin",
+      "Tejal Patwardhan",
+      "Aleksander Madry",
+      "Lilian Weng"
+    ],
+    "date": "2025",
+    "arxiv": "2410.07095",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2024-10-09",
+    "edition": "https://iclr.cc/virtual/2025/poster/30860",
+    "kind": "conference"
+  },
+  {
+    "id": "alab",
+    "area": "science",
+    "type": "应用",
+    "tags": [
+      "自主实验",
+      "材料设计",
+      "机器人"
+    ],
+    "zh": "面向无机材料合成的自主实验室",
+    "summary": "以 A-Lab 为例，观察数据驱动的材料选择、机器人实验和表征反馈如何构成连续研究流程。",
+    "venue": "Nature",
+    "date": "2023-11-29",
+    "doi": "10.1038/s41586-023-06734-w",
+    "authors": [
+      "Nathan J. Szymanski",
+      "Bernardus Rendy",
+      "Yuxing Fei",
+      "Rishi E. Kumar",
+      "Tanjin He",
+      "David Milsted",
+      "Matthew J. McDermott",
+      "Max Gallant",
+      "Ekin Dogus Cubuk",
+      "Amil Merchant",
+      "Haegyeom Kim",
+      "Anubhav Jain",
+      "Christopher J. Bartel",
+      "Kristin Persson",
+      "Yan Zeng",
+      "Gerbrand Ceder"
+    ],
+    "title": "An autonomous laboratory for the accelerated synthesis of inorganic materials",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "tot",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "树搜索",
+      "推理",
+      "任务规划"
+    ],
+    "zh": "用思维树搜索多条推理路径",
+    "summary": "把局部解当作搜索节点，生成多种下一步并评估候选，允许回溯和重新选择。",
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "authors": [
+      "Shunyu Yao",
+      "Dian Yu",
+      "Jeffrey Zhao",
+      "Izhak Shafran",
+      "Tom Griffiths",
+      "Yuan Cao",
+      "Karthik Narasimhan"
+    ],
+    "date": "2023",
+    "arxiv": "2305.10601",
+    "venue": "NeurIPS",
+    "level": 1,
+    "first": "2023-05-17",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/271db9922b8d1f4dd7aaef84ed5ac703-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/075280-0517"
+  },
+  {
+    "id": "lats",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "树搜索",
+      "反思",
+      "环境交互"
+    ],
+    "zh": "用语言智能体树搜索统一规划和行动",
+    "summary": "在蒙特卡洛树搜索中引入语言模型判断与环境反馈，用探索得到的轨迹改进决策。",
+    "title": "Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models",
+    "authors": [
+      "Andy Zhou",
+      "Kai Yan",
+      "Michal Shlapentokh-Rothman",
+      "Haohan Wang",
+      "Yu-Xiong Wang"
+    ],
+    "date": "2024",
+    "arxiv": "2310.04406",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2023-10-06",
+    "edition": "https://proceedings.mlr.press/v235/zhou24r.html",
+    "kind": "conference"
+  },
+  {
+    "id": "toolllm",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "工具调用",
+      "API",
+      "检索增强"
+    ],
+    "zh": "面向大规模真实 API 的工具学习",
+    "summary": "用 ToolBench 构造多工具指令和调用路径，研究大规模接口检索与执行。",
+    "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+    "authors": [
+      "Yujia Qin",
+      "Shihao Liang",
+      "Yining Ye",
+      "Kunlun Zhu",
+      "Lan Yan",
+      "Yaxi Lu",
+      "Yankai Lin",
+      "Xin Cong",
+      "Xiangru Tang",
+      "Bill Qian",
+      "Sihan Zhao",
+      "Lauren Hong",
+      "Runchu Tian",
+      "Ruobing Xie",
+      "Jie Zhou",
+      "Mark Gerstein",
+      "dahai li",
+      "Zhiyuan Liu",
+      "Maosong Sun"
+    ],
+    "date": "2024",
+    "arxiv": "2307.16789",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-07-31",
+    "edition": "https://iclr.cc/virtual/2024/poster/18267",
+    "kind": "conference"
+  },
+  {
+    "id": "codeact",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "代码生成",
+      "工具调用",
+      "环境交互"
+    ],
+    "zh": "用可执行代码表达智能体动作",
+    "summary": "把多个操作组合成程序，使用解释器反馈纠正动作并复用中间变量。",
+    "title": "Executable Code Actions Elicit Better LLM Agents",
+    "authors": [
+      "Xingyao Wang",
+      "Yangyi Chen",
+      "Lifan Yuan",
+      "Yizhe Zhang",
+      "Yunzhu Li",
+      "Hao Peng",
+      "Heng Ji"
+    ],
+    "date": "2024",
+    "arxiv": "2402.01030",
+    "venue": "ICML",
+    "level": 1,
+    "first": "2024-02-01",
+    "edition": "https://proceedings.mlr.press/v235/wang24h.html",
+    "kind": "conference"
+  },
+  {
+    "id": "critic",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "工具调用",
+      "反思",
+      "自校验"
+    ],
+    "zh": "借助外部工具纠正模型回答",
+    "summary": "让模型调用检索或代码执行工具，把可验证的观察用于批评和修正初稿。",
+    "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+    "authors": [
+      "Zhibin Gou",
+      "Zhihong Shao",
+      "Yeyun Gong",
+      "yelong shen",
+      "Yujiu Yang",
+      "Nan Duan",
+      "Weizhu Chen"
+    ],
+    "date": "2024",
+    "arxiv": "2305.11738",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-05-19",
+    "edition": "https://iclr.cc/virtual/2024/poster/18586",
+    "kind": "conference"
+  },
+  {
+    "id": "genagents",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "记忆",
+      "反思",
+      "多智能体"
+    ],
+    "zh": "用生成式智能体模拟人类社会行为",
+    "summary": "在虚拟小镇中记录事件、检索经历并形成高层反思，让角色持续规划日常活动。",
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "authors": [
+      "Joon Sung Park",
+      "Joseph O'Brien",
+      "Carrie Jun Cai",
+      "Meredith Ringel Morris",
+      "Percy Liang",
+      "Michael S. Bernstein"
+    ],
+    "date": "2023-10-29",
+    "arxiv": "2304.03442",
+    "venue": "UIST",
+    "level": 1,
+    "first": "2023-04-07",
+    "doi": "10.1145/3586183.3606763",
+    "kind": "conference"
+  },
+  {
+    "id": "metagpt",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "多智能体",
+      "软件工程",
+      "任务规划"
+    ],
+    "zh": "将软件工程分工写入多智能体流程",
+    "summary": "通过标准操作规程规范不同角色所需交付的文档与代码，减少协作时的信息丢失。",
+    "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+    "authors": [
+      "Sirui Hong",
+      "Mingchen Zhuge",
+      "Jonathan Chen",
+      "Xiawu Zheng",
+      "Yuheng Cheng",
+      "Jinlin Wang",
+      "Ceyao Zhang",
+      "zili wang",
+      "Steven Yau",
+      "Zijuan Lin",
+      "Liyang Zhou",
+      "Chenyu Ran",
+      "Lingfeng Xiao",
+      "Chenglin Wu",
+      "Jürgen Schmidhuber"
+    ],
+    "date": "2024",
+    "arxiv": "2308.00352",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-08-01",
+    "edition": "https://iclr.cc/virtual/2024/poster/18491",
+    "kind": "conference"
+  },
+  {
+    "id": "camel",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "多智能体",
+      "角色扮演",
+      "协作"
+    ],
+    "zh": "通过角色扮演引导智能体协作",
+    "summary": "给参与者分配不同角色与任务约束，观察智能体如何在持续对话中共同解决问题。",
+    "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+    "authors": [
+      "Guohao Li",
+      "Hasan Hammoud",
+      "Hani Itani",
+      "Dmitrii Khizbullin",
+      "Bernard Ghanem"
+    ],
+    "date": "2023",
+    "arxiv": "2303.17760",
+    "venue": "NeurIPS",
+    "level": 1,
+    "first": "2023-03-31",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/a3621ee907def47c1b952ade25c67698-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/075280-2264"
+  },
+  {
+    "id": "hugginggpt",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "任务规划",
+      "工具调用",
+      "多模态"
+    ],
+    "zh": "让语言模型调度多个专用模型",
+    "summary": "将用户目标拆成子任务，从模型描述选出合适的专家，执行后汇总输出。",
+    "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
+    "authors": [
+      "Yongliang Shen",
+      "Kaitao Song",
+      "Xu Tan",
+      "Dongsheng Li",
+      "Weiming Lu",
+      "Yueting Zhuang"
+    ],
+    "date": "2023",
+    "arxiv": "2303.17580",
+    "venue": "NeurIPS",
+    "level": 1,
+    "first": "2023-03-30",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/77c33e6a367922d003ff102ffb92b658-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/075280-1657"
+  },
+  {
+    "id": "adas",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "自进化",
+      "智能体架构",
+      "程序搜索"
+    ],
+    "zh": "自动搜索智能体系统的结构",
+    "summary": "让元智能体以代码形式提出新系统，结合历史方案和评测反馈探索不同工作流。",
+    "title": "Automated Design of Agentic Systems",
+    "authors": [
+      "Shengran Hu",
+      "Cong Lu",
+      "Jeff Clune"
+    ],
+    "date": "2025",
+    "arxiv": "2408.08435",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2024-08-15",
+    "edition": "https://iclr.cc/virtual/2025/poster/28073",
+    "kind": "conference"
+  },
+  {
+    "id": "aflow",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "树搜索",
+      "工作流优化",
+      "自进化"
+    ],
+    "zh": "通过搜索生成多步骤智能体工作流",
+    "summary": "将工作流表示为代码，通过蒙特卡洛树搜索组合模型调用与连接方式。",
+    "title": "AFlow: Automating Agentic Workflow Generation",
+    "authors": [
+      "Jiayi Zhang",
+      "Jinyu Xiang",
+      "Zhaoyang Yu",
+      "Fengwei Teng",
+      "XiongHui Chen",
+      "Jiaqi Chen",
+      "Mingchen Zhuge",
+      "Xin Cheng",
+      "Sirui Hong",
+      "Jinlin Wang",
+      "Bingnan Zheng",
+      "Bang Liu",
+      "Yuyu Luo",
+      "Chenglin Wu"
+    ],
+    "date": "2025",
+    "arxiv": "2410.10762",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2024-10-14",
+    "edition": "https://iclr.cc/virtual/2025/poster/27691",
+    "kind": "conference"
+  },
+  {
+    "id": "webarena",
+    "area": "general",
+    "type": "基准",
+    "tags": [
+      "浏览器",
+      "评测",
+      "工具调用"
+    ],
+    "zh": "用真实风格网站检验自主操作能力",
+    "summary": "构建可重复交互的网站环境，依据任务结束后的功能状态评价操作是否成功。",
+    "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+    "authors": [
+      "Shuyan Zhou",
+      "Frank F Xu",
+      "Hao Zhu",
+      "Xuhui Zhou",
+      "Robert Lo",
+      "Abishek Sridhar",
+      "Xianyi Cheng",
+      "Tianyue Ou",
+      "Yonatan Bisk",
+      "Daniel Fried",
+      "Uri Alon",
+      "Graham Neubig"
+    ],
+    "date": "2024",
+    "arxiv": "2307.13854",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-07-25",
+    "edition": "https://iclr.cc/virtual/2024/poster/17826",
+    "kind": "conference"
+  },
+  {
+    "id": "swebench",
+    "area": "general",
+    "type": "基准",
+    "tags": [
+      "软件工程",
+      "代码生成",
+      "评测"
+    ],
+    "zh": "让语言模型修复真实软件仓库问题",
+    "summary": "根据历史问题与代码仓库生成修复补丁，通过自动测试判断功能是否恢复。",
+    "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+    "authors": [
+      "Carlos E Jimenez",
+      "John Yang",
+      "Alexander Wettig",
+      "Shunyu Yao",
+      "Kexin Pei",
+      "Ofir Press",
+      "Karthik Narasimhan"
+    ],
+    "date": "2024",
+    "arxiv": "2310.06770",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-10-10",
+    "edition": "https://iclr.cc/virtual/2024/poster/18505",
+    "kind": "conference"
+  },
+  {
+    "id": "sweagent",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "软件工程",
+      "代码智能体",
+      "工具调用"
+    ],
+    "zh": "为软件工程智能体设计专用操作界面",
+    "summary": "通过专用搜索、文件浏览、编辑和反馈方式，研究工具界面怎样影响代码修复能力。",
+    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+    "authors": [
+      "John Yang",
+      "Carlos E. Jimenez",
+      "Alexander Wettig",
+      "Kilian Lieret",
+      "Shunyu Yao",
+      "Karthik Narasimhan",
+      "Ofir Press"
+    ],
+    "date": "2024",
+    "arxiv": "2405.15793",
+    "venue": "NeurIPS",
+    "level": 1,
+    "first": "2024-05-06",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html",
+    "kind": "conference",
+    "doi": "10.52202/079017-1601"
+  },
+  {
+    "id": "factory",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "工业自动化",
+      "过程控制",
+      "实时数据"
+    ],
+    "zh": "依据工业事件规划生产任务",
+    "summary": "让模型读取不同语义层级的实时事件，生成生产计划并参与自动化系统控制。",
+    "title": "Control Industrial Automation System with Large Language Model Agents",
+    "authors": [
+      "Yuchen Xia",
+      "Nasser Jazdi",
+      "Jize Zhang",
+      "Chaitanya Shah",
+      "Michael Weyrich"
+    ],
+    "date": "2025-09-09",
+    "arxiv": "2409.18009",
+    "venue": "IEEE ETFA",
+    "level": 1,
+    "first": "2024-09-26",
+    "doi": "10.1109/etfa65518.2025.11205539",
+    "kind": "conference"
+  },
+  {
+    "id": "layout",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "智能制造",
+      "布局优化",
+      "三维建模"
+    ],
+    "zh": "面向可重构产线的自动布局设计",
+    "summary": "根据生产需求与设备三维模型生成布局，检查设备间的几何可行性。",
+    "venue": "CIRP Annals",
+    "date": "2026",
+    "doi": "10.1016/j.cirp.2026.03.015",
+    "authors": [
+      "Tianyu Wang",
+      "Zhihao Liu",
+      "Xi Vincent Wang",
+      "Lihui Wang"
+    ],
+    "title": "LLM agents-driven layout generation for reconfigurable manufacturing systems",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "twinfault",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "数字孪生",
+      "故障诊断",
+      "过程控制"
+    ],
+    "zh": "用数字孪生辅助处理流程设备故障",
+    "summary": "由数字孪生提供过程状态，智能体解释异常并提出恢复动作，检验故障处置流程。",
+    "venue": "IEEE ETFA",
+    "date": "2025-09-09",
+    "doi": "10.1109/etfa65518.2025.11205597",
+    "authors": [
+      "Milapji Singh Gill",
+      "Javal Vyas",
+      "Artan Markaj",
+      "Felix Gehlhoff",
+      "Mehmet Mercangöz"
+    ],
+    "title": "Leveraging LLM Agents and Digital Twins for Fault Handling in Process Plants",
+    "level": 1,
+    "kind": "conference"
+  },
+  {
+    "id": "bridge",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "结构工程",
+      "桥梁设计",
+      "人机协作"
+    ],
+    "zh": "在桥面板与钢梁设计中逐步核查规范",
+    "summary": "对各设计子步骤做规范和一致性检查，按检查结果接受、退回修改或交由工程师复核。",
+    "venue": "Results in Engineering",
+    "date": "2026-12",
+    "doi": "10.1016/j.rineng.2026.114162",
+    "authors": [
+      "Ali MohebiAlidash",
+      "Prashank Singh Yadav",
+      "Amirali Najafi",
+      "Stefan Hurlebaus"
+    ],
+    "title": "Reliable LLM-Based agentic design of highway bridge decks and steel girders: Fault-tolerant automation with a calibrated deferral bound",
+    "level": 1,
+    "kind": "journal"
+  },
+  {
+    "id": "eureka",
+    "area": "other",
+    "type": "方法",
+    "tags": [
+      "机器人",
+      "强化学习",
+      "奖励设计"
+    ],
+    "zh": "用代码生成和改进机器人奖励函数",
+    "summary": "让语言模型编写奖励代码，依据仿真训练反馈迭代调整奖励，考察多类控制任务。",
+    "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+    "authors": [
+      "Yecheng Jason Ma",
+      "William Liang",
+      "Guanzhi Wang",
+      "De-An Huang",
+      "Osbert Bastani",
+      "Dinesh Jayaraman",
+      "Yuke Zhu",
+      "Jim Fan",
+      "anima anandkumar"
+    ],
+    "date": "2024",
+    "arxiv": "2310.12931",
+    "venue": "ICLR",
+    "level": 1,
+    "first": "2023-10-19",
+    "edition": "https://iclr.cc/virtual/2024/poster/18971",
+    "kind": "conference"
+  },
+  {
+    "id": "nextcae",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAE",
+      "智能建模",
+      "仿真"
+    ],
+    "zh": "大语言模型支持的下一代计算机辅助工程",
+    "summary": "讨论语言模型在计算机辅助工程中的作用，适合与具体的有限元建模和求解器调用案例对照阅读。",
+    "level": 1,
+    "title": "Large language model-empowered next-generation computer-aided engineering",
+    "doi": "10.1016/j.cma.2025.118591",
+    "date": "2026-03",
+    "authors": [
+      "Jiachen Guo",
+      "Chanwook Park",
+      "Dong Qian",
+      "Thomas J.R. Hughes",
+      "Wing Kam Liu"
+    ],
+    "venue": "Computer Methods in Applied Mechanics and Engineering",
+    "kind": "journal"
+  },
+  {
+    "id": "sysml",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "系统建模",
+      "多智能体",
+      "模型校验"
+    ],
+    "zh": "自动生成有效的工业 SysML v2 模型",
+    "summary": "面向工业系统建模，研究如何让生成的模型同时满足形式语言的语法要求和工程语义。",
+    "level": 1,
+    "title": "An agent-based approach for the automatic generation of valid SysMLv2 Models in industrial contexts",
+    "doi": "10.1016/j.compind.2025.104350",
+    "date": "2025-11",
+    "authors": [
+      "Eduardo Cibrián",
+      "Jose Olivert-Iserte",
+      "Juan Llorens",
+      "Jose María Álvarez-Rodríguez"
+    ],
+    "venue": "Computers in Industry",
+    "kind": "journal"
+  },
+  {
+    "id": "sustdesign",
+    "area": "design",
+    "type": "应用",
+    "tags": [
+      "仿生设计",
+      "多智能体",
+      "可持续设计"
+    ],
+    "zh": "面向可持续工业设计的仿生智能体",
+    "summary": "将仿生知识与多智能体协作结合，用专门数据支持可持续工业设计方案的探索。",
+    "level": 1,
+    "title": "A large language model-based multi-agent framework for sustainable industrial design",
+    "doi": "10.1016/j.engappai.2026.114818",
+    "date": "2026-07",
+    "authors": [
+      "Vasileios Alevizos",
+      "Nikitas Gerolimos",
+      "Dimitris Georgantzelis",
+      "George A. Papakostas"
+    ],
+    "venue": "Engineering Applications of Artificial Intelligence",
+    "kind": "journal"
+  },
+  {
+    "id": "algosurvey",
+    "area": "design",
+    "type": "综述",
+    "tags": [
+      "算法设计",
+      "运筹优化",
+      "进化搜索"
+    ],
+    "zh": "大语言模型参与算法设计的系统综述",
+    "summary": "从算法生成和改进问题入手，梳理语言模型在组合优化等任务中的作用及评测方法。",
+    "level": 1,
+    "title": "A Systematic Survey on Large Language Models for Algorithm Design",
+    "doi": "10.1145/3787585",
+    "date": "2026-02-10",
+    "authors": [
+      "Fei Liu",
+      "Yiming Yao",
+      "Ping Guo",
+      "Zhiyuan Yang",
+      "Xi Lin",
+      "Zhe Zhao",
+      "Xialiang Tong",
+      "Kun Mao",
+      "Zhichao Lu",
+      "Zhenkun Wang",
+      "Mingxuan Yuan",
+      "Qingfu Zhang"
+    ],
+    "venue": "ACM Computing Surveys",
+    "kind": "journal"
+  },
+  {
+    "id": "evolution",
+    "area": "design",
+    "type": "综述",
+    "tags": [
+      "进化搜索",
+      "算法设计"
+    ],
+    "zh": "大语言模型时代的进化计算",
+    "summary": "从语言模型改进进化算法和进化算法优化语言模型两个方向，讨论搜索与生成的结合。",
+    "level": 1,
+    "title": "Evolutionary Computation in the Era of Large Language Model: Survey and Roadmap",
+    "doi": "10.1109/tevc.2024.3506731",
+    "date": "2025-04",
+    "authors": [
+      "Xingyu Wu",
+      "Sheng-Hao Wu",
+      "Jibin Wu",
+      "Liang Feng",
+      "Kay Chen Tan"
+    ],
+    "venue": "IEEE Transactions on Evolutionary Computation",
+    "kind": "journal"
+  },
+  {
+    "id": "designmfg",
+    "area": "design",
+    "type": "应用",
+    "tags": [
+      "多智能体",
+      "智能制造",
+      "设计协作"
+    ],
+    "zh": "用智能体衔接设计与制造",
+    "summary": "围绕设计与生产之间的信息传递，研究多智能体如何在不同工程环节间协调。",
+    "level": 1,
+    "title": "Large language model-enhanced multi-agent framework for seamless design and manufacturing integration",
+    "doi": "10.1016/j.jii.2026.101193",
+    "date": "2026-11",
+    "authors": [
+      "Hoonhyung Chung",
+      "Jeongwoo Lee",
+      "Seongmin Kwak",
+      "Minwoo Lee",
+      "Sooyoung Lee"
+    ],
+    "venue": "Journal of Industrial Information Integration",
+    "kind": "journal"
+  },
+  {
+    "id": "shopfloor",
+    "area": "other",
+    "type": "系统",
+    "tags": [
+      "智能制造",
+      "多智能体",
+      "工业自动化"
+    ],
+    "zh": "面向智能车间的多智能体制造系统",
+    "summary": "把语言模型接入车间的多智能体制造系统，考察自然语言任务与生产资源之间的协调。",
+    "level": 1,
+    "title": "A Large language model-based multi-agent manufacturing system for intelligent shopfloors",
+    "doi": "10.1016/j.aei.2025.103888",
+    "date": "2026-01",
+    "authors": [
+      "Zhen Zhao",
+      "Dunbing Tang",
+      "Changchun Liu",
+      "Liping Wang",
+      "Zequn Zhang",
+      "Haihua Zhu",
+      "Kai Chen",
+      "Qingwei Nie",
+      "Yuchen Ji"
+    ],
+    "venue": "Advanced Engineering Informatics",
+    "kind": "journal"
+  },
+  {
+    "id": "selfaware",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "智能制造",
+      "认知智能体",
+      "工业决策"
+    ],
+    "zh": "自感知制造中的认知智能体",
+    "summary": "以制造系统感知自身状态和做出决策为目标，研究如何把语言模型嵌入认知智能体。",
+    "level": 1,
+    "title": "Large language model-enabled cognitive agent for self-aware manufacturing",
+    "doi": "10.1016/j.jmsy.2025.08.015",
+    "date": "2025-10",
+    "authors": [
+      "Shanhe Lou",
+      "Runjia Tan",
+      "Yanxin Zhou",
+      "Ziyue Zhao",
+      "Yiran Zhang",
+      "Chen Lv"
+    ],
+    "venue": "Journal of Manufacturing Systems",
+    "kind": "journal"
+  },
+  {
+    "id": "manconcept",
+    "area": "other",
+    "type": "综述",
+    "tags": [
+      "智能制造",
+      "智能体架构",
+      "工业自动化"
+    ],
+    "zh": "制造业中的智能体概念与应用边界",
+    "summary": "梳理制造场景下智能体与智能体式人工智能的用法，区分不同系统的任务范围与自主程度。",
+    "level": 1,
+    "title": "AI Agents and Agentic AI–navigating a plethora of concepts for future manufacturing",
+    "doi": "10.1016/j.jmsy.2025.08.017",
+    "date": "2025-12",
+    "authors": [
+      "Yinwang Ren",
+      "Yangyang Liu",
+      "Tang Ji",
+      "Xun Xu"
+    ],
+    "venue": "Journal of Manufacturing Systems",
+    "kind": "journal"
+  },
+  {
+    "id": "a4ps",
+    "area": "industry",
+    "type": "应用",
+    "tags": [
+      "调度优化",
+      "工业决策",
+      "智能制造"
+    ],
+    "zh": "用智能体辅助生产计划与排程",
+    "summary": "A4PS 将大语言模型引入智能制造中的高级计划与排程，连接生产要求与调度决策。",
+    "level": 1,
+    "title": "A4PS: Agentic AI-assisted advanced planning and scheduling with large language models for smart manufacturing",
+    "doi": "10.1016/j.jmsy.2026.01.003",
+    "date": "2026-04",
+    "authors": [
+      "Mingxing Li",
+      "Qu Zhou",
+      "Wanshan Li",
+      "Ting Qu",
+      "Maolin Yang",
+      "Pingyu Jiang"
+    ],
+    "venue": "Journal of Manufacturing Systems",
+    "kind": "journal"
+  },
+  {
+    "id": "processcarbon",
+    "area": "industry",
+    "type": "应用",
+    "tags": [
+      "工业决策",
+      "碳排放",
+      "智能制造"
+    ],
+    "zh": "用自主智能体辅助制造碳排放决策",
+    "summary": "ProcessCarbonAgent 将制造过程的碳排放纳入智能体决策，拓展了以交付时间和成本为目标的视角。",
+    "level": 1,
+    "title": "ProcessCarbonAgent: A large language models-empowered autonomous agent for decision-making in manufacturing carbon emission management",
+    "doi": "10.1016/j.jmsy.2024.08.008",
+    "date": "2024-10",
+    "authors": [
+      "Tao Wu",
+      "Jie Li",
+      "Jinsong Bao",
+      "Qiang Liu"
+    ],
+    "venue": "Journal of Manufacturing Systems",
+    "kind": "journal"
+  },
+  {
+    "id": "coordination",
+    "area": "other",
+    "type": "方法",
+    "tags": [
+      "任务规划",
+      "多智能体",
+      "智能制造"
+    ],
+    "zh": "制造智能体如何适应任务变化",
+    "summary": "研究语言模型如何帮助多个制造智能体重新规划任务并协调相互依赖的操作。",
+    "level": 1,
+    "title": "Adaptive task planning and coordination in multi-agent manufacturing systems using large language models",
+    "doi": "10.1016/j.rcim.2026.103245",
+    "date": "2026-08",
+    "authors": [
+      "Jonghan Lim",
+      "Jiabao Zhao",
+      "Ezekiel Hernandez",
+      "Ilya Kovalenko"
+    ],
+    "venue": "Robotics and Computer-Integrated Manufacturing",
+    "kind": "journal"
+  },
+  {
+    "id": "printmind",
+    "area": "other",
+    "type": "系统",
+    "tags": [
+      "知识图谱",
+      "增材制造",
+      "智能制造"
+    ],
+    "zh": "把动态知识图谱用于增材制造",
+    "summary": "3DprintMIND 将语言模型与持续更新的制造知识图谱结合，为三维打印过程提供任务支持。",
+    "level": 1,
+    "title": "3DprintMIND: An AI-Agent system using large language models and dynamic manufacturing knowledge graphs for smart manufacturing",
+    "doi": "10.1016/j.rcim.2025.103214",
+    "date": "2026-06",
+    "authors": [
+      "Laiyi Li",
+      "Yongwen Zhang",
+      "Inno Lorren Désir Makanda",
+      "Pingyu Jiang"
+    ],
+    "venue": "Robotics and Computer-Integrated Manufacturing",
+    "kind": "journal"
+  },
+  {
+    "id": "hybridmas",
+    "area": "industry",
+    "type": "系统",
+    "tags": [
+      "数据分析",
+      "智能制造",
+      "多智能体"
+    ],
+    "zh": "将语言模型规划与传统制造智能体协同",
+    "summary": "规划智能体组织数据模式识别、特征分析和模型选择，由不同执行角色承担具体任务。",
+    "level": 1,
+    "title": "Hybrid agentic AI and multi-agent systems in smart manufacturing",
+    "doi": "10.1016/j.jmsy.2026.04.002",
+    "date": "2026-06",
+    "authors": [
+      "Mojtaba A. Farahani",
+      "Md Irfan Khan",
+      "Thorsten Wuest"
+    ],
+    "venue": "Journal of Manufacturing Systems",
+    "kind": "journal"
+  },
+  {
+    "id": "sciagents",
+    "area": "science",
+    "type": "方法",
+    "tags": [
+      "知识图谱",
+      "自主科研",
+      "多智能体",
+      "材料设计"
+    ],
+    "zh": "通过多智能体图推理寻找仿生材料思路",
+    "summary": "SciAgents 利用图谱中的跨领域联系组织材料研究假设，通过多个角色检查方案及局限。",
+    "level": 1,
+    "title": "SciAgents: Automating Scientific Discovery Through Bioinspired Multi‐Agent Intelligent Graph Reasoning",
+    "doi": "10.1002/adma.202413523",
+    "date": "2024-12-18",
+    "authors": [
+      "Alireza Ghafarollahi",
+      "Markus J. Buehler"
+    ],
+    "venue": "Advanced Materials",
+    "kind": "journal"
+  },
+  {
+    "id": "sciencepipeline",
+    "area": "science",
+    "type": "综述",
+    "tags": [
+      "自主科研",
+      "实验设计",
+      "科学发现"
+    ],
+    "zh": "大语言模型如何参与科学发现与实验",
+    "summary": "梳理从提出问题、开展实验到生成科研内容的不同用途，讨论贯穿研究流程的评估问题。",
+    "level": 1,
+    "title": "Transforming Science with Large Language Models: A Survey on AI-assisted Scientific Discovery, Experimentation, Content Generation, and Evaluation",
+    "doi": "10.1145/3845596",
+    "date": "2026-10-29",
+    "authors": [
+      "Steffen Eger",
+      "Yong Cao",
+      "Jennifer D'Souza",
+      "Andreas Geiger",
+      "Christian Greisinger",
+      "Stephanie Gross",
+      "Yufang Hou",
+      "Brigitte Krenn",
+      "Anne Lauscher",
+      "Yizhi Li",
+      "Chenghua Lin",
+      "Nafise Moosavi",
+      "Wei Zhao",
+      "Tristan Miller"
+    ],
+    "venue": "ACM Computing Surveys",
+    "kind": "journal"
+  },
+  {
+    "id": "llm4sr",
+    "area": "science",
+    "type": "综述",
+    "tags": [
+      "自主科研",
+      "文献检索",
+      "研究流程"
+    ],
+    "zh": "面向科学研究的大语言模型综述",
+    "summary": "LLM4SR 从科研任务出发整理语言模型的使用方式，为比较研究助手与自主研究系统提供入口。",
+    "level": 1,
+    "title": "LLM4SR: A Survey on Large Language Models for Scientific Research",
+    "doi": "10.1145/3873141",
+    "date": "2026-12-17",
+    "authors": [
+      "Ziming Luo",
+      "Zoling Yang",
+      "Zexin Xu",
+      "Wei Yang",
+      "Xinya Du"
+    ],
+    "venue": "ACM Computing Surveys",
+    "kind": "journal"
+  },
+  {
+    "id": "swe-review",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "软件工程",
+      "工具调用",
+      "代码智能体"
+    ],
+    "zh": "软件工程智能体研究综述",
+    "summary": "关注智能体怎样访问代码仓库、使用外部工具并处理软件工程中的连续任务。",
+    "level": 1,
+    "title": "Large Language Model-Based Agents for Software Engineering: A Survey",
+    "doi": "10.1145/3796507",
+    "date": "2026-12-16",
+    "authors": [
+      "Junwei Liu",
+      "Kaixin Wang",
+      "Yixuan Chen",
+      "Xin Peng",
+      "Zhenpeng Chen",
+      "Lingming Zhang",
+      "Yiling Lou"
+    ],
+    "venue": "ACM Transactions on Software Engineering and Methodology",
+    "kind": "journal"
+  },
+  {
+    "id": "actionreview",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "工具调用",
+      "智能体架构",
+      "环境交互"
+    ],
+    "zh": "从自然语言到自主行动与工具使用",
+    "summary": "系统讨论语言模型如何通过规划、工具选择与环境交互扩展到自主任务执行。",
+    "level": 1,
+    "title": "From language to action: a review of large language models as autonomous agents and tool users",
+    "doi": "10.1007/s10462-025-11471-9",
+    "date": "2026-01-06",
+    "authors": [
+      "Sadia Sultana Chowa",
+      "Riasad Alvi",
+      "Subhey Sadi Rahman",
+      "Md Abdur Rahman",
+      "Mohaimenul Azam Khan Raiaan",
+      "Md Rafiqul Islam",
+      "Mukhtar Hussain",
+      "Sami Azam"
+    ],
+    "venue": "Artificial Intelligence Review",
+    "kind": "journal"
+  },
+  {
+    "id": "aiops",
+    "area": "industry",
+    "type": "综述",
+    "tags": [
+      "根因分析",
+      "日志分析",
+      "预测性维护"
+    ],
+    "zh": "大语言模型时代的智能运维综述",
+    "summary": "梳理语言模型在智能运维任务中的能力与限制，为工业异常分析提供可迁移的方法。",
+    "level": 1,
+    "title": "A Survey of AIOps in the Era of Large Language Models",
+    "doi": "10.1145/3746635",
+    "date": "2025-09-09",
+    "authors": [
+      "Lingzhe Zhang",
+      "Tong Jia",
+      "Mengxi Jia",
+      "Yifan Wu",
+      "Aiwei Liu",
+      "Yong Yang",
+      "Zhonghai Wu",
+      "Xuming Hu",
+      "Philip Yu",
+      "Ying Li"
+    ],
+    "venue": "ACM Computing Surveys",
+    "kind": "journal"
+  },
+  {
+    "id": "generalization",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "评测",
+      "泛化",
+      "可靠性"
+    ],
+    "zh": "如何判断智能体能否适应新环境",
+    "summary": "比较指令、任务、环境和领域变化下的泛化评估，讨论方差与成本指标的作用。",
+    "level": 1,
+    "title": "Generalizability of Large Language Model-Based Agents: A Comprehensive Survey",
+    "doi": "10.1145/3794858",
+    "date": "2026-04-02",
+    "authors": [
+      "Minxing Zhang",
+      "Yi Yang",
+      "Roy Xie",
+      "Bhuwan Dhingra",
+      "Shuyan Zhou",
+      "Jian Pei"
+    ],
+    "venue": "ACM Computing Surveys",
+    "kind": "journal"
+  },
+  {
+    "id": "trajectory",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "错误恢复",
+      "评测",
+      "轨迹分析"
+    ],
+    "zh": "从失败归因到改进的智能体轨迹分析",
+    "summary": "以执行轨迹为线索，整理如何定位智能体的决策失误并据此改进系统。",
+    "level": 1,
+    "title": "A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement",
+    "doi": "10.1109/tse.2026.3717765",
+    "date": "2026-11",
+    "authors": [
+      "Junjie Wang",
+      "Yawen Wang",
+      "Mengzhuo Chen",
+      "Xiaofei Xie",
+      "Chunyang Chen",
+      "Fangwen Mu",
+      "Zhe Liu",
+      "Qing Wang"
+    ],
+    "venue": "IEEE Transactions on Software Engineering",
+    "kind": "journal"
+  },
+  {
+    "id": "constructionsafety",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "知识图谱",
+      "工业决策",
+      "工程安全"
+    ],
+    "zh": "以知识图谱支持施工安全风险评估",
+    "summary": "把工程知识组织到可检索的图谱中，用智能体辅助施工现场的安全风险评估。",
+    "level": 1,
+    "title": "Agentic system for construction safety risk assessments using large language models and knowledge graphs",
+    "doi": "10.1016/j.aei.2026.104681",
+    "date": "2026-09",
+    "authors": [
+      "Kilian Speiser",
+      "Guido Maciocci",
+      "Frank Boukamp",
+      "Jochen Teizer"
+    ],
+    "venue": "Advanced Engineering Informatics",
+    "kind": "journal"
+  },
+  {
+    "id": "comaikg",
+    "area": "industry",
+    "type": "方法",
+    "tags": [
+      "知识图谱",
+      "工业数据",
+      "多智能体"
+    ],
+    "zh": "自动构建工业知识图谱",
+    "summary": "CoMA-IKG 利用多个语言模型智能体协作，从工业资料中组织可供后续分析的实体与关系。",
+    "level": 1,
+    "title": "CoMA-IKG: LLM-Driven Multiagent Framework for Automated Construction of Industrial Knowledge Graph",
+    "doi": "10.1109/tii.2026.3660116",
+    "date": "2026-06",
+    "authors": [
+      "Jing Zhang",
+      "Haiteng Wang",
+      "Zidi Jia",
+      "Jiabao Dong",
+      "Lei Ren"
+    ],
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "kind": "journal"
+  },
+  {
+    "id": "hrcmemory",
+    "area": "other",
+    "type": "方法",
+    "tags": [
+      "人机协作",
+      "记忆",
+      "机器人"
+    ],
+    "zh": "通过记忆保持人机协作中的上下文一致",
+    "summary": "考察机器人与人共同完成任务时，记忆如何帮助双方持续对齐工作上下文。",
+    "level": 1,
+    "title": "Agentic HRC: Achieving context alignment via memory for Human–Robot Collaboration",
+    "doi": "10.1016/j.rcim.2026.103307",
+    "date": "2026-10",
+    "authors": [
+      "Jiahui Si",
+      "Wenchao Li",
+      "Xi Chen",
+      "Jianhao Lv",
+      "Jie Li",
+      "Tao Peng",
+      "Jinsong Bao"
+    ],
+    "venue": "Robotics and Computer-Integrated Manufacturing",
+    "kind": "journal"
+  },
+  {
+    "id": "dfarag",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "装配设计",
+      "检索增强",
+      "微调"
+    ],
+    "zh": "用智能体评估面向装配的设计",
+    "summary": "结合微调和基于资产管理壳的检索增强，对零件或产品的装配设计进行自动评估。",
+    "level": 1,
+    "title": "LLM Agent-driven Automated DFA Assessment with Fine-tuning and AAS-based RAG",
+    "doi": "10.1016/j.rcim.2026.103325",
+    "date": "2026-12",
+    "authors": [
+      "Jiaxin Liu",
+      "Xiaofeng Zhou",
+      "Suyang Yu",
+      "Xun Duan",
+      "Junyi Wang",
+      "Hao Wen",
+      "Jiacheng Zhong",
+      "Zhenpeng Dou"
+    ],
+    "venue": "Robotics and Computer-Integrated Manufacturing",
+    "kind": "journal"
+  },
+  {
+    "id": "aeroharness",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "人机协作",
+      "航空航天",
+      "机器人"
+    ],
+    "zh": "面向航空线束装配的自主协作智能体",
+    "summary": "在航空线束装配任务中组织人与机器人的协作，突出装配顺序和任务协调问题。",
+    "level": 1,
+    "title": "LLM based autonomous agent of human-robot collaboration for aerospace wire harnessing assembly",
+    "doi": "10.1016/j.rcim.2025.103120",
+    "date": "2026-02",
+    "authors": [
+      "Yiwei Wang",
+      "Qi Guo",
+      "Lianyu Zheng",
+      "Binbin Wang",
+      "Pai Zheng",
+      "Zhonghua Qi"
+    ],
+    "venue": "Robotics and Computer-Integrated Manufacturing",
+    "kind": "journal"
+  },
+  {
+    "id": "scidata",
+    "area": "science",
+    "type": "系统",
+    "tags": [
+      "数据分析",
+      "自主科研",
+      "数据治理"
+    ],
+    "zh": "面向科学大模型的智能体数据引擎",
+    "summary": "研究智能体在科学大模型的数据准备环节可以承担哪些工作，补充实验自动化之前的数据处理视角。",
+    "level": 1,
+    "title": "Agentic intelligent data engine for scientific large language models",
+    "doi": "10.1038/s41467-026-78887-x",
+    "date": "2026-11-04",
+    "authors": [
+      "Shufang Xie",
+      "Zequn Liu",
+      "Pan Deng",
+      "Renqian Luo",
+      "Yingce Xia",
+      "Tao Qin",
+      "Rui Yan"
+    ],
+    "venue": "Nature Communications",
+    "kind": "journal"
+  },
+  {
+    "id": "knowndesign",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "工程知识",
+      "推理",
+      "生成式设计"
+    ],
+    "zh": "将领域知识引入工程设计推理",
+    "summary": "围绕工程设计任务，把专门知识和大语言模型推理组织到智能体框架中。",
+    "level": 1,
+    "title": "An agentic knowledge-infused reasoning framework for engineering design based on large language models",
+    "doi": "10.1080/09544828.2026.2680617",
+    "date": "2026-05-29",
+    "authors": [
+      "Ruihao Li",
+      "Chong Chen",
+      "Xinhao Li",
+      "Hongbin Zhang",
+      "Tao Wang",
+      "Lianglun Cheng"
+    ],
+    "venue": "Journal of Engineering Design",
+    "kind": "journal"
+  },
+  {
+    "id": "codesign",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "生成式设计",
+      "人机协作",
+      "可解释性"
+    ],
+    "zh": "让生成式设计协作过程可以解释",
+    "summary": "研究大语言模型支持的协作设计如何呈现生成方案背后的理由。",
+    "level": 1,
+    "title": "Interpretable generative design intelligence: an LLM-enabled AI agentic collaborative approach",
+    "doi": "10.1080/09544828.2026.2680611",
+    "date": "2026-11-24",
+    "authors": [
+      "Lingkang Li",
+      "Ru Wang",
+      "Haokun Li",
+      "Kerun Li",
+      "Wei Luo"
+    ],
+    "venue": "Journal of Engineering Design",
+    "kind": "journal"
+  },
+  {
+    "id": "twinchat",
+    "area": "other",
+    "type": "应用",
+    "tags": [
+      "数字孪生",
+      "多智能体",
+      "知识图谱"
+    ],
+    "zh": "用自然语言查询图结构数字孪生",
+    "summary": "多个智能体协助用户与图结构数字孪生交互，把自然语言需求映射到模型中的实体和关系。",
+    "level": 1,
+    "title": "LLM-enabled multi-agent framework for natural language interaction with graph-based digital twins",
+    "doi": "10.1016/j.autcon.2026.106791",
+    "date": "2026-03",
+    "authors": [
+      "Yuandong Pan",
+      "Mudan Wang",
+      "Linjun Lu",
+      "Rabindra Lamsal",
+      "Erika Pärn",
+      "Sisi Zlatanova",
+      "Ioannis Brilakis"
+    ],
+    "venue": "Automation in Construction",
+    "kind": "journal"
+  },
+  {
+    "id": "flexcad",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAD",
+      "微调",
+      "参数化建模"
+    ],
+    "zh": "通过微调语言模型控制不同层级的 CAD 生成",
+    "summary": "FlexCAD 在统一框架中支持从草图、拉伸到面、环和曲线等不同层级的生成控制。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2025/poster/29237",
+    "date": "2025",
+    "kind": "conference",
+    "title": "FlexCAD: Unified and Versatile Controllable CAD Generation with Fine-tuned Large Language Models",
+    "authors": [
+      "Zhanwei Zhang",
+      "Shizhao Sun",
+      "Wenxiao Wang",
+      "Deng Cai",
+      "Jiang Bian"
+    ]
+  },
+  {
+    "id": "agentgymrl",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "强化学习",
+      "长程任务",
+      "环境交互"
+    ],
+    "zh": "用多轮强化学习训练长程决策智能体",
+    "summary": "AgentGym-RL 为语言智能体提供多轮训练流程，针对持续交互中需要长期规划的任务。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2026/poster/10008785",
+    "date": "2026",
+    "kind": "conference",
+    "title": "AgentGym-RL: An Open-Source Framework to Train LLM Agents for Long-Horizon Decision Making via Multi-Turn RL",
+    "authors": [
+      "Zhiheng Xi",
+      "Jixuan Huang",
+      "Chenyang Liao",
+      "Baodai Huang",
+      "Jiaqi Liu",
+      "Honglin Guo",
+      "yajie yang",
+      "Rui Zheng",
+      "Junjie Ye",
+      "Jiazheng Zhang",
+      "Wenxiang Chen",
+      "Wei He",
+      "Yiwen Ding",
+      "Guanyu Li",
+      "Zehui Chen",
+      "Zhengyin Du",
+      "Xuesong Yao",
+      "Yufei Xu",
+      "Jiecao Chen",
+      "Tao Gui",
+      "Zuxuan Wu",
+      "Qi Zhang",
+      "Xuanjing Huang",
+      "Yu-Gang Jiang"
+    ]
+  },
+  {
+    "id": "tsexam",
+    "area": "industry",
+    "type": "基准",
+    "tags": [
+      "时间序列",
+      "推理",
+      "评测"
+    ],
+    "zh": "批量构建时间序列推理任务",
+    "summary": "将智能体用于生成时序推理评测，扩展对时间序列理解能力的检查范围。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2026/poster/10010760",
+    "date": "2026",
+    "kind": "conference",
+    "title": "TimeSeriesExamAgent: Creating Time Series Reasoning Benchmarks at Scale",
+    "authors": [
+      "Malgorzata Gwiazda",
+      "Yifu Cai",
+      "Mononito Goswami",
+      "Arjun Choudhry",
+      "Artur Dubrawski"
+    ]
+  },
+  {
+    "id": "preferencebo",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "贝叶斯优化",
+      "设计偏好",
+      "科学发现"
+    ],
+    "zh": "用语言模型表达偏好以指导贝叶斯优化",
+    "summary": "将偏好信息引入贝叶斯优化，为有限实验预算下选择下一次测量提供另一种思路。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2026/poster/10010010",
+    "date": "2026",
+    "kind": "conference",
+    "title": "Unleashing LLMs in Bayesian Optimization: Preference-Guided Framework for Scientific Discovery",
+    "authors": [
+      "Xinzhe Yuan",
+      "Zhuo Chen",
+      "Jianshu Zhang",
+      "Huan Xiong",
+      "Nanyang Ye",
+      "Yuqiang Li",
+      "Qinying Gu"
+    ]
+  },
+  {
+    "id": "astabench",
+    "area": "science",
+    "type": "基准",
+    "tags": [
+      "自主科研",
+      "评测",
+      "研究流程"
+    ],
+    "zh": "用多类科学研究任务评测智能体",
+    "summary": "AstaBench 用一组研究任务评估科学智能体，适合比较文献综合、分析和实际执行等不同阶段。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2026/poster/10009971",
+    "date": "2026",
+    "kind": "conference",
+    "title": "AstaBench: Rigorous Benchmarking of AI Agents with a Scientific Research Suite",
+    "authors": [
+      "Jonathan Bragg",
+      "Mike D&amp;#x27;Arcy",
+      "Nishant Balepur",
+      "Dan Bareket",
+      "Bhavana Dalvi Mishra",
+      "Sergey Feldman",
+      "Dany Haddad",
+      "Jena Hwang",
+      "Peter Jansen",
+      "Varsha Kishore",
+      "Bodhisattwa Prasad Majumder",
+      "Aakanksha Naik",
+      "Sigal Rahamimov",
+      "Kyle Richardson",
+      "Amanpreet Singh",
+      "Harshit Surana",
+      "Aryeh Tiktinsky",
+      "Rosni Vasu",
+      "Guy Wiener",
+      "Chloe Anastasiades",
+      "Stefanus Candra",
+      "Jason Dunkelberger",
+      "Daniel Emery",
+      "Rob Evans",
+      "Malachi Hamada",
+      "Regan Huff",
+      "Rodney Kinney",
+      "Matt Latzke",
+      "Jaron Lochner",
+      "Ruben Lozano-Aguilera",
+      "Ngoc-Uyen Nguyen",
+      "Smita Rao",
+      "Amber Tanaka",
+      "Brooke Vlahos",
+      "Peter Clark",
+      "Doug Downey",
+      "Yoav Goldberg",
+      "Ashish Sabharwal",
+      "Daniel Weld"
+    ]
+  },
+  {
+    "id": "multiscience",
+    "area": "science",
+    "type": "方法",
+    "tags": [
+      "多模态",
+      "数据分析",
+      "科学发现"
+    ],
+    "zh": "用多模态数据支持智能体开展科学发现",
+    "summary": "关注科学问题中的多种数据表示，研究语言智能体如何把数据分析与发现过程联系起来。",
+    "level": 1,
+    "venue": "ICLR",
+    "edition": "https://iclr.cc/virtual/2026/poster/10007776",
+    "date": "2026",
+    "kind": "conference",
+    "title": "Towards Multimodal Data-Driven Scientific Discovery Powered by LLM Agents",
+    "authors": [
+      "Fan Liu",
+      "Xiaozhao Zeng",
+      "Hao Liu"
+    ]
+  },
+  {
+    "id": "amem",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "记忆",
+      "反思",
+      "知识组织"
+    ],
+    "zh": "让智能体自主组织长期记忆",
+    "summary": "A-Mem 为经历生成结构化笔记，在存入新信息时连接和修改已有记忆，支持后续检索。",
+    "level": 1,
+    "venue": "NeurIPS",
+    "edition": "https://neurips.cc/virtual/2025/poster/119020",
+    "date": "2025",
+    "kind": "conference",
+    "title": "A-Mem: Agentic Memory for LLM Agents",
+    "authors": [
+      "Wujiang Xu",
+      "Zujie Liang",
+      "Kai Mei",
+      "Hang Gao",
+      "Juntao Tan",
+      "Yongfeng Zhang"
+    ]
+  },
+  {
+    "id": "manyminds",
+    "area": "industry",
+    "type": "方法",
+    "tags": [
+      "时间序列",
+      "多智能体",
+      "预测"
+    ],
+    "zh": "通过子任务分工与智能体协作完成时序预测",
+    "summary": "面向统计特性和预测跨度各异的时间序列，将不同预测子任务交给专门角色协同处理。",
+    "level": 1,
+    "venue": "NeurIPS",
+    "edition": "https://neurips.cc/virtual/2025/poster/117740",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Many Minds, One Goal: Time Series Forecasting via Sub-task Specialization and Inter-agent Cooperation",
+    "authors": [
+      "Qihe Huang",
+      "Zhengyang Zhou",
+      "Yangze Li",
+      "Kuo Yang",
+      "Binwu Wang",
+      "Yang Wang"
+    ]
+  },
+  {
+    "id": "geocad",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAD",
+      "几何校验",
+      "局部编辑"
+    ],
+    "zh": "控制 CAD 模型的局部几何生成",
+    "summary": "GeoCAD 研究如何根据指令生成特定局部结构，适合关注已有设计的局部修改任务。",
+    "level": 1,
+    "venue": "NeurIPS",
+    "edition": "https://neurips.cc/virtual/2025/poster/120273",
+    "date": "2025",
+    "kind": "conference",
+    "title": "GeoCAD: Local Geometry-Controllable CAD Generation with Large Language Models",
+    "authors": [
+      "Zhanwei Zhang",
+      "kaiyuan liu",
+      "Junjie Liu",
+      "Wenxiao Wang",
+      "Binbin Lin",
+      "Liang Xie",
+      "Chen Shen",
+      "Deng Cai"
+    ]
+  },
+  {
+    "id": "bilevel",
+    "area": "science",
+    "type": "方法",
+    "tags": [
+      "物理验证",
+      "迭代优化",
+      "科学发现"
+    ],
+    "zh": "让语言模型与仿真器协作完成双层优化",
+    "summary": "上层提出物理解释或候选模型，下层依托仿真反馈调整参数，将观测与假设联系起来。",
+    "level": 1,
+    "venue": "ICML",
+    "edition": "https://proceedings.mlr.press/v235/ma24m.html",
+    "date": "2024",
+    "kind": "conference",
+    "title": "LLM and Simulation as Bilevel Optimizers: A New Paradigm to Advance Physical Scientific Discovery",
+    "authors": [
+      "Pingchuan Ma",
+      "Tsun-Hsuan Wang",
+      "Minghao Guo",
+      "Zhiqing Sun",
+      "Joshua B. Tenenbaum",
+      "Daniela Rus",
+      "Chuang Gan",
+      "Wojciech Matusik"
+    ]
+  },
+  {
+    "id": "awm",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "记忆",
+      "技能学习",
+      "长程任务"
+    ],
+    "zh": "从执行经验中归纳可复用工作流",
+    "summary": "Agent Workflow Memory 从历史任务抽取重复操作，帮助智能体解决后续的多步任务。",
+    "level": 1,
+    "venue": "ICML",
+    "edition": "https://proceedings.mlr.press/v267/wang25bx.html",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Agent Workflow Memory",
+    "authors": [
+      "Zora Zhiruo Wang",
+      "Jiayuan Mao",
+      "Daniel Fried",
+      "Graham Neubig"
+    ]
+  },
+  {
+    "id": "visualcad",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAD",
+      "多模态",
+      "生成式设计"
+    ],
+    "zh": "把视觉反馈引入文本到 CAD 的生成过程",
+    "summary": "把渲染结果与参数化建模序列结合，为文本生成几何提供额外视觉监督。",
+    "level": 1,
+    "venue": "ICML",
+    "edition": "https://proceedings.mlr.press/v267/wang25eg.html",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Text-to-CAD Generation Through Infusing Visual Feedback in Large Language Models",
+    "authors": [
+      "Ruiyu Wang",
+      "Yu Yuan",
+      "Shizhao Sun",
+      "Jiang Bian"
+    ]
+  },
+  {
+    "id": "datascienceagents",
+    "area": "industry",
+    "type": "基准",
+    "tags": [
+      "数据分析",
+      "代码生成",
+      "评测"
+    ],
+    "zh": "数据科学智能体的能力评测",
+    "summary": "用数据科学任务考察智能体如何读取数据、编写代码并交付分析结果。",
+    "level": 1,
+    "venue": "ACL",
+    "edition": "https://aclanthology.org/2024.acl-long.308/",
+    "date": "2024",
+    "kind": "conference",
+    "title": "Benchmarking Data Science Agents",
+    "authors": [
+      "Yuge Zhang",
+      "Qiyang Jiang",
+      "XingyuHan XingyuHan",
+      "Nan Chen",
+      "Yuqing Yang",
+      "Kan Ren"
+    ],
+    "doi": "10.18653/v1/2024.acl-long.308"
+  },
+  {
+    "id": "abgen",
+    "area": "science",
+    "type": "基准",
+    "tags": [
+      "实验设计",
+      "消融实验",
+      "评测"
+    ],
+    "zh": "智能体能否设计有解释力的消融实验",
+    "summary": "AbGen 评估大模型设计消融对照及分析实验结果的能力，为方法论文中的模块贡献分析提供参考。",
+    "level": 1,
+    "venue": "ACL",
+    "edition": "https://aclanthology.org/2025.acl-long.611/",
+    "date": "2025",
+    "kind": "conference",
+    "title": "AbGen: Evaluating Large Language Models in Ablation Study Design and Evaluation for Scientific Research",
+    "authors": [
+      "Yilun Zhao",
+      "Weiyuan Chen",
+      "Zhijian Xu",
+      "Manasi Patwardhan",
+      "Chengye Wang",
+      "Yixin Liu",
+      "Lovekesh Vig",
+      "Arman Cohan"
+    ],
+    "doi": "10.18653/v1/2025.acl-long.611"
+  },
+  {
+    "id": "agentgym",
+    "area": "general",
+    "type": "基准",
+    "tags": [
+      "环境交互",
+      "评测",
+      "技能学习"
+    ],
+    "zh": "跨环境评估和训练语言智能体",
+    "summary": "AgentGym 把不同交互环境组织到统一框架，用于比较智能体的学习和任务迁移。",
+    "level": 1,
+    "venue": "ACL",
+    "edition": "https://aclanthology.org/2025.acl-long.1355/",
+    "date": "2025",
+    "kind": "conference",
+    "title": "AgentGym: Evaluating and Training Large Language Model-based Agents across Diverse Environments",
+    "authors": [
+      "Zhiheng Xi",
+      "Yiwen Ding",
+      "Wenxiang Chen",
+      "Boyang Hong",
+      "Honglin Guo",
+      "Junzhe Wang",
+      "Xin Guo",
+      "Dingwen Yang",
+      "Chenyang Liao",
+      "Wei He",
+      "Songyang Gao",
+      "Lu Chen",
+      "Rui Zheng",
+      "Yicheng Zou",
+      "Tao Gui",
+      "Qi Zhang",
+      "Xipeng Qiu",
+      "Xuanjing Huang",
+      "Zuxuan Wu",
+      "Yu-Gang Jiang"
+    ],
+    "doi": "10.18653/v1/2025.acl-long.1355"
+  },
+  {
+    "id": "novelidea",
+    "area": "science",
+    "type": "基准",
+    "tags": [
+      "假设生成",
+      "评测",
+      "文献检索"
+    ],
+    "zh": "检验语言模型提出研究想法的新颖性",
+    "summary": "考察语言模型形成新研究创意的能力，适合与基于文献迭代生成问题的方法对照。",
+    "level": 1,
+    "venue": "EMNLP",
+    "edition": "https://aclanthology.org/2025.emnlp-main.1704/",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Can Large Language Models Unlock Novel Scientific Research Ideas?",
+    "authors": [
+      "Sandeep Kumar",
+      "Tirthankar Ghosal",
+      "Vinayak Goyal",
+      "Asif Ekbal"
+    ],
+    "doi": "10.18653/v1/2025.emnlp-main.1704"
+  },
+  {
+    "id": "autonomysurvey",
+    "area": "science",
+    "type": "综述",
+    "tags": [
+      "自主科研",
+      "科学发现",
+      "研究流程"
+    ],
+    "zh": "从任务自动化到自主科学发现",
+    "summary": "按科研活动梳理语言模型的角色，讨论哪些环节仍取决于人工目标和验证。",
+    "level": 1,
+    "venue": "EMNLP",
+    "edition": "https://aclanthology.org/2025.emnlp-main.895/",
+    "date": "2025",
+    "kind": "conference",
+    "title": "From Automation to Autonomy: A Survey on Large Language Models in Scientific Discovery",
+    "authors": [
+      "Tianshi Zheng",
+      "Zheye Deng",
+      "Hong Ting Tsang",
+      "Weiqi Wang",
+      "Jiaxin Bai",
+      "Zihao Wang",
+      "Yangqiu Song"
+    ],
+    "doi": "10.18653/v1/2025.emnlp-main.895"
+  },
+  {
+    "id": "brep",
+    "area": "sim",
+    "type": "方法",
+    "tags": [
+      "CAD",
+      "代码生成",
+      "几何校验"
+    ],
+    "zh": "用边界表示基元指导 CAD 程序生成",
+    "summary": "把文本描述与 B-Rep 几何基元联系起来，研究如何提高建模程序的几何保真度。",
+    "level": 1,
+    "venue": "ICML",
+    "edition": "https://icml.cc/virtual/2026/poster/62121",
+    "date": "2026",
+    "kind": "conference",
+    "title": "Towards High-Fidelity CAD Generation via LLM-Driven Program Generation and Text-Based B-Rep Primitive Grounding",
+    "authors": [
+      "Jiahao Li",
+      "Qingwang Zhang",
+      "Qiuyu Chen",
+      "Guozhan Qiu",
+      "Yunzhong Lou",
+      "Xiangdong Zhou"
+    ]
+  },
+  {
+    "id": "dsgym",
+    "area": "industry",
+    "type": "基准",
+    "tags": [
+      "数据分析",
+      "评测",
+      "工具调用"
+    ],
+    "zh": "统一评测和训练数据科学智能体",
+    "summary": "DSGym 为数据科学任务的训练与评估提供共同框架，便于对照不同智能体的执行过程。",
+    "level": 1,
+    "venue": "ICML",
+    "edition": "https://icml.cc/virtual/2026/poster/66567",
+    "date": "2026",
+    "kind": "conference",
+    "title": "DSGym: A Standardized and Holistic Framework for Evaluating and Training Data Science Agents",
+    "authors": [
+      "Fan Nie",
+      "Junlin Wang",
+      "Harper Hua",
+      "Federico Bianchi",
+      "Yongchan Kwon",
+      "Zhenting Qi",
+      "Owen Queen",
+      "Shang Zhu",
+      "James Zou"
+    ]
+  },
+  {
+    "id": "credit",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "多智能体",
+      "强化学习",
+      "任务规划"
+    ],
+    "zh": "用预训练语言模型辅助多智能体信用分配",
+    "summary": "为稀疏奖励的多智能体任务生成子目标，帮助识别不同角色为整体目标做出的贡献。",
+    "level": 1,
+    "venue": "AISTATS",
+    "edition": "https://proceedings.mlr.press/v258/li25e.html",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Multi-Agent Credit Assignment with Pretrained Language Models",
+    "authors": [
+      "Wenhao Li",
+      "Dan Qiao",
+      "Baoxiang Wang",
+      "Xiangfeng Wang",
+      "Wei Yin",
+      "Hao Shen",
+      "Bo Jin",
+      "Hongyuan Zha"
+    ]
+  },
+  {
+    "id": "mfbo",
+    "area": "design",
+    "type": "方法",
+    "tags": [
+      "贝叶斯优化",
+      "多保真",
+      "仿真预算"
+    ],
+    "zh": "面向多保真计算的稳健贝叶斯优化",
+    "summary": "通过深度核与分区策略利用不同成本的信息源，为智能体调度粗、细仿真提供优化基线。",
+    "level": 1,
+    "venue": "AISTATS",
+    "edition": "https://proceedings.mlr.press/v258/zhang25g.html",
+    "date": "2025",
+    "kind": "conference",
+    "title": "Robust Multi-fidelity Bayesian Optimization with Deep Kernel and Partition",
+    "authors": [
+      "Fengxue Zhang",
+      "Thomas Desautels",
+      "Yuxin Chen"
+    ]
+  },
+  {
+    "id": "paperqa",
+    "area": "science",
+    "type": "方法",
+    "tags": [
+      "文献检索",
+      "检索增强",
+      "引用"
+    ],
+    "zh": "用可追溯的文献证据回答研究问题",
+    "summary": "检索与问题相关的论文片段，筛选证据后生成带有出处的回答。",
+    "title": "PaperQA: Retrieval-Augmented Generative Agent for Scientific Research",
+    "authors": [
+      "Jakub Lála",
+      "Odhran O'Donoghue",
+      "Aleksandar Shtedritski",
+      "Sam Cox",
+      "Samuel G. Rodriques",
+      "Andrew D. White"
+    ],
+    "date": "2023-12-08",
+    "arxiv": "2312.07559",
     "venue": "arXiv",
-    "notes": [
-      "代码可编译、满足形式化规格、吻合现场工艺分别需要不同证据。可沿基准构造过程检查自然语言是如何进入规格的。",
-      "形式验证对已有规格负责，现场遗漏的互锁条件需要单独的需求评审和设备级测试。"
-    ],
-    "level": 2
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "timesurvey",
@@ -1070,10 +4246,13 @@
       "Noelle I. Samia",
       "Kaize Ding"
     ],
-    "date": "2026-08-26",
+    "date": "2026",
     "arxiv": "2608.26226",
-    "venue": "arXiv",
-    "level": 1
+    "venue": "Findings of EMNLP",
+    "level": 1,
+    "first": "2026-08-26",
+    "doi": "10.18653/2026.findings-emnlp.367",
+    "kind": "track"
   },
   {
     "id": "scireview",
@@ -1119,55 +4298,8 @@
     "date": "2025-08-18",
     "arxiv": "2508.14111",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "rise",
-    "area": "general",
-    "type": "综述",
-    "tags": [
-      "智能体架构",
-      "环境交互",
-      "多智能体"
-    ],
-    "zh": "语言模型智能体的兴起与潜力",
-    "summary": "从智能体的感知、内部决策和行动分析单体能力及多智能体互动。",
-    "title": "The Rise and Potential of Large Language Model Based Agents: A Survey",
-    "authors": [
-      "Zhiheng Xi",
-      "Wenxiang Chen",
-      "Xin Guo",
-      "Wei He",
-      "Yiwen Ding",
-      "Boyang Hong",
-      "Ming Zhang",
-      "Junzhe Wang",
-      "Senjie Jin",
-      "Enyu Zhou",
-      "Rui Zheng",
-      "Xiaoran Fan",
-      "Xiao Wang",
-      "Limao Xiong",
-      "Yuhao Zhou",
-      "Weiran Wang",
-      "Changhao Jiang",
-      "Yicheng Zou",
-      "Xiangyang Liu",
-      "Zhangyue Yin",
-      "Shihan Dou",
-      "Rongxiang Weng",
-      "Wensen Cheng",
-      "Qi Zhang",
-      "Wenjuan Qin",
-      "Yongyan Zheng",
-      "Xipeng Qiu",
-      "Xuanjing Huang",
-      "Tao Gui"
-    ],
-    "date": "2023-09-14",
-    "arxiv": "2309.07864",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "mas-survey",
@@ -1180,7 +4312,7 @@
     ],
     "zh": "多智能体系统的进展与挑战",
     "summary": "比较角色分工、通信方式、环境反馈和能力获取路径，梳理多智能体协作研究。",
-    "title": "Large Language Model based Multi-Agents: A Survey of Progress and Challenges",
+    "title": "Large Language Model Based Multi-agents: A Survey of Progress and Challenges",
     "authors": [
       "Taicheng Guo",
       "Xiuying Chen",
@@ -1191,33 +4323,14 @@
       "Olaf Wiest",
       "Xiangliang Zhang"
     ],
-    "date": "2024-01-21",
+    "date": "2024",
     "arxiv": "2402.01680",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "tool-survey",
-    "area": "general",
-    "type": "综述",
-    "tags": [
-      "工具调用",
-      "工具学习",
-      "评测"
-    ],
-    "zh": "面向工具学习的语言模型智能体综述",
-    "summary": "从工具使用过程整理现有工作，帮助定位工具检索、参数生成与结果反馈中的误差。",
-    "venue": "Data Science and Engineering",
-    "date": "2025-06-26",
-    "doi": "10.1007/s41019-025-00296-9",
-    "authors": [
-      "Weikai Xu",
-      "Chengrui Huang",
-      "Shen Gao",
-      "Shuo Shang"
-    ],
-    "title": "LLM-Based Agents for Tool Learning: A Survey",
-    "level": 1
+    "venue": "IJCAI · Survey Track",
+    "level": 1,
+    "first": "2024-01-21",
+    "edition": "https://www.ijcai.org/proceedings/2024/890",
+    "kind": "track",
+    "doi": "10.24963/ijcai.2024/890"
   },
   {
     "id": "eval-survey",
@@ -1237,11 +4350,13 @@
       "Jane Lo",
       "Wendy Yip"
     ],
-    "date": "2025-07-29",
+    "date": "2025-08-03",
     "arxiv": "2507.21504",
-    "venue": "arXiv",
+    "venue": "KDD · Vol. 2",
     "doi": "10.1145/3711896.3736570",
-    "level": 1
+    "level": 1,
+    "first": "2025-07-29",
+    "kind": "track"
   },
   {
     "id": "adapt-survey",
@@ -1294,28 +4409,8 @@
     "date": "2025-12-18",
     "arxiv": "2512.16301",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "manreview",
-    "area": "other",
-    "type": "综述",
-    "tags": [
-      "智能制造",
-      "评测",
-      "工业自动化"
-    ],
-    "zh": "制造业智能体的应用、设计与证据综述",
-    "summary": "按制造环节和系统设计整理应用证据，比较输出质量、任务完成和工业验证覆盖程度。",
-    "venue": "Machine Learning and Knowledge Extraction",
-    "date": "2026-12-01",
-    "doi": "10.3390/make8120414",
-    "authors": [
-      "Nastaran Moradzadeh Farid",
-      "Sara Shafiee"
-    ],
-    "title": "LLM-Based Agentic AI in Manufacturing: A Scoping Review of Applications, System Designs and Evaluation Practices",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "tomaster",
@@ -1340,7 +4435,8 @@
     "date": "2026-07-02",
     "arxiv": "2607.01812",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "topopt",
@@ -1361,29 +4457,8 @@
     "date": "2026-05-22",
     "arxiv": "2605.23273",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "topref",
-    "area": "design",
-    "type": "方法",
-    "tags": [
-      "拓扑优化",
-      "人机协作",
-      "设计偏好"
-    ],
-    "zh": "把主观造型偏好引入拓扑优化",
-    "summary": "通过多轮反馈，将设计者对树状分支等外观的偏好纳入结构修改过程。",
-    "title": "TO-Agents: A Multi-Agent AI Framework for Subjective Preference-Guided Topology Optimization",
-    "authors": [
-      "Isabella A. Stewart",
-      "Hongrui Chen",
-      "Faez Ahmed"
-    ],
-    "date": "2026-05-20",
-    "arxiv": "2605.21622",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "riskset",
@@ -1404,7 +4479,8 @@
     "date": "2026-04-17",
     "arxiv": "2604.16687",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "engiai",
@@ -1427,7 +4503,8 @@
     "date": "2026-05-19",
     "arxiv": "2605.19743",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "dziner",
@@ -1450,128 +4527,8 @@
     "date": "2024-10-04",
     "arxiv": "2410.03963",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "llambo",
-    "area": "design",
-    "type": "方法",
-    "tags": [
-      "贝叶斯优化",
-      "少样本学习"
-    ],
-    "zh": "借助语言模型改进贝叶斯优化",
-    "summary": "把问题描述与少量观测用于初始化、代理建模和候选生成，研究先验知识在冷启动时的价值。",
-    "title": "Large Language Models to Enhance Bayesian Optimization",
-    "authors": [
-      "Tennison Liu",
-      "Nicolás Astorga",
-      "Nabeel Seedat",
-      "Mihaela van der Schaar"
-    ],
-    "date": "2024-02-06",
-    "arxiv": "2402.03921",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "reevo",
-    "area": "design",
-    "type": "方法",
-    "tags": [
-      "进化搜索",
-      "反思",
-      "算法设计"
-    ],
-    "zh": "利用反思式进化搜索启发式算法",
-    "summary": "根据候选程序的表现差异生成语言反馈，再指导启发式规则的交叉与变异。",
-    "title": "ReEvo: Large Language Models as Hyper-Heuristics with Reflective Evolution",
-    "authors": [
-      "Haoran Ye",
-      "Jiarui Wang",
-      "Zhiguang Cao",
-      "Federico Berto",
-      "Chuanbo Hua",
-      "Haeyeon Kim",
-      "Jinkyoo Park",
-      "Guojie Song"
-    ],
-    "date": "2024-02-02",
-    "arxiv": "2402.01145",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "eoh",
-    "area": "design",
-    "type": "方法",
-    "tags": [
-      "进化搜索",
-      "算法设计"
-    ],
-    "zh": "启发式算法的自动进化设计",
-    "summary": "联合演化自然语言策略和可执行代码，用问题实例上的得分筛选后代。",
-    "title": "Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model",
-    "authors": [
-      "Fei Liu",
-      "Xialiang Tong",
-      "Mingxuan Yuan",
-      "Xi Lin",
-      "Fu Luo",
-      "Zhenkun Wang",
-      "Zhichao Lu",
-      "Qingfu Zhang"
-    ],
-    "date": "2024-01-04",
-    "arxiv": "2401.02051",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "optimus",
-    "area": "design",
-    "type": "方法",
-    "tags": [
-      "运筹优化",
-      "数学建模",
-      "工具调用"
-    ],
-    "zh": "从自然语言到可求解的数学规划模型",
-    "summary": "按变量、约束和目标组织长问题描述，生成线性或混合整数规划，并借助求解器调试。",
-    "title": "OptiMUS: Scalable Optimization Modeling with (MI)LP Solvers and Large Language Models",
-    "authors": [
-      "Ali AhmadiTeshnizi",
-      "Wenzhi Gao",
-      "Madeleine Udell"
-    ],
-    "date": "2024-02-15",
-    "arxiv": "2402.10172",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "hull",
-    "area": "design",
-    "type": "应用",
-    "tags": [
-      "船型设计",
-      "水动力学",
-      "检索增强"
-    ],
-    "zh": "高速无人艇船型的知识驱动设计",
-    "summary": "通过相似船型检索与水动力分析，辅助选取船底斜升角，并保存取舍依据。",
-    "venue": "Applied Ocean Research",
-    "date": "2026-12",
-    "doi": "10.1016/j.apor.2026.105350",
-    "authors": [
-      "Rameen Sheikh",
-      "Ashok Kumar",
-      "Pavlos Loizou",
-      "Agus Hasan",
-      "Dong Trong Nguyen"
-    ],
-    "title": "Agentic AI for knowledge-driven hull-form design in high-speed autonomous surface vessels",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "mechatronics",
@@ -1584,7 +4541,7 @@
     ],
     "zh": "多智能体协同完成机电设计",
     "summary": "在机电系统的设计流程中显式加入人工反馈，用实际约束检查各个子系统能否协同工作。",
-    "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+    "venue": "CVPR Workshops",
     "date": "2025-06-11",
     "doi": "10.1109/cvprw67362.2025.00404",
     "authors": [
@@ -1600,87 +4557,8 @@
       "Benny P. L. Lo"
     ],
     "title": "An LLM-Enabled Multi-Agent Autonomous Mechatronics Design Framework",
-    "level": 1
-  },
-  {
-    "id": "chatcfd",
-    "area": "sim",
-    "type": "系统",
-    "tags": [
-      "CFD",
-      "结构化知识",
-      "工具调用"
-    ],
-    "zh": "用结构化知识驱动端到端流体仿真",
-    "summary": "将领域知识嵌入从任务理解到代码生成的流程，同时考察算例完成情况与推理开销。",
-    "title": "ChatCFD: A Large Language Model‐Driven Agent for End‐to‐End Computational Fluid Dynamics Automation with Structured Knowledge and Reasoning",
-    "authors": [
-      "E Fan",
-      "Kang Hu",
-      "Zhuowen Wu",
-      "Jiangyang Ge",
-      "Jiawei Miao",
-      "Yuzhi Zhang",
-      "He Sun",
-      "Weizong Wang",
-      "Tianhan Zhang"
-    ],
-    "date": "2026-01-19",
-    "arxiv": "2506.02019",
-    "venue": "Advanced Intelligent Discovery",
-    "doi": "10.1002/aidi.202500174",
-    "first": "2025-05-28",
-    "level": 1
-  },
-  {
-    "id": "copilot",
-    "area": "sim",
-    "type": "应用",
-    "tags": [
-      "CFD",
-      "MCP",
-      "后处理"
-    ],
-    "zh": "用领域模型和 MCP 协调 CFD 工作流",
-    "summary": "在仿真设置与纠错之外，通过 MCP 接入后处理工具，分开组织推理和计算。",
-    "venue": "Chinese Journal of Aeronautics",
-    "date": "2026-09",
-    "doi": "10.1016/j.cja.2026.104321",
-    "authors": [
-      "Zhehao DONG",
-      "Shanghai DU",
-      "Zhen LU",
-      "Yue YANG"
-    ],
-    "title": "CFD-copilot: Leveraging domain-adapted large language model and model context protocol to enhance simulation automation",
-    "level": 1
-  },
-  {
-    "id": "cfdagent",
-    "area": "sim",
-    "type": "应用",
-    "tags": [
-      "CFD",
-      "多智能体",
-      "绕流"
-    ],
-    "zh": "自然语言驱动的复杂流动多智能体仿真",
-    "summary": "以不同雷诺数下的球体、立方体及圆柱绕流为例，测试自然语言到流场求解的过程。",
-    "venue": "Physics of Fluids",
-    "date": "2025-11-11",
-    "doi": "10.1063/5.0294696",
-    "authors": [
-      "Zhaoyue Xu",
-      "Long Wang",
-      "Chunyu Wang",
-      "Yixin Chen",
-      "Qingyong Luo",
-      "Hua-Dong Yao",
-      "Shizhao Wang",
-      "Guowei He"
-    ],
-    "title": "CFDAgent: A language-guided, zero-shot multi-agent system for complex flow simulation",
-    "level": 1
+    "level": 1,
+    "kind": "track"
   },
   {
     "id": "codingcfd",
@@ -1705,7 +4583,8 @@
     "date": "2026-02-12",
     "arxiv": "2602.11689",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "cfdrecovery",
@@ -1727,7 +4606,8 @@
     "date": "2026-12-10",
     "arxiv": "2612.16358",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "foamrsi",
@@ -1753,7 +4633,8 @@
     "date": "2026-12-15",
     "arxiv": "2612.23954",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "turbulence",
@@ -1776,7 +4657,8 @@
     "date": "2026-11-11",
     "arxiv": "2611.16082",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "abaqus",
@@ -1802,85 +4684,8 @@
     "date": "2026-05-28",
     "arxiv": "2606.00138",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "modsol",
-    "area": "sim",
-    "type": "方法",
-    "tags": [
-      "Abaqus",
-      "有限元",
-      "代码生成",
-      "检索增强"
-    ],
-    "zh": "面向 Abaqus 的有限元代码生成",
-    "summary": "结合结构化推理、动态检索模板和迭代验证，减少建模与求解阶段的脚本错误。",
-    "venue": "IEEE Transactions on Industrial Informatics",
-    "date": "2026-06",
-    "doi": "10.1109/tii.2026.3669495",
-    "authors": [
-      "Zidi Li",
-      "Hongwei Ge",
-      "Guozhi Tang",
-      "Yuxuan Liu"
-    ],
-    "title": "ModSolAgent: Automated Finite Element Code Generation for Abaqus via LLM-Based Agent",
-    "level": 1
-  },
-  {
-    "id": "allfem",
-    "area": "sim",
-    "type": "方法",
-    "tags": [
-      "有限元",
-      "FEniCS",
-      "微调"
-    ],
-    "zh": "针对有限元求解微调语言模型",
-    "summary": "整理可验证的 FEniCS 脚本，覆盖不同方程、计算域和边界条件，用于训练代码生成模型。",
-    "title": "ALL-FEM: Agentic Large Language Models fine-tuned for finite element methods",
-    "authors": [
-      "Rushikesh Deotale",
-      "Adithya Srinivasan",
-      "Mahmoud Golestanian",
-      "Yuan Tian",
-      "Tianyi Zhang",
-      "Pavlos Vlachos",
-      "Hector Gomez"
-    ],
-    "date": "2026-08",
-    "arxiv": "2603.21011",
-    "venue": "Computer Methods in Applied Mechanics and Engineering",
-    "doi": "10.1016/j.cma.2026.118985",
-    "first": "2026-01-08",
-    "level": 1
-  },
-  {
-    "id": "frame",
-    "area": "sim",
-    "type": "方法",
-    "tags": [
-      "有限元",
-      "场分析",
-      "多模态"
-    ],
-    "zh": "让智能体解释有限元场分布",
-    "summary": "研究如何从仿真场中提取物理含义，并把自动评价与领域专家审查进行对照。",
-    "venue": "npj Computational Materials",
-    "date": "2026-12-15",
-    "doi": "10.1038/s41524-026-02387-1",
-    "authors": [
-      "Mahish K. Guru",
-      "Vipul Gupta",
-      "Kartik Bali",
-      "Kevin Linka",
-      "Florian Pyczak",
-      "Noomane Ben Khalifa",
-      "Roland C. Aydin"
-    ],
-    "title": "FRAME: finite element reasoning and AI-agent model engine for generative physics understanding benchmark and fine-tuning",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "caebench",
@@ -1910,7 +4715,8 @@
     "date": "2026-11-16",
     "arxiv": "2611.21273",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "numerics",
@@ -1932,32 +4738,8 @@
     "date": "2026-02-19",
     "arxiv": "2602.17607",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "text2cad",
-    "area": "sim",
-    "type": "方法",
-    "tags": [
-      "CAD",
-      "参数化建模",
-      "生成式设计"
-    ],
-    "zh": "从不同专业程度的文本生成 CAD 序列",
-    "summary": "把由浅入深的文本说明与三维模型对应，学习可编辑的建模操作序列。",
-    "title": "Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts",
-    "authors": [
-      "Mohammad Sadil Khan",
-      "Sankalp Sinha",
-      "Talha Uddin Sheikh",
-      "Didier Stricker",
-      "Sk Aziz Ali",
-      "Muhammad Zeshan Afzal"
-    ],
-    "date": "2024-09-25",
-    "arxiv": "2409.17106",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "ideacad",
@@ -1980,7 +4762,8 @@
     "date": "2025-03-06",
     "arxiv": "2503.04417",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "cadsmith",
@@ -2002,31 +4785,8 @@
     "date": "2026-03-27",
     "arxiv": "2603.26512",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "clarify",
-    "area": "sim",
-    "type": "方法",
-    "tags": [
-      "CAD",
-      "需求澄清",
-      "人机协作"
-    ],
-    "zh": "在画图之前补全设计需求",
-    "summary": "先检查文字规格是否含糊或自相矛盾，针对缺失信息提问，再将一致的需求转成建模代码。",
-    "title": "Clarify Before You Draw: Proactive Agents for Robust Text-to-CAD Generation",
-    "authors": [
-      "Bo Yuan",
-      "Zelin Zhao",
-      "Petr Molodyk",
-      "Bin Hu",
-      "Yongxin Chen"
-    ],
-    "date": "2026-02-03",
-    "arxiv": "2602.03045",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "silentcad",
@@ -2048,43 +4808,8 @@
     "date": "2026-11-06",
     "arxiv": "2611.10063",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "dabench",
-    "area": "industry",
-    "type": "基准",
-    "tags": [
-      "数据分析",
-      "表格推理",
-      "评测"
-    ],
-    "zh": "用可检查的答案评估数据分析智能体",
-    "summary": "将表格文件与分析问题配对，检验智能体能否借助代码输出可对照的结果。",
-    "title": "InfiAgent-DABench: Evaluating Agents on Data Analysis Tasks",
-    "authors": [
-      "Xueyu Hu",
-      "Ziyu Zhao",
-      "Shuang Wei",
-      "Ziwei Chai",
-      "Qianli Ma",
-      "Guoyin Wang",
-      "Xuwu Wang",
-      "Jing Su",
-      "Jingjing Xu",
-      "Ming Zhu",
-      "Yao Cheng",
-      "Jianbo Yuan",
-      "Jiwei Li",
-      "Kun Kuang",
-      "Yang Yang",
-      "Hongxia Yang",
-      "Fei Wu"
-    ],
-    "date": "2024-01-10",
-    "arxiv": "2401.05507",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "datasci",
@@ -2112,38 +4837,11 @@
     ],
     "date": "2026",
     "arxiv": "2502.13897",
-    "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
+    "venue": "Findings of ACL",
     "doi": "10.18653/v1/2026.findings-acl.181",
     "first": "2025-02-19",
-    "level": 1
-  },
-  {
-    "id": "dsbench",
-    "area": "industry",
-    "type": "基准",
-    "tags": [
-      "数据分析",
-      "数据建模",
-      "评测"
-    ],
-    "zh": "智能体距离数据科学专家还有多远",
-    "summary": "同时测试现实场景中的数据分析与建模，关注多文件理解和迭代实验能力。",
-    "title": "DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?",
-    "authors": [
-      "Liqiang Jing",
-      "Zhehui Huang",
-      "Xiaoyang Wang",
-      "Wenlin Yao",
-      "Wenhao Yu",
-      "Kaixin Ma",
-      "Hongming Zhang",
-      "Xinya Du",
-      "Dong Yu"
-    ],
-    "date": "2024-09-12",
-    "arxiv": "2409.07703",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "track"
   },
   {
     "id": "manufacturingdata",
@@ -2165,7 +4863,8 @@
       "Sara Shafiee"
     ],
     "title": "Agentic Data Analysis for Intelligent Manufacturing: Benchmark-Driven Evaluation of Agentic vs. Direct LLM Approaches",
-    "level": 1
+    "level": 1,
+    "kind": "track"
   },
   {
     "id": "tracebench",
@@ -2187,7 +4886,8 @@
     "date": "2026-08-27",
     "arxiv": "2608.27182",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "gear",
@@ -2212,30 +4912,8 @@
     "date": "2026-12-08",
     "arxiv": "2612.13230",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "logclean",
-    "area": "industry",
-    "type": "应用",
-    "tags": [
-      "预测性维护",
-      "日志分析",
-      "数据清洗"
-    ],
-    "zh": "用智能体清洗设备维护日志",
-    "summary": "处理检修文本中的拼写与记录错误，分析数据整理对预测性维护流程的影响。",
-    "title": "Cleaning Maintenance Logs with LLM Agents for Improved Predictive Maintenance",
-    "authors": [
-      "Valeriu Dimidov",
-      "Faisal Hawlader",
-      "Sasan Jafarnejad",
-      "Raphaël Frank"
-    ],
-    "date": "2025-11-07",
-    "arxiv": "2511.05311",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "phm",
@@ -2263,7 +4941,8 @@
     "date": "2026-04-02",
     "arxiv": "2604.01532",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "assetops",
@@ -2276,7 +4955,7 @@
     ],
     "zh": "评测工业资产运维任务的自动化能力",
     "summary": "用真实需求编写运维查询，在模拟物联网环境中评估智能体对传感器与工单的协同处理。",
-    "title": "AssetOpsBench: Benchmarking AI Agents for Task Automation in Industrial Asset Operations and Maintenance",
+    "title": "AssetOpsBench: A Real-World Evaluation Benchmark for AI-Driven Task Automation in Industrial Asset Management",
     "authors": [
       "Dhaval Patel",
       "Shuxin Lin",
@@ -2286,61 +4965,17 @@
       "Suryanarayana R Yarrabothula",
       "Roman Vaculin",
       "Natalia Martinez",
-      "Fearghal O'donncha",
+      "Fearghal O'Donncha",
       "Jayant Kalagnanam"
     ],
-    "date": "2025-06-04",
+    "date": "2026-08-08",
     "arxiv": "2506.03828",
-    "venue": "arXiv",
+    "venue": "KDD · Datasets & Benchmarks",
     "doi": "10.1145/3770855.3817562",
-    "level": 1
-  },
-  {
-    "id": "collabfault",
-    "area": "industry",
-    "type": "应用",
-    "tags": [
-      "故障诊断",
-      "人机协作",
-      "信号处理"
-    ],
-    "zh": "按信号来源调度专用故障诊断模型",
-    "summary": "由语言模型解释诊断任务并识别信号来源，再路由到已注册的专用模型。",
-    "venue": "IET Collaborative Intelligent Manufacturing",
-    "date": "2026-09-10",
-    "doi": "10.1049/cim2.70080",
-    "authors": [
-      "Yiming He",
-      "Chao Zhao",
-      "Yunkang Cao",
-      "Weiming Shen"
-    ],
-    "title": "An LLM‐Enabled Human–Machine Collaborative Fault Diagnosis Framework via Industrial AI Agents",
-    "level": 1
-  },
-  {
-    "id": "faultcontrol",
-    "area": "industry",
-    "type": "方法",
-    "tags": [
-      "容错控制",
-      "物理验证",
-      "过程工业"
-    ],
-    "zh": "从故障检测到可执行的容错控制",
-    "summary": "将候选控制动作交给确定性校验器，执行前检查联锁规则、操作范围与动态可行性。",
-    "venue": "Journal of Process Control",
-    "date": "2026-11",
-    "doi": "10.1016/j.jprocont.2026.103855",
-    "authors": [
-      "Javal Vyas",
-      "Milapji Singh Gill",
-      "Artan Markaj",
-      "Felix Gehlhoff",
-      "Mehmet Mercangöz"
-    ],
-    "title": "From detection to action: Using LLM agents for Fault-Tolerant Control",
-    "level": 1
+    "level": 1,
+    "first": "2025-06-04",
+    "kind": "track",
+    "edition": "https://kdd2026.kdd.org/papers/"
   },
   {
     "id": "littlem",
@@ -2356,15 +4991,18 @@
     "title": "little m: An AI Agent for Industrial Process Optimization",
     "authors": [
       "Yongchao Ye",
-      "Xinyu He",
+      "Xinyu he",
       "Dutliff Boshoff",
       "Way Kuo",
       "Lishuai Li"
     ],
-    "date": "2026-09-15",
+    "date": "2026",
     "arxiv": "2609.16680",
-    "venue": "arXiv",
-    "level": 1
+    "venue": "Findings of EMNLP",
+    "level": 1,
+    "first": "2026-09-15",
+    "doi": "10.18653/2026.findings-emnlp.650",
+    "kind": "track"
   },
   {
     "id": "sop",
@@ -2406,10 +5044,12 @@
     ],
     "date": "2026-08-08",
     "arxiv": "2506.08119",
-    "venue": "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2",
+    "venue": "KDD · Datasets & Benchmarks",
     "doi": "10.1145/3770855.3817538",
     "first": "2025-06-09",
-    "level": 1
+    "level": 1,
+    "kind": "track",
+    "edition": "https://kdd2026.kdd.org/papers/"
   },
   {
     "id": "laboratory",
@@ -2435,81 +5075,13 @@
       "Zicheng Liu",
       "Emad Barsoum"
     ],
-    "date": "2025-01-08",
+    "date": "2025",
     "arxiv": "2501.04227",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "coscientist",
-    "area": "science",
-    "type": "系统",
-    "tags": [
-      "假设生成",
-      "多智能体",
-      "科学发现"
-    ],
-    "zh": "通过多智能体协作提出和筛选研究假设",
-    "summary": "围绕研究目标生成多种假设，用相互评议和迭代修订逐步缩小候选集。",
-    "title": "Accelerating scientific discovery with Co-Scientist",
-    "authors": [
-      "Juraj Gottweis",
-      "Wei-Hung Weng",
-      "Alexander Daryin",
-      "Tao Tu",
-      "Petar Sirkovic",
-      "Artiom Myaskovsky",
-      "Grzegorz Glowaty",
-      "Felix Weissenberger",
-      "Alessio Orlandi",
-      "Dan Popovici",
-      "Anil Palepu",
-      "Keran Rong",
-      "Ryutaro Tanno",
-      "Khaled Saab",
-      "Fan Zhang",
-      "Jacob Blum",
-      "Andrew Carroll",
-      "Kavita Kulkarni",
-      "Nenad Tomasev",
-      "Dina Zverinski",
-      "Ivor Rendulic",
-      "Elahe Vedadi",
-      "Florian Hasler",
-      "Luka Rimanic",
-      "Marina Boia",
-      "Ivan Budiselic",
-      "Ben Feinstein",
-      "Mathias Bellaiche",
-      "Tom Sheffer",
-      "Jan Freyberg",
-      "Jeremy Ratcliff",
-      "Ottavia Bertolli",
-      "Katherine Chou",
-      "Avinatan Hassidim",
-      "Burak Gokturk",
-      "Amin Vahdat",
-      "Yuan Guan",
-      "Vikram Dhillon",
-      "Eeshit Dhaval Vaishnav",
-      "Byron Lee",
-      "Tiago R D Costa",
-      "José R Penadés",
-      "Gary Peltz",
-      "Yossi Matias",
-      "James Manyika",
-      "Demis Hassabis",
-      "Yunhan Xu",
-      "Pushmeet Kohli",
-      "Annalisa Pawlosky",
-      "Alan Karthikesalingam",
-      "Vivek Natarajan"
-    ],
-    "date": "2025-02-26",
-    "arxiv": "2502.18864",
-    "venue": "arXiv",
-    "doi": "10.1038/s41586-026-10644-y",
-    "level": 1
+    "venue": "Findings of EMNLP",
+    "level": 1,
+    "first": "2025-01-08",
+    "doi": "10.18653/v1/2025.findings-emnlp.320",
+    "kind": "track"
   },
   {
     "id": "paperqa2",
@@ -2537,30 +5109,8 @@
     "date": "2024-09-10",
     "arxiv": "2409.13740",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "researchagent",
-    "area": "science",
-    "type": "方法",
-    "tags": [
-      "文献检索",
-      "假设生成",
-      "反思"
-    ],
-    "zh": "基于相关论文迭代生成研究创意",
-    "summary": "从核心论文和关联文献提取实体，借助评审反馈逐轮修改问题、方法与实验设想。",
-    "title": "ResearchAgent: Iterative Research Idea Generation over Scientific Literature with Large Language Models",
-    "authors": [
-      "Jinheon Baek",
-      "Sujay Kumar Jauhar",
-      "Silviu Cucerzan",
-      "Sung Ju Hwang"
-    ],
-    "date": "2024-04-11",
-    "arxiv": "2404.07738",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "ideas",
@@ -2572,7 +5122,7 @@
     ],
     "zh": "沿文献演进脉络提出研究问题",
     "summary": "把相关工作整理为前后衔接的研究思路，帮助模型理解方法的演变过程并提出新方向。",
-    "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+    "venue": "Findings of EMNLP",
     "date": "2025",
     "doi": "10.18653/v1/2025.findings-emnlp.477",
     "authors": [
@@ -2592,100 +5142,8 @@
       "Lidong Bing"
     ],
     "title": "Chain of Ideas: Revolutionizing Research Via Novel Idea Development with LLM Agents",
-    "level": 1
-  },
-  {
-    "id": "mlagent",
-    "area": "science",
-    "type": "基准",
-    "tags": [
-      "实验设计",
-      "机器学习",
-      "代码生成"
-    ],
-    "zh": "在机器学习实验中评测语言智能体",
-    "summary": "让智能体修改并运行代码，通过实验日志观察其能否有效提升模型性能。",
-    "title": "MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation",
-    "authors": [
-      "Qian Huang",
-      "Jian Vora",
-      "Percy Liang",
-      "Jure Leskovec"
-    ],
-    "date": "2023-10-05",
-    "arxiv": "2310.03302",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "sciencebench",
-    "area": "science",
-    "type": "基准",
-    "tags": [
-      "自主科研",
-      "数据分析",
-      "评测"
-    ],
-    "zh": "面向数据驱动科学发现的严格评估",
-    "summary": "把科学任务落实为可执行程序，同时核查结果、执行过程和调用成本。",
-    "title": "ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery",
-    "authors": [
-      "Ziru Chen",
-      "Shijie Chen",
-      "Yuting Ning",
-      "Qianheng Zhang",
-      "Boshi Wang",
-      "Botao Yu",
-      "Yifei Li",
-      "Zeyi Liao",
-      "Chen Wei",
-      "Zitong Lu",
-      "Vishal Dey",
-      "Mingyi Xue",
-      "Frazier N. Baker",
-      "Benjamin Burns",
-      "Daniel Adu-Ampratwum",
-      "Xuhui Huang",
-      "Xia Ning",
-      "Song Gao",
-      "Yu Su",
-      "Huan Sun"
-    ],
-    "date": "2024-10-07",
-    "arxiv": "2410.05080",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "mle",
-    "area": "science",
-    "type": "基准",
-    "tags": [
-      "机器学习",
-      "实验设计",
-      "评测"
-    ],
-    "zh": "用机器学习竞赛考察自主建模能力",
-    "summary": "在 75 项 Kaggle 竞赛任务中，用排行榜成绩衡量智能体完成机器学习工程的水平。",
-    "title": "MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering",
-    "authors": [
-      "Jun Shern Chan",
-      "Neil Chowdhury",
-      "Oliver Jaffe",
-      "James Aung",
-      "Dane Sherburn",
-      "Evan Mays",
-      "Giulio Starace",
-      "Kevin Liu",
-      "Leon Maksin",
-      "Tejal Patwardhan",
-      "Lilian Weng",
-      "Aleksander Mądry"
-    ],
-    "date": "2024-10-09",
-    "arxiv": "2410.07095",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "track"
   },
   {
     "id": "autoscience",
@@ -2706,7 +5164,8 @@
     "date": "2026-10-13",
     "arxiv": "2610.18449",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "feal",
@@ -2828,42 +5287,8 @@
     "date": "2026-12-15",
     "arxiv": "2612.25628",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "alab",
-    "area": "science",
-    "type": "应用",
-    "tags": [
-      "自主实验",
-      "材料设计",
-      "机器人"
-    ],
-    "zh": "面向无机材料合成的自主实验室",
-    "summary": "以 A-Lab 为例，观察数据驱动的材料选择、机器人实验和表征反馈如何构成连续研究流程。",
-    "venue": "Nature",
-    "date": "2023-11-29",
-    "doi": "10.1038/s41586-023-06734-w",
-    "authors": [
-      "Nathan J. Szymanski",
-      "Bernardus Rendy",
-      "Yuxing Fei",
-      "Rishi E. Kumar",
-      "Tanjin He",
-      "David Milsted",
-      "Matthew J. McDermott",
-      "Max Gallant",
-      "Ekin Dogus Cubuk",
-      "Amil Merchant",
-      "Haegyeom Kim",
-      "Anubhav Jain",
-      "Christopher J. Bartel",
-      "Kristin Persson",
-      "Yan Zeng",
-      "Gerbrand Ceder"
-    ],
-    "title": "An autonomous laboratory for the accelerated synthesis of inorganic materials",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "alphaevolve",
@@ -2900,7 +5325,8 @@
     "date": "2025-06-16",
     "arxiv": "2506.13131",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "coala",
@@ -2923,172 +5349,8 @@
     "date": "2023-09-05",
     "arxiv": "2309.02427",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "tot",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "树搜索",
-      "推理",
-      "任务规划"
-    ],
-    "zh": "用思维树搜索多条推理路径",
-    "summary": "把局部解当作搜索节点，生成多种下一步并评估候选，允许回溯和重新选择。",
-    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
-    "authors": [
-      "Shunyu Yao",
-      "Dian Yu",
-      "Jeffrey Zhao",
-      "Izhak Shafran",
-      "Thomas L. Griffiths",
-      "Yuan Cao",
-      "Karthik Narasimhan"
-    ],
-    "date": "2023-05-17",
-    "arxiv": "2305.10601",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "lats",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "树搜索",
-      "反思",
-      "环境交互"
-    ],
-    "zh": "用语言智能体树搜索统一规划和行动",
-    "summary": "在蒙特卡洛树搜索中引入语言模型判断与环境反馈，用探索得到的轨迹改进决策。",
-    "title": "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models",
-    "authors": [
-      "Andy Zhou",
-      "Kai Yan",
-      "Michal Shlapentokh-Rothman",
-      "Haohan Wang",
-      "Yu-Xiong Wang"
-    ],
-    "date": "2023-10-06",
-    "arxiv": "2310.04406",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "toolllm",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "工具调用",
-      "API",
-      "检索增强"
-    ],
-    "zh": "面向大规模真实 API 的工具学习",
-    "summary": "用 ToolBench 构造多工具指令和调用路径，研究大规模接口检索与执行。",
-    "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
-    "authors": [
-      "Yujia Qin",
-      "Shihao Liang",
-      "Yining Ye",
-      "Kunlun Zhu",
-      "Lan Yan",
-      "Yaxi Lu",
-      "Yankai Lin",
-      "Xin Cong",
-      "Xiangru Tang",
-      "Bill Qian",
-      "Sihan Zhao",
-      "Lauren Hong",
-      "Runchu Tian",
-      "Ruobing Xie",
-      "Jie Zhou",
-      "Mark Gerstein",
-      "Dahai Li",
-      "Zhiyuan Liu",
-      "Maosong Sun"
-    ],
-    "date": "2023-07-31",
-    "arxiv": "2307.16789",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "codeact",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "代码生成",
-      "工具调用",
-      "环境交互"
-    ],
-    "zh": "用可执行代码表达智能体动作",
-    "summary": "把多个操作组合成程序，使用解释器反馈纠正动作并复用中间变量。",
-    "title": "Executable Code Actions Elicit Better LLM Agents",
-    "authors": [
-      "Xingyao Wang",
-      "Yangyi Chen",
-      "Lifan Yuan",
-      "Yizhe Zhang",
-      "Yunzhu Li",
-      "Hao Peng",
-      "Heng Ji"
-    ],
-    "date": "2024-02-01",
-    "arxiv": "2402.01030",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "critic",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "工具调用",
-      "反思",
-      "自校验"
-    ],
-    "zh": "借助外部工具纠正模型回答",
-    "summary": "让模型调用检索或代码执行工具，把可验证的观察用于批评和修正初稿。",
-    "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
-    "authors": [
-      "Zhibin Gou",
-      "Zhihong Shao",
-      "Yeyun Gong",
-      "Yelong Shen",
-      "Yujiu Yang",
-      "Nan Duan",
-      "Weizhu Chen"
-    ],
-    "date": "2023-05-19",
-    "arxiv": "2305.11738",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "genagents",
-    "area": "general",
-    "type": "系统",
-    "tags": [
-      "记忆",
-      "反思",
-      "多智能体"
-    ],
-    "zh": "用生成式智能体模拟人类社会行为",
-    "summary": "在虚拟小镇中记录事件、检索经历并形成高层反思，让角色持续规划日常活动。",
-    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
-    "authors": [
-      "Joon Sung Park",
-      "Joseph C. O'Brien",
-      "Carrie J. Cai",
-      "Meredith Ringel Morris",
-      "Percy Liang",
-      "Michael S. Bernstein"
-    ],
-    "date": "2023-04-07",
-    "arxiv": "2304.03442",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "memgpt",
@@ -3113,7 +5375,8 @@
     "date": "2023-10-12",
     "arxiv": "2310.08560",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "voyager",
@@ -3140,217 +5403,8 @@
     "date": "2023-05-25",
     "arxiv": "2305.16291",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "metagpt",
-    "area": "general",
-    "type": "系统",
-    "tags": [
-      "多智能体",
-      "软件工程",
-      "任务规划"
-    ],
-    "zh": "将软件工程分工写入多智能体流程",
-    "summary": "通过标准操作规程规范不同角色所需交付的文档与代码，减少协作时的信息丢失。",
-    "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
-    "authors": [
-      "Sirui Hong",
-      "Mingchen Zhuge",
-      "Jiaqi Chen",
-      "Xiawu Zheng",
-      "Yuheng Cheng",
-      "Ceyao Zhang",
-      "Jinlin Wang",
-      "Zili Wang",
-      "Steven Ka Shing Yau",
-      "Zijuan Lin",
-      "Liyang Zhou",
-      "Chenyu Ran",
-      "Lingfeng Xiao",
-      "Chenglin Wu",
-      "Jürgen Schmidhuber"
-    ],
-    "date": "2023-08-01",
-    "arxiv": "2308.00352",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "camel",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "多智能体",
-      "角色扮演",
-      "协作"
-    ],
-    "zh": "通过角色扮演引导智能体协作",
-    "summary": "给参与者分配不同角色与任务约束，观察智能体如何在持续对话中共同解决问题。",
-    "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
-    "authors": [
-      "Guohao Li",
-      "Hasan Abed Al Kader Hammoud",
-      "Hani Itani",
-      "Dmitrii Khizbullin",
-      "Bernard Ghanem"
-    ],
-    "date": "2023-03-31",
-    "arxiv": "2303.17760",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "hugginggpt",
-    "area": "general",
-    "type": "系统",
-    "tags": [
-      "任务规划",
-      "工具调用",
-      "多模态"
-    ],
-    "zh": "让语言模型调度多个专用模型",
-    "summary": "将用户目标拆成子任务，从模型描述选出合适的专家，执行后汇总输出。",
-    "title": "HuggingGPT: Solving AI Tasks with ChatGPT and its Friends in Hugging Face",
-    "authors": [
-      "Yongliang Shen",
-      "Kaitao Song",
-      "Xu Tan",
-      "Dongsheng Li",
-      "Weiming Lu",
-      "Yueting Zhuang"
-    ],
-    "date": "2023-03-30",
-    "arxiv": "2303.17580",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "adas",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "自进化",
-      "智能体架构",
-      "程序搜索"
-    ],
-    "zh": "自动搜索智能体系统的结构",
-    "summary": "让元智能体以代码形式提出新系统，结合历史方案和评测反馈探索不同工作流。",
-    "title": "Automated Design of Agentic Systems",
-    "authors": [
-      "Shengran Hu",
-      "Cong Lu",
-      "Jeff Clune"
-    ],
-    "date": "2024-08-15",
-    "arxiv": "2408.08435",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "aflow",
-    "area": "general",
-    "type": "方法",
-    "tags": [
-      "树搜索",
-      "工作流优化",
-      "自进化"
-    ],
-    "zh": "通过搜索生成多步骤智能体工作流",
-    "summary": "将工作流表示为代码，通过蒙特卡洛树搜索组合模型调用与连接方式。",
-    "title": "AFlow: Automating Agentic Workflow Generation",
-    "authors": [
-      "Jiayi Zhang",
-      "Jinyu Xiang",
-      "Zhaoyang Yu",
-      "Fengwei Teng",
-      "Xionghui Chen",
-      "Jiaqi Chen",
-      "Mingchen Zhuge",
-      "Xin Cheng",
-      "Sirui Hong",
-      "Jinlin Wang",
-      "Bingnan Zheng",
-      "Bang Liu",
-      "Yuyu Luo",
-      "Chenglin Wu"
-    ],
-    "date": "2024-10-14",
-    "arxiv": "2410.10762",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "agentbench",
-    "area": "general",
-    "type": "基准",
-    "tags": [
-      "评测",
-      "环境交互",
-      "长程任务"
-    ],
-    "zh": "在多种交互环境中评测语言智能体",
-    "summary": "用多类环境测试连续决策，分析长程推理和指令遵循带来的失败。",
-    "title": "AgentBench: Evaluating LLMs as Agents",
-    "authors": [
-      "Xiao Liu",
-      "Hao Yu",
-      "Hanchen Zhang",
-      "Yifan Xu",
-      "Xuanyu Lei",
-      "Hanyu Lai",
-      "Yu Gu",
-      "Hangliang Ding",
-      "Kaiwen Men",
-      "Kejuan Yang",
-      "Shudan Zhang",
-      "Xiang Deng",
-      "Aohan Zeng",
-      "Zhengxiao Du",
-      "Chenhui Zhang",
-      "Sheng Shen",
-      "Tianjun Zhang",
-      "Yu Su",
-      "Huan Sun",
-      "Minlie Huang",
-      "Yuxiao Dong",
-      "Jie Tang"
-    ],
-    "date": "2023-08-07",
-    "arxiv": "2308.03688",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "webarena",
-    "area": "general",
-    "type": "基准",
-    "tags": [
-      "浏览器",
-      "评测",
-      "工具调用"
-    ],
-    "zh": "用真实风格网站检验自主操作能力",
-    "summary": "构建可重复交互的网站环境，依据任务结束后的功能状态评价操作是否成功。",
-    "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
-    "authors": [
-      "Shuyan Zhou",
-      "Frank F. Xu",
-      "Hao Zhu",
-      "Xuhui Zhou",
-      "Robert Lo",
-      "Abishek Sridhar",
-      "Xianyi Cheng",
-      "Tianyue Ou",
-      "Yonatan Bisk",
-      "Daniel Fried",
-      "Uri Alon",
-      "Graham Neubig"
-    ],
-    "date": "2023-07-25",
-    "arxiv": "2307.13854",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "osworld",
@@ -3383,10 +5437,14 @@
       "Victor Zhong",
       "Tao Yu"
     ],
-    "date": "2024-04-11",
+    "date": "2024",
     "arxiv": "2404.07972",
-    "venue": "arXiv",
-    "level": 1
+    "venue": "NeurIPS · Datasets & Benchmarks",
+    "level": 1,
+    "first": "2024-04-11",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/5d413e48f84dc61244b6be550f1cd8f5-Abstract-Datasets_and_Benchmarks_Track.html",
+    "kind": "track",
+    "doi": "10.52202/079017-1650"
   },
   {
     "id": "taubench",
@@ -3409,83 +5467,8 @@
     "date": "2024-06-17",
     "arxiv": "2406.12045",
     "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "swebench",
-    "area": "general",
-    "type": "基准",
-    "tags": [
-      "软件工程",
-      "代码生成",
-      "评测"
-    ],
-    "zh": "让语言模型修复真实软件仓库问题",
-    "summary": "根据历史问题与代码仓库生成修复补丁，通过自动测试判断功能是否恢复。",
-    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
-    "authors": [
-      "Carlos E. Jimenez",
-      "John Yang",
-      "Alexander Wettig",
-      "Shunyu Yao",
-      "Kexin Pei",
-      "Ofir Press",
-      "Karthik Narasimhan"
-    ],
-    "date": "2023-10-10",
-    "arxiv": "2310.06770",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "sweagent",
-    "area": "general",
-    "type": "系统",
-    "tags": [
-      "软件工程",
-      "代码智能体",
-      "工具调用"
-    ],
-    "zh": "为软件工程智能体设计专用操作界面",
-    "summary": "通过专用搜索、文件浏览、编辑和反馈方式，研究工具界面怎样影响代码修复能力。",
-    "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
-    "authors": [
-      "John Yang",
-      "Carlos E. Jimenez",
-      "Alexander Wettig",
-      "Kilian Lieret",
-      "Shunyu Yao",
-      "Karthik Narasimhan",
-      "Ofir Press"
-    ],
-    "date": "2024-05-06",
-    "arxiv": "2405.15793",
-    "venue": "arXiv",
-    "level": 1
-  },
-  {
-    "id": "factory",
-    "area": "other",
-    "type": "应用",
-    "tags": [
-      "工业自动化",
-      "过程控制",
-      "实时数据"
-    ],
-    "zh": "依据工业事件规划生产任务",
-    "summary": "让模型读取不同语义层级的实时事件，生成生产计划并参与自动化系统控制。",
-    "title": "Control Industrial Automation System with Large Language Model Agents",
-    "authors": [
-      "Yuchen Xia",
-      "Nasser Jazdi",
-      "Jize Zhang",
-      "Chaitanya Shah",
-      "Michael Weyrich"
-    ],
-    "date": "2024-09-26",
-    "arxiv": "2409.18009",
-    "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "twin",
@@ -3506,30 +5489,8 @@
     "arxiv": "2606.20761",
     "venue": "arXiv",
     "doi": "10.18419/opus-18222",
-    "level": 1
-  },
-  {
-    "id": "layout",
-    "area": "other",
-    "type": "应用",
-    "tags": [
-      "智能制造",
-      "布局优化",
-      "三维建模"
-    ],
-    "zh": "面向可重构产线的自动布局设计",
-    "summary": "根据生产需求与设备三维模型生成布局，检查设备间的几何可行性。",
-    "venue": "CIRP Annals",
-    "date": "2026",
-    "doi": "10.1016/j.cirp.2026.03.015",
-    "authors": [
-      "Tianyu Wang",
-      "Zhihao Liu",
-      "Xi Vincent Wang",
-      "Lihui Wang"
-    ],
-    "title": "LLM agents-driven layout generation for reconfigurable manufacturing systems",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "scheduling",
@@ -3552,31 +5513,8 @@
       "Xiaohua Wei"
     ],
     "title": "A LLM-driven multi-agent framework for dynamic shop floor scheduling: formal modeling and testing for AGV coordination",
-    "level": 1
-  },
-  {
-    "id": "twinfault",
-    "area": "other",
-    "type": "应用",
-    "tags": [
-      "数字孪生",
-      "故障诊断",
-      "过程控制"
-    ],
-    "zh": "用数字孪生辅助处理流程设备故障",
-    "summary": "由数字孪生提供过程状态，智能体解释异常并提出恢复动作，检验故障处置流程。",
-    "venue": "2025 IEEE 30th International Conference on Emerging Technologies and Factory Automation (ETFA)",
-    "date": "2025-09-09",
-    "doi": "10.1109/etfa65518.2025.11205597",
-    "authors": [
-      "Milapji Singh Gill",
-      "Javal Vyas",
-      "Artan Markaj",
-      "Felix Gehlhoff",
-      "Mehmet Mercangöz"
-    ],
-    "title": "Leveraging LLM Agents and Digital Twins for Fault Handling in Process Plants",
-    "level": 1
+    "level": 1,
+    "kind": "track"
   },
   {
     "id": "power",
@@ -3596,7 +5534,8 @@
     "date": "2026-06-18",
     "arxiv": "2606.20950",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
     "id": "structure",
@@ -3631,57 +5570,124 @@
     "date": "2026-07-16",
     "arxiv": "2607.14896",
     "venue": "arXiv",
-    "level": 1
+    "level": 1,
+    "kind": "preprint"
   },
   {
-    "id": "bridge",
-    "area": "other",
-    "type": "应用",
+    "id": "engibench",
+    "area": "design",
+    "type": "基准",
     "tags": [
-      "结构工程",
-      "桥梁设计",
-      "人机协作"
+      "仿真预算",
+      "生成式设计",
+      "评测"
     ],
-    "zh": "在桥面板与钢梁设计中逐步核查规范",
-    "summary": "对各设计子步骤做规范和一致性检查，按检查结果接受、退回修改或交由工程师复核。",
-    "venue": "Results in Engineering",
-    "date": "2026-12",
-    "doi": "10.1016/j.rineng.2026.114162",
+    "zh": "跨领域的数据驱动工程设计基准",
+    "summary": "汇集不同工程领域的设计数据与仿真环境，帮助比较候选生成和优化策略。",
+    "level": 1,
+    "venue": "NeurIPS · Datasets & Benchmarks",
+    "edition": "https://neurips.cc/virtual/2025/poster/121581",
+    "date": "2025",
+    "kind": "track",
+    "title": "EngiBench: A Framework for Data-Driven Engineering Design Research",
     "authors": [
-      "Ali MohebiAlidash",
-      "Prashank Singh Yadav",
-      "Amirali Najafi",
-      "Stefan Hurlebaus"
-    ],
-    "title": "Reliable LLM-Based agentic design of highway bridge decks and steel girders: Fault-tolerant automation with a calibrated deferral bound",
-    "level": 1
+      "Florian Felten",
+      "Gabriel Apaza",
+      "Gerhard Bräunlich",
+      "Cashen Diniz",
+      "Xuliang Dong",
+      "Arthur Drake",
+      "Milad Habibi",
+      "Nathaniel Hoffman",
+      "Matthew Keeler",
+      "Soheyl Massoudi",
+      "Francis VanGessel",
+      "Mark Fuge"
+    ]
   },
   {
-    "id": "eureka",
-    "area": "other",
-    "type": "方法",
+    "id": "engineeringagi",
+    "area": "design",
+    "type": "基准",
     "tags": [
-      "机器人",
-      "强化学习",
-      "奖励设计"
+      "工程知识",
+      "评测",
+      "生成式设计"
     ],
-    "zh": "用代码生成和改进机器人奖励函数",
-    "summary": "让语言模型编写奖励代码，依据仿真训练反馈迭代调整奖励，考察多类控制任务。",
-    "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+    "zh": "用工程设计任务评估大模型",
+    "summary": "从真正的设计需求出发，考察语言模型如何处理开放式工程问题和多项设计约束。",
+    "level": 1,
+    "venue": "NeurIPS · Datasets & Benchmarks",
+    "edition": "https://neurips.cc/virtual/2025/poster/121598",
+    "date": "2025",
+    "kind": "track",
+    "title": "Toward Engineering AGI: Benchmarking the Engineering Design Capabilities of LLMs",
     "authors": [
-      "Yecheng Jason Ma",
-      "William Liang",
-      "Guanzhi Wang",
-      "De-An Huang",
-      "Osbert Bastani",
-      "Dinesh Jayaraman",
-      "Yuke Zhu",
-      "Linxi Fan",
-      "Anima Anandkumar"
-    ],
-    "date": "2023-10-19",
-    "arxiv": "2310.12931",
-    "venue": "arXiv",
-    "level": 1
+      "Xingang Guo",
+      "Yaxin Li",
+      "XiangYi Kong",
+      "YILAN JIANG",
+      "Xiayu Zhao",
+      "Zhihua Gong",
+      "Yufan Zhang",
+      "Daixuan Li",
+      "Tianle Sang",
+      "Beixiao Zhu",
+      "Gregory Jun",
+      "Yingbing Huang",
+      "Yiqi Liu",
+      "Yuqi Xue",
+      "Rahul Dev Kundu",
+      "Qi Lim",
+      "Yizhou Zhao",
+      "Luke Granger",
+      "Mohamed Younis",
+      "Darioush Keivan",
+      "Nippun Sabharwal",
+      "Shreyanka Sinha",
+      "Prakhar Agarwal",
+      "Kojo Vandyck",
+      "Hanlin Mai",
+      "Zichen Wang",
+      "Aditya Venkatesh",
+      "Ayush Barik",
+      "Jiankun Yang",
+      "Chongying Yue",
+      "Jingjie He",
+      "Libin Wang",
+      "Licheng Xu",
+      "Hao Chen",
+      "Jinwen Wang",
+      "Liujun Xu",
+      "Rushabh Shetty",
+      "Ziheng Guo",
+      "Dahui Song",
+      "Manvi Jha",
+      "Weijie Liang",
+      "Weiman Yan",
+      "Bryan Zhang",
+      "Sahil Bhandary Karnoor",
+      "Jialiang Zhang",
+      "Rutva Pandya",
+      "Xinyi Gong",
+      "Mithesh Ganesh",
+      "Feize Shi",
+      "Ruiling Xu",
+      "Yifan Zhang",
+      "Yanfeng Ouyang",
+      "Lianhui Qin",
+      "Elyse Rosenbaum",
+      "Corey Snyder",
+      "Peter Seiler",
+      "Geir Dullerud",
+      "Xiaojia Zhang",
+      "Zuofu Cheng",
+      "Pavan Kumar Hanumolu",
+      "Jian Huang",
+      "Mayank Kulkarni",
+      "Mahdi Namazifar",
+      "Huan Zhang",
+      "Bin Hu"
+    ]
   }
 ]

@@ -1,0 +1,336 @@
+{
+  "ACL": {
+    "ccf": "A",
+    "category": "人工智能",
+    "name": "Annual Meeting of the Association for Computational Linguistics"
+  },
+  "ACM Computing Surveys": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=223",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0360-0300"
+  },
+  "ACM Transactions on Software Engineering and Methodology": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=3492",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "1049-331X",
+    "ccf": "A",
+    "category": "软件工程/系统软件/程序设计语言",
+    "name": "ACM Transactions on Software Engineering and Methodology"
+  },
+  "AISTATS": {
+    "ccf": "C",
+    "category": "人工智能",
+    "name": "International Conference on Artificial Intelligence and Statistics"
+  },
+  "Advanced Engineering Informatics": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=4291",
+    "cas": 1,
+    "field": "工程技术",
+    "top": true,
+    "index": "SCIE",
+    "issn": "1474-0346",
+    "ccf": "B",
+    "category": "数据库/数据挖掘/内容检索",
+    "name": "Advanced Engineering Informatics"
+  },
+  "Advanced Materials": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=116",
+    "cas": 1,
+    "field": "材料科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0935-9648"
+  },
+  "Applied Ocean Research": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=6147",
+    "cas": 2,
+    "field": "工程技术",
+    "top": false,
+    "index": "SCIE",
+    "issn": "0141-1187"
+  },
+  "Artificial Intelligence Review": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=8354",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0269-2821"
+  },
+  "Automation in Construction": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=4534",
+    "cas": 1,
+    "field": "工程技术",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0926-5805"
+  },
+  "CIRP Annals": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=3514",
+    "cas": 3,
+    "field": "工程技术",
+    "top": false,
+    "index": "SCIE",
+    "issn": "0007-8506"
+  },
+  "Chinese Journal of Aeronautics": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=9003",
+    "cas": 1,
+    "field": "工程技术",
+    "top": true,
+    "index": "SCIE",
+    "issn": "1000-9361"
+  },
+  "Computer Methods in Applied Mechanics and Engineering": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=2689",
+    "cas": 1,
+    "field": "工程技术",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0045-7825"
+  },
+  "Computers in Industry": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=3683",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0166-3615"
+  },
+  "Data Science and Engineering": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=15761",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "ESCI",
+    "issn": "2364-1185",
+    "ccf": "B",
+    "category": "数据库/数据挖掘/内容检索",
+    "name": "Data Science and Engineering"
+  },
+  "EMNLP": {
+    "ccf": "B",
+    "category": "人工智能",
+    "name": "Conference on Empirical Methods in Natural Language Processing"
+  },
+  "Electronics": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=12398",
+    "cas": 4,
+    "field": "计算机科学",
+    "top": false,
+    "index": "SCIE",
+    "issn": "2079-9292"
+  },
+  "Engineering Applications of Artificial Intelligence": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=4427",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0952-1976",
+    "ccf": "C",
+    "category": "人工智能",
+    "name": "Engineering Applications of Artificial Intelligence"
+  },
+  "Entropy": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=5179",
+    "cas": 3,
+    "field": "物理与天体物理",
+    "top": false,
+    "index": "SCIE",
+    "issn": "1099-4300"
+  },
+  "Frontiers of Computer Science": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=11203",
+    "cas": 2,
+    "field": "计算机科学",
+    "top": false,
+    "index": "SCIE",
+    "issn": "2095-2228",
+    "ccf": "B",
+    "category": "交叉/综合/新兴",
+    "name": "Frontiers of Computer Science"
+  },
+  "ICLR": {
+    "ccf": "A",
+    "category": "人工智能",
+    "name": "International Conference on Learning Representations"
+  },
+  "ICML": {
+    "ccf": "A",
+    "category": "人工智能",
+    "name": "International Conference on Machine Learning"
+  },
+  "IEEE Internet of Things Journal": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=12157",
+    "cas": 2,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "2327-4662",
+    "ccf": "C",
+    "category": "计算机网络",
+    "name": "IEEE Internet of Things Journal"
+  },
+  "IEEE Transactions on Evolutionary Computation": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=691",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "1089-778X",
+    "ccf": "B",
+    "category": "人工智能",
+    "name": "IEEE Transactions on Evolutionary Computation"
+  },
+  "IEEE Transactions on Industrial Informatics": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=3654",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "1551-3203",
+    "ccf": "C",
+    "category": "交叉/综合/新兴",
+    "name": "IEEE Transactions on Industrial Informatics"
+  },
+  "IEEE Transactions on Software Engineering": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=2358",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0098-5589",
+    "ccf": "A",
+    "category": "软件工程/系统软件/程序设计语言",
+    "name": "IEEE Transactions on Software Engineering"
+  },
+  "IET Collaborative Intelligent Manufacturing": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=22752",
+    "cas": 4,
+    "field": "工程技术",
+    "top": false,
+    "index": "ESCI",
+    "issn": "2516-8398"
+  },
+  "Journal of Engineering Design": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=6362",
+    "cas": 2,
+    "field": "工程技术",
+    "top": false,
+    "index": "SCIE",
+    "issn": "0954-4828"
+  },
+  "Journal of Industrial Information Integration": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=13069",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "2467-964X"
+  },
+  "Journal of Manufacturing Systems": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=9513",
+    "cas": 1,
+    "field": "工程技术",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0278-6125"
+  },
+  "Journal of Process Control": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=3588",
+    "cas": 3,
+    "field": "计算机科学",
+    "top": false,
+    "index": "SCIE",
+    "issn": "0959-1524"
+  },
+  "Machine Learning and Knowledge Extraction": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=15881",
+    "cas": 4,
+    "field": "计算机科学",
+    "top": false,
+    "index": "ESCI",
+    "issn": "2504-4990"
+  },
+  "NAACL": {
+    "ccf": "B",
+    "category": "人工智能",
+    "name": "North American Chapter of the Association for Computational Linguistics"
+  },
+  "Nature": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=9",
+    "cas": 1,
+    "field": "综合性期刊",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0028-0836"
+  },
+  "Nature Communications": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=10294",
+    "cas": 1,
+    "field": "综合性期刊",
+    "top": true,
+    "index": "SCIE",
+    "issn": "2041-1723"
+  },
+  "NeurIPS": {
+    "ccf": "A",
+    "category": "人工智能",
+    "name": "Conference on Neural Information Processing Systems"
+  },
+  "Physics of Fluids": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=3428",
+    "cas": 2,
+    "field": "工程技术",
+    "top": false,
+    "index": "SCIE",
+    "issn": "1070-6631"
+  },
+  "Results in Engineering": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=14711",
+    "cas": 2,
+    "field": "工程技术",
+    "top": false,
+    "index": "ESCI",
+    "issn": "2590-1230"
+  },
+  "Robotics and Computer-Integrated Manufacturing": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=4726",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "0736-5845"
+  },
+  "Science China Information Sciences": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=10303",
+    "cas": 1,
+    "field": "计算机科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "1674-733X",
+    "ccf": "A",
+    "category": "交叉/综合/新兴",
+    "name": "Science China-Information Sciences"
+  },
+  "UIST": {
+    "ccf": "A",
+    "category": "人机交互与普适计算",
+    "name": "ACM Symposium on User Interface Software and Technology"
+  },
+  "npj Computational Materials": {
+    "source": "https://sci.justscience.cn/details.html?sci=1&id=12296",
+    "cas": 1,
+    "field": "材料科学",
+    "top": true,
+    "index": "SCIE",
+    "issn": "2057-3960"
+  }
+}
