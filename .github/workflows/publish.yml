@@ -2,6 +2,8 @@ name: Paper radar and Pages
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [shelf-updated]
   schedule:
     - cron: '23 5 * * *'
   workflow_dispatch:
@@ -26,6 +28,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
       - name: Discover recent papers
         if: github.event_name == 'schedule' || inputs.refresh
         run: python3 scripts/radar.py
@@ -46,6 +50,10 @@ jobs:
             git commit -m 'Refresh recent agent papers'
             git push origin HEAD:main
           fi
+      - name: Include the current public shelf in Pages
+        run: |
+          git fetch --depth=1 origin refs/heads/bookshelf
+          git show FETCH_HEAD:shelf.json | python3 scripts/shelf.py snapshot
       - name: Version scripts and styles in the published page
         working-directory: docs
         shell: python

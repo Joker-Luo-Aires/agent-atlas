@@ -10,7 +10,10 @@ const shelfSync=(()=>{
  const createLink='https://github.com/settings/personal-access-tokens/new?name=Agent%20Atlas&target_name='+owner+'&contents=write';
  const storageKey='shelf-changes-v1';
  let credential='',busy=false,dirty=false,generation=0,last='',error='',timer;
- let following=false,lastPull=0;
+ const raw='https://raw.githubusercontent.com/'+repo+'/'+branch+'/shelf.json';
+ const remoteKey='shelf-public-v1';
+ let remote={},lastPull=0,loaded=false,source='',checking=false,writingUntil=0;
+ const epoch='1970-01-01T00:00:00.000Z';
  let local={};
  const valid=(id,v)=>/^[a-z0-9-]+$/.test(id)&&v&&(v.state===null||states.includes(v.state))&&typeof v.updated==='string'&&Number.isFinite(Date.parse(v.updated));
  function readChanges(){
@@ -34,20 +37,46 @@ const shelfSync=(()=>{
   clearTimeout(timer);
   timer=setTimeout(()=>run(),850);
  }
+ function feedback(id){
+  const text=shelf.get(id)||'已移除';
+  return credential?text+' · 正在同步':text+' · 已存本机，可在书架发布';
+ }
+ function changes(){
+  const {books}=merge(remote);
+  return Object.entries(books).filter(([id,v])=>index.get(id)?.level&&v.state!==(remote[id]?.state??null))
+ }
  function banner(){
-  const active=!!credential;
-  const msg=error|| (busy?'正在核对云端记录…':dirty&&active?'更改等待同步':active?'已连接 · 更改自动同步':following?'自动读取中 · 本机修改不会上传':'当前使用本机书架');
-  const status=last?' · '+last:'';
-  return `<section class="sync-bar">
-  <div>${ic(active?'refresh-cw':'globe',20)}<div><strong role="status" class="${error?'sync-error':''}">${esc(msg+status)}</strong>
-  <p>${active?'刷新或关闭此页后需重新授权。':'写入仅对仓库所有者开放。'}${ext(publicLink,'公开记录')}</p>
-  ${active?'':`<label class="follow-shelf"><input type="checkbox" data-follow ${following?'checked':''} ${busy?'disabled':''}>在这台设备上自动读取公开书架</label>`}</div></div>
-  <div>${active?`<button class="btn" data-act="sync-stop">断开</button><button class="btn primary" data-act="sync-now" ${busy?'disabled':''}>立即同步</button>`:
-  `<button class="btn" data-act="sync-pull" ${busy?'disabled':''}>合并公开书架</button><button class="btn primary" data-act="sync-connect" ${busy?'disabled':''}>${ic('refresh-cw',15)}连接 GitHub</button>`}</div></section>`
+  const n=changes().length;
+  const state=error||(busy?'正在同步…':credential?(dirty?'正在保存…':'已开启自动同步'):n?'本机有 '+n+' 项未发布':source==='unavailable'?'暂时无法读取公开书架，可稍后刷新':source==='cache'?'已显示上次保存的书架':source==='site'?'已载入站点书架':loaded?'公开书架':'正在读取公开书架…');
+  return `<div class="shelf-strip"><span role="status">${ic(credential?'refresh-cw':'globe',18)}${esc(state)}
+   ${!n&&last?`<small>${esc(last)}</small>`:''}</span><div>
+   ${credential?`<button class="btn" data-act="sync-stop">断开</button><button class="btn primary" data-act="sync-now" ${busy?'disabled':''}>立即同步</button>`:
+   `${n?'<button class="btn primary" data-act="sync-publish">发布到公开书架</button>':''}
+   ${iconBtn('sync-pull','refresh-cw','刷新书架',17,checking?'disabled':'')}
+   ${iconBtn('sync-manage','ellipsis','书架选项',17)}`}</div></div>`
  }
  function showState(){
-  const el=$('.sync-bar');
+  const el=$('.shelf-strip');
   if(el)el.outerHTML=banner()
+ }
+ function manage(){
+  popup('书架选项',`<div class="standards">
+  <h3>跨设备查看</h3><p>已发布的收藏与进度在任意浏览器都能查看。书签更改先存本机，只有站主可以发布。笔记始终留在当前浏览器。</p>
+  <div class="actions">${ext(publicLink,'公开记录','btn')}<button class="btn" data-act="share-shelf">复制本机书架链接</button></div>
+  <h3>站主管理</h3><p>发布时可在 GitHub 确认一批更改。频繁整理时也可以选择仅本页有效的自动写入。</p>
+  <button data-act="sync-connect" class="btn">设置自动写入</button></div>`)
+ }
+ function publish(){
+  const all=changes();
+  if(!all.length)return toast('没有待发布的改动');
+  const batch=all.slice(0,30);
+  const body='Agent Atlas v1\n'+batch.map(([id,v])=>[id,v.state||'移除',Date.parse(v.updated)].join(' ')).join('\n');
+  const query=new URLSearchParams({title:'[Agent Atlas] 更新公开书架',body});
+popup('发布到公开书架',`<p>将公开以下 ${batch.length} 项改动。${all.length>batch.length?'其余改动可在本批生效后继续发布。':''}笔记不会上传。</p>
+   <ul class="publish-list">${batch.map(([id,v])=>`<li>${esc(index.get(id).zh)}<b>${v.state||'移除'}</b></li>`).join('')}</ul>
+   <p>请用站主账号 ${owner} 在 GitHub 点「Create」提交预填的公开 Issue。系统会自动更新书架并关闭该记录。其他浏览器通常在几分钟内可见。</p>
+   <div class="actions">${ext('https://github.com/'+repo+'/issues/new?'+query,'去 GitHub 确认','btn primary')}<button class="btn" data-act="close-panel">返回</button></div>`)
+  writingUntil=Date.now()+300000;
  }
  function connect(){
   if(!(location.hostname==='joker-luo-aires.github.io'&&location.protocol==='https:'&&location.pathname.startsWith('/agent-atlas/'))&&!['127.0.0.1','localhost'].includes(location.hostname)){
@@ -81,13 +110,49 @@ const shelfSync=(()=>{
   const bytes=new TextEncoder().encode(JSON.stringify(body,null,2)+'\n');
   return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''))
  };
+ function checked(data){
+  if(data?.version!==1||!data.books||Array.isArray(data.books)||typeof data.books!=='object')throw {status:'format'};
+  for(const [id,entry] of Object.entries(data.books))if(!valid(id,entry))throw {status:'format'};
+  return data.books
+ }
  function parse(fileData){
   try{
-   const data=decode(fileData.content);
-   if(!fileData.sha||data.version!==1||!data.books||Array.isArray(data.books)||typeof data.books!=='object')throw Error();
-   for(const [id,entry] of Object.entries(data.books))if(!valid(id,entry))throw Error();
-   return data.books
+   if(!fileData.sha)throw Error();
+   return checked(decode(fileData.content))
   }catch{throw {status:'format'}}
+ }
+ // Never let an older Pages build or CDN edge undo a newer published update.
+ function receive(books,where){
+  for(const [id,v] of Object.entries(books)){
+   if(!remote[id]||Date.parse(remote[id].updated)<=Date.parse(v.updated))remote[id]={state:v.state,updated:v.updated}
+  }
+  source=where;
+  loaded=true;
+  if(where!=='cache'){
+   try{localStorage.setItem('atlas-'+remoteKey,JSON.stringify({version:1,books:remote}))}catch{}
+  }
+  apply(merge(remote).books);
+  showState()
+ }
+ async function pull(manual=false){
+  if(checking||busy||credential)return;
+  checking=true;showState();
+  let latest=false;
+  const get=async(url,where)=>{
+   try{
+    const res=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(8000)});
+    if(!res.ok)return;
+    const books=checked(await res.json());
+    if(busy||credential)return;
+    if(where==='raw')latest=true;
+    receive(books,latest?'raw':where)
+   }catch{/* Keep the last valid snapshot and any local edits. */}
+  };
+  await Promise.all([get('data/shelf.json','site'),get(raw+'?v='+Math.floor(Date.now()/60000),'raw')]);
+  if(!loaded)source='unavailable';
+  if(latest&&!changes().length)writingUntil=0;
+  lastPull=Date.now();checking=false;showState();
+  if(manual)toast(latest?'书架已刷新':loaded?'正在显示可用的书架记录':'暂时无法刷新，请稍后再试')
  }
  function merge(remote){
   const books={...remote};
@@ -97,7 +162,7 @@ const shelfSync=(()=>{
    if(!existing&&entry.state===null)continue;
    // Legacy bookmarks have no reliable timestamp. Keep the more advanced state,
    // but never revive an explicit removal from another computer.
-   const legacy=entry.updated==='1970-01-01T00:00:00.000Z';
+   const legacy=entry.updated===epoch;
    if(existing&&(legacy?(!existing.state||states.indexOf(existing.state)>=states.indexOf(entry.state)):Date.parse(existing.updated)>=Date.parse(entry.updated)))continue;
    books[id]=legacy?{state:entry.state,updated:new Date().toISOString()}:entry;
    changed=true;
@@ -106,6 +171,7 @@ const shelfSync=(()=>{
  }
  function apply(books){
   const prev=JSON.stringify([...shelf]);
+  const current=shelf.get(s.id);
   for(const [id,v] of Object.entries(books)){
    if(!index.get(id)?.level)continue;
    if(local[id]&&Date.parse(v.updated)<Date.parse(local[id].updated))continue;
@@ -115,14 +181,14 @@ const shelfSync=(()=>{
   if(JSON.stringify(local)!==read(storageKey,'{}'))storeLocal();
   if(prev===JSON.stringify([...shelf]))return;
   renderContent();
-  if(paper.open&&index.get(s.id)?.level){
+  if(paper.open&&index.get(s.id)?.level&&current!==shelf.get(s.id)){
    const scroll=paper.scrollTop;
    detail(index.get(s.id));paper.scrollTop=scroll
   }
  }
  const messages={
   401:'令牌无效或已过期，请重新连接',
-  403:'请检查 API 限额和此仓库的 Contents 读写权限',
+  403:'自动写入未获授权，改动已留在本机',
   404:'无法读取书架，请核对仓库权限和分支',
   409:'其他设备也在更新，请稍后重试',
   422:'写入冲突或权限不足，请核对后重试',
@@ -133,6 +199,7 @@ const shelfSync=(()=>{
  async function run(candidate='',silent=false){
   if(busy)return;
   const token=candidate||credential;
+  if(!token)return pull(true);
   const session=generation;
   const cancelled=()=>generation!==session;
   busy=true;error='';showState();
@@ -145,7 +212,8 @@ const shelfSync=(()=>{
    for(let attempt=0;attempt<3;attempt++){
     const snapshot=await request(file+'?ref='+branch,token);
     if(cancelled())return;
-    const {books,changed}=merge(parse(snapshot));
+    const server=parse(snapshot);
+    const {books,changed}=merge(server);
     if(token)dirty=false;
     if(token&&changed){
      try{
@@ -157,15 +225,15 @@ const shelfSync=(()=>{
     }
     if(cancelled())return;
     if(candidate)credential=candidate;
-    apply(books);
-    last=(token?'同步于 ':'合并于 ')+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    receive(books,'raw');
+    last='同步于 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
     lastPull=Date.now();
-    if(!silent&&(candidate||!token))toast(token?'已连接 GitHub，自动同步已开启':'已合并到本机，未写入公开书架');
+    if(!silent&&candidate)toast('已开启本页自动同步');
     break
    }
   }catch(err){
    if(cancelled())return;
-   if(err.status===401)credential='';
+   if([401,403].includes(err.status))credential='';
    last='';
    error=messages[err.status]||'同步失败，已保留本机记录，请检查网络后重试';
    if(!silent||isShelf())toast(error);
@@ -175,6 +243,8 @@ const shelfSync=(()=>{
   }
  }
  function act(action){
+  if(action==='sync-manage')return manage();
+  if(action==='sync-publish')return publish();
   if(action==='sync-connect')return connect();
   if(action==='sync-start'){
    if(busy)return notify('正在读取书架，请稍后再连接');
@@ -186,33 +256,36 @@ const shelfSync=(()=>{
    generation++;credential='';clearTimeout(timer);last='';error='';dirty=false;
    showState();toast('已断开连接，本机书架已保留');return
   }
-  if(action==='sync-now'||action==='sync-pull')return run();
+  if(action==='sync-pull'){error='';return pull(true)}
+  if(action==='sync-now')return run();
  }
  function start(){
-  following=read('shelf-follow')==='yes';
   local=readChanges();
-  for(const [id,state] of shelf)if(!local[id])local[id]={state,updated:new Date(0).toISOString()};
+  for(const [id,state] of shelf)if(!local[id])local[id]={state,updated:epoch};
+  try{
+   const cache=checked(JSON.parse(read(remoteKey,'null')));
+   remote=cache;source='cache';loaded=true;
+   for(const [id,v] of Object.entries(merge(cache).books)){
+    if(index.get(id)?.level){
+     local[id]=v;
+     if(v.state)shelf.set(id,v.state);else shelf.delete(id)
+    }
+   }
+  }catch{}
   panel.addEventListener('close',()=>{if($('#sync-key'))$('#sync-key').value=''});
-  document.addEventListener('change',e=>{
-   if(!e.target.matches('[data-follow]'))return;
-   following=e.target.checked;
-   save('shelf-follow',following?'yes':'no');
-   if(following)run();
-   else showState()
-  });
-  const refresh=()=>{
+  const refresh=(force=false)=>{
    if(document.hidden||busy)return;
-   if(credential){if(!dirty||error)run()}
-   else if(following&&Date.now()-lastPull>=120000)run('',true)
+   if(credential){if((force||Date.now()-lastPull>=120000)&&(!dirty||error))run()}
+   else if(force||Date.now()-lastPull>=(writingUntil>Date.now()?15000:110000))pull()
   };
-  if(following)refresh();
-  window.addEventListener('focus',refresh);
-  window.addEventListener('online',refresh);
+  refresh(true);
+  window.addEventListener('focus',()=>refresh(writingUntil>Date.now()||Date.now()-lastPull>=15000));
+  window.addEventListener('online',()=>refresh(true));
   window.addEventListener('storage',event=>{
    if(event.key==='atlas-'+storageKey)apply(readChanges())
   });
-  setInterval(refresh,120000)
+  setInterval(()=>refresh(),15000)
  }
- return {start,act,update,banner}
+ return {start,act,update,banner,feedback}
 })();
 const {start:startSync,act:syncAction,update:queueShelf,banner:shelfBanner}=shelfSync;

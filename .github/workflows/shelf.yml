@@ -1,0 +1,27 @@
+name: Publish reading shelf
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  update:
+    if: >-
+      github.repository == 'Joker-Luo-Aires/agent-atlas' &&
+      github.event.issue.user.id == 233383916 &&
+      github.event.sender.id == 233383916 &&
+      github.event.issue.title == '[Agent Atlas] 更新公开书架'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Apply validated owner changes to bookshelf
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/shelf.py publish

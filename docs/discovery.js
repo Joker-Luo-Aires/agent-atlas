@@ -7,6 +7,7 @@ function corpus(p){
   title:field(p.title,p.zh),author:field(p.authors),venue:field(p.venue,grades(p).name),
   year:p.date.slice(0,4),id:field(p.id,p.doi,p.arxiv,p.edition),
   tag:field(p.tags,p.type),rank:field(rankText(p),grades(p).cas?'中科院'+'一二三四'[grades(p).cas-1]+'区':''),
+  abstract:field(articles[p.id]?.zh,articles[p.id]?.en,p.abstract,p.translation),
   summary:field(p.summary,levels[p.level||0],'L'+(p.level||0),p.date,p.first,p.area==='sim'?'仿真 数值模拟 建模 simulation 计算机辅助':[areas[p.area][0],areas[p.area][2]]),
   text:field(p.notes,p.detail?.question,p.detail?.steps,p.detail?.sections,p.detail?.chart?.title),
   words:new Set([p.title,p.zh,p.summary,p.notes,p.tags,p.venue,p.detail?.sections,p.id]
@@ -23,7 +24,7 @@ const aliases=[
  ['计算机辅助设计','CAD'],['贝叶斯优化','bayesian optimization'],['数字孪生','digital twin'],['模型预测控制','MPC'],
  ['代理模型','surrogate'],['剩余寿命','RUL','remaining useful life'],['基准','benchmark'],['设计','design']
 ].map(row=>row.map(normalize));
-const fields={题名:'title',标题:'title',作者:'author',年份:'year',来源:'venue',标签:'tag',等级:'rank',doi:'id',arxiv:'id'};
+const fields={题名:'title',标题:'title',作者:'author',年份:'year',来源:'venue',标签:'tag',等级:'rank',doi:'id',arxiv:'id',摘要:'abstract',abstract:'abstract'};
 const weights={id:30,title:19,tag:15,author:12,venue:11,year:10,rank:10,summary:6,text:3};
 // Short technical abbreviations should not match arbitrary parts of words such as "leveraging".
 const termsAsWords=new Set(['rag','fea','fem','mcp','rul','rl','ai','ml','mpc','acl']);
@@ -51,10 +52,10 @@ function relevance(p,terms){
   for(const key of field?[field]:Object.keys(weights)){
    const value=p.keys[key];
    if(!value)continue;
-   const contains=v=>value.includes(v)&&(key==='id'||!termsAsWords.has(v)||p.keys.words.has(v));
+   const contains=v=>value.includes(v)&&(key==='id'||key==='abstract'||!termsAsWords.has(v)||p.keys.words.has(v));
    const exact=contains(word);
    if(!exact&&!variants.some(contains))continue;
-   let points=weights[key];
+   let points=weights[key]||3;
    if(key==='id'&&!value.split('|').includes(word)){
     if(termsAsWords.has(word)&&!p.keys.words.has(word))continue;
     points=2;
@@ -186,7 +187,8 @@ function help(){
  <div class="examples help-examples">${['CFD 多智能体','来源:ICML 年份:2026','作者:Yao "ReAct"','CAD -综述','标签:有限元','rank:CCFA'].map(q=>`<a data-act="goto" href="#library?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join('')}</div>
  <h3>找依据，做对比</h3><p>点论文下方的 ${ic('workflow',15)} 查看库内引用。点 ${ic('scale',15)} 选两到三篇横向对读。列表右上角可切换中英文主标题或导出本次检索的全部结果。</p>
  <h3>追踪前沿</h3><p><a data-act="goto" href="#radar">论文雷达</a>每天按标题筛选候选。用「设置关注」创建本机关注词，再从匹配结果里挑选希望收录的论文。</p>
- <h3>哪些内容会同步</h3><p>授权后，公开书架只同步论文编号、阅读状态和更新时间。笔记、自测、保存的检索、最近阅读和对读选择仅保存在此浏览器，清理浏览器数据前请导出笔记。</p>
+ <h3>双语摘要</h3><p>详情先显示研究问题、方法和关键发现。点「英文原文」核对作者措辞。输入「摘要:符号回归」或「abstract:"symbolic regression"」可检索已收录的摘要。</p>
+ <h3>在其他设备上阅读</h3><p>打开<a data-act="goto" href="#shelf">我的书架</a>即可查看已发布的收藏和进度。新改动先存本机，站主可点「发布到公开书架」到 GitHub 确认。笔记、自测、保存的检索、最近阅读和对读选择只保存在此浏览器。</p>
  <div class="actions"><button class="btn" data-act="bookmarks">保存的检索</button><button class="btn" data-act="notes">我的笔记</button><button class="btn" data-act="standards">分区说明</button>${ext('https://github.com/Joker-Luo-Aires/agent-atlas#readme','项目说明','btn')}</div></div>`);
 }
 function finder(){

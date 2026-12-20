@@ -76,13 +76,12 @@ function change(items,replace=false){
 }
 function hero(){
  navigation();
- const desc={map:'按技术、年代或引用关系，探索各方向的代表论文。',radar:'近 30 天的候选论文。选好后复制收录清单，交给 Codex 核对整理。',shelf:'用书签管理阅读进度。连接 GitHub 后，可在不同设备间同步公开书架。',paths:'选一个方向，从关键问题读到实验依据，再用对读和自测检验理解。'};
- const stats=[[lib.length,'篇论文'],[lib.filter(p=>p.level===3).length,'篇核心精读'],[Object.keys(areas).length,'个方向']];
+ const desc={map:'按技术、年代或引用关系，探索各方向的代表论文。',radar:'近 30 天的候选论文。选好后复制收录清单，交给 Codex 核对整理。',shelf:'在任意浏览器查看已发布的收藏和阅读进度。',paths:'选一个方向，从关键问题读到实验依据，再用对读和自测检验理解。'};
  $('#hero').className=libPage()?'hero':'hero small '+s.view;
  $('#hero').innerHTML=`<div class="wrap hero-inner"><div class="art" aria-hidden="true"></div><div class="intro">
- ${libPage()?`<h1>智能体论文库</h1><div class="stats">${stats.map(([n,t])=>`<span><b>${n}</b> ${t}</span>`).join('')}</div>`:`<h1><span class="section-mark">${ic(pages[s.view][1],24)}</span>${pages[s.view][0]}</h1><p>${desc[s.view]}</p>`}
+ ${libPage()?`<h1>智能体论文库</h1><p class="tagline">探索工程应用与通用智能体研究</p>`:`<h1><span class="section-mark">${ic(pages[s.view][1],24)}</span>${pages[s.view][0]}</h1><p>${desc[s.view]}</p>`}
  ${!['paths','map'].includes(s.view)?search():''}
- </div>${isShelf()?`<button class="btn" data-act="share-shelf">${ic('share2',16)}复制书架链接</button>`:''}</div>`;
+ </div></div>`;
  bindSearch();
 }
 const filterBtn=(k,v,label,active,extra='')=>`<button data-filter="${k}" data-value="${esc(v)}" class="${active?'chosen':''}" aria-pressed="${!!active}">${label}${extra}</button>`;
@@ -174,7 +173,7 @@ function list(){
  const sort=isRadar()?[['new','最新发布'],['old','最早发布']]:[['',isShelf()?'最近收藏':s.q?'相关程度':'推荐排序'],['new','最新发布'],['old','最早发布'],['cited','库内被引']];
  const d=feed.checked.replace('T',' ').slice(0,16);
  const radarInfo=isRadar()?`<div class="feed-status"><span>${ic('refresh-cw',15)}${d} 检索 · ${feed.completed}/${feed.total} 组完成${feed.completed===0?' · 暂时不可用':''}</span><div class="radar-actions"><button class="btn" data-act="watch">${ic('radio',16)}设置关注</button><button class="btn primary" data-act="copy-queue">${ic('clipboard-list',16)}收录清单 (${queue.size})</button></div></div>`:'';
- $('#content').innerHTML=`${radarInfo}${isShelf()?shelfBanner()+notebookLink():''}
+ $('#content').innerHTML=`${libPage()?libraryOverview():radarInfo}${isShelf()?shelfBanner()+notebookLink():''}
  <section class="results" aria-label="论文列表">
  <div class="bar"><div class="tabs">${tabs()}</div><div class="bar-right">
  ${select('sort','排序方式',[...sort,['az','标题 A–Z']],ic('arrow-down-wide-narrow',17))}
@@ -183,7 +182,7 @@ function list(){
  ${filterBar(count,flags)}
  ${isRadar()&&s.tab==='watch'&&!watchRules().length?'<button class="btn" data-act="watch">添加关注词，筛选每天的候选论文</button>':''}
  <div class="stack ${mode}">${items.map(card).join('')}</div>
- ${!count&&!(isRadar()&&s.tab==='watch'&&!watchRules().length)?`<div class="empty">${ic(!base.length?'bookmark':'file-search',34)}<h3>${!base.length&&isShelf()?'书架还是空的':'没有匹配的论文'}</h3>${!base.length&&isShelf()?'<p>点论文右上角的书签，保存想读的论文。</p><a class="btn" href="#library">浏览论文库</a>':'<p>换个关键词，或放宽筛选条件。</p><button class="btn" data-act="reset">查看全部</button>'}</div>`:pager(n,s.p)}
+ ${!count&&!(isRadar()&&s.tab==='watch'&&!watchRules().length)?`<div class="empty">${ic(!base.length?'bookmark':'file-search',34)}<h3>${!base.length&&isShelf()?'还没有收藏':'没有匹配的论文'}</h3>${!base.length&&isShelf()?'<p>点论文右上角的书签即可收藏。已发布的收藏会自动出现在这里。</p><a class="btn" href="#library">浏览论文库</a>':'<p>换个关键词，或放宽筛选条件。</p><button class="btn" data-act="reset">查看全部</button>'}</div>`:pager(n,s.p)}
  </section>`;
 }
 function imprint(p){
@@ -211,18 +210,14 @@ function detail(p){
  ${d.sections.map(([head,body])=>`<h4>${esc(head)}</h4><p>${esc(body)}</p>`).join('')}${studyData(p)}</section>`:
  p.notes?`<section class="reading"><h3>${ic('book-open-text')} 重要解读</h3><h4>方法与证据</h4><p>${esc(p.notes[0])}</p><h4>阅读时留意</h4><p>${esc(p.notes[1])}</p>${p.basis?`<div class="refs">解读依据 · ${esc(p.basis)}</div>`:''}</section>`:'';
  const related=lib.filter(o=>o!==p).map(o=>[o,(o.area===p.area?2:0)+o.tags.filter(t=>p.tags?.includes(t)).length*2+(p.level&&(citations[p.id]?.some(row=>row[0]===o.id)||citations[o.id]?.some(row=>row[0]===p.id))?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
- const actionText=p.level?shelf.has(p.id)?'已收藏':'收藏':queue.has(p.id)?'移出清单':'加入收录清单';
+ const keep=paper.open&&paper.querySelector('.dlg-body')?.dataset.id===p.id;
+ const openDetails=keep&&paper.querySelector('.source-details')?.open;
+ const lang=keep?paper.querySelector('.abstract-text')?.lang:'zh-CN';
  paper.innerHTML=`<div class="dlg-top"><i id="scroll-meter" aria-hidden="true"></i><strong>${ic(p.level?'book-open':'radar')} ${p.level?'论文详情':'候选论文'}</strong><div class="reader-tools">${p.level?readerTools(p):''}${iconBtn('close-paper','x','关闭详情',22)}</div></div>
  <div class="dlg-body" ${withId(p.id)}>
- ${tagRow(p,true)}<h2 id="dlg-title">${esc(p.title)}</h2>${p.zh?'<h3 class="zh">'+esc(p.zh)+'</h3>':''}
- <p class="authors">${esc(p.authors.join(', '))}</p><div class="citation">${esc(p.venue)} · ${esc(p.date)}${esc(imprint(p))}${p.first?' · 预印本首发 '+esc(p.first):''}</div>
- ${ranks(p)}${rankInfo(p)}
- <div class="actions">
- ${publicationLinks(p)}
- <button class="btn" data-act="bib">${ic('quote',15)}BibTeX</button><button class="btn" data-act="link">${ic('link2',16)}复制链接</button>
- <button class="btn" data-act="${p.level?'save':'queue'}">${ic(p.level?'bookmark':queue.has(p.id)?'check':'plus',16)}${actionText}</button></div>
- ${p.level?`<div class="blurb">${esc(p.summary)}</div><div class="progress"><b>阅读状态</b>${select('read','阅读状态',[['','未收藏'],...states.map(t=>[t,t])],'',shelf.get(p.id)||'')}</div>${reading}`:`<p class="blurb">该记录由标题匹配得到，尚未正式收录。请通过原文核对内容和研究方向。</p>`}
- <div class="refs">${[p.arxiv?'arXiv '+esc(p.arxiv):'',p.doi?'DOI '+esc(p.doi):''].filter(Boolean).join(' · ')}</div>
+ ${readerHeader(p,openDetails)}
+ ${readerGuide(p)}${abstractBlock(p,lang)}
+ ${p.level?`${reading}<div class="progress"><b>阅读状态</b>${select('read','阅读状态',[['','未收藏'],...states.map(t=>[t,t])],'',shelf.get(p.id)||'')}</div>`:''}
  ${['ai-nature','scientist','scientist2'].includes(p.id)?`<div class="series"><button data-act="pair" data-area="science" class="soft-link">${ic('scale',17)}对读 AI Scientist 两份公开稿与 Nature 论文 ${ic('chevron-right',15)}</button></div>`:''}
  ${p.level?notesBox(p)+graphJump(p):''}
  <div class="related"><h3>相关论文</h3>${related.map(([o])=>quickRow(o)).join('')}</div>
@@ -302,8 +297,8 @@ function persist(id,map){
  if(yes)queueShelf(id);
  const scroll=paper.scrollTop;
  renderContent();
- if(paper.open){detail(index.get(id));paper.scrollTop=scroll}
- notify(map.has(id)?yes?'已保存到书架 · '+shelf.get(id):'已加入收录清单':yes?'已从书架移除':'已移出收录清单');
+ if(paper.open){detail(index.get(id));paper.scrollTop=scroll;paper.onscroll()}
+ notify(yes?shelfSync.feedback(id):map.has(id)?'已加入收录清单':'已移出收录清单');
 }
 function closePaper(){
  if(history.state?.inPaper)history.back();
@@ -346,6 +341,7 @@ document.addEventListener('click',e=>{
  if(button.dataset.filter==='tab')return switchSegment('.tabs',button,()=>filter('tab',button.dataset.value));
  if(button.dataset.filter)return filter(button.dataset.filter,button.dataset.value);
  if(!act)return;
+ if(act==='abstract-lang')return switchAbstract(button);
  if(handleDiscovery(act,button)||handleLearning(act,button,id))return;
  if(act==='standards')return standards();
  if(act.startsWith('sync-'))return syncAction(act);
@@ -399,7 +395,7 @@ async function loadData(name){
  return r.json();
 }
 async function start(){
- [lib,venues,citations,feed]=await Promise.all([loadData('library'),loadData('venues'),loadData('citations'),loadData('radar').catch(()=>({items:[],checked:'未知',completed:0,total:9}))]);
+ [lib,venues,citations,feed,articles]=await Promise.all([loadData('library'),loadData('venues'),loadData('citations'),loadData('radar').catch(()=>({items:[],checked:'未知',completed:0,total:9})),loadData('abstracts').catch(()=>({}))]);
  for(const p of [...lib,...feed.items]){p.keys=corpus(p);index.set(p.id,p)}
  shelf=restore('shelf',states);
  queue=restore('queue',['1','2','3']);

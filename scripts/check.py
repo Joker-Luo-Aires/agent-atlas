@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlsplit
 from radar import DATA, keys, classify, combine
 from citations import extract, matches
+import shelf
 
 EDITION_HOSTS = {"iclr.cc","proceedings.iclr.cc","openreview.net","icml.cc","proceedings.mlr.press","neurips.cc",
                  "proceedings.neurips.cc","aclanthology.org","www.ijcai.org","kdd2026.kdd.org"}
@@ -47,6 +48,33 @@ def check_sources(papers):
             assert method in ("title","doi","arxiv") and catalog[target].get(method),target
         linked.update(targets|{source})
     print(f"Checked {len(venues)} publication sources and {sum(map(len,edges.values()))} references linking {len(linked)} papers.")
+
+def check_reading(papers):
+    entries=json.loads((DATA/"abstracts.json").read_bytes())
+    assert set(entries)=={p["id"] for p in papers}
+    allowed=EDITION_HOSTS|{"arxiv.org","www.nature.com","doi.org","openalex.org","explore.openaire.eu",
+                           "eprints.soton.ac.uk","dr.ntu.edu.sg"}
+    unique=set()
+    for key,row in entries.items():
+        assert row["problem"] and (row.get("limit") or row.get("check")),key
+        if not row.get("en"):
+            assert not any(row.get(field) for field in ("finding","zh","url","source","evidence")),key
+            continue
+        assert row["finding"] and row["source"],key
+        assert len(row["en"])>120 and re.search(r"[一-鿿]{3}",row["zh"]),key
+        assert row["en"] not in unique,key
+        unique.add(row["en"])
+        assert not re.search(r"Report an Issue|Name Change Policy|this https URL|<script|\ufffd",row["en"]+row["zh"]),key
+        links=[row["url"]]
+        if "evidence" in row:
+            e=row["evidence"]
+            assert e["rows"] and all(len(r)==len(e["columns"]) for r in e["rows"]),key
+            links.extend(link for name,link in e["links"])
+        for link in links:
+            u=urlsplit(link)
+            assert u.scheme=="https" and u.netloc in allowed and u.path.strip("/"),key
+    shelf.validate(json.loads((DATA/"shelf.json").read_bytes()))
+    print(f"Checked {len(entries)} reading guides and {len(unique)} sourced bilingual abstracts.")
 
 def validate():
     papers=json.loads((DATA/"library.json").read_text(encoding="utf-8"))
@@ -103,11 +131,31 @@ def validate():
                             assert label and type(value) in (int,float) and 0<=value<=100,key
             else:
                 assert "level" not in p and "summary" not in p,key
+                if "translation" in p:
+                    assert p["abstract"] and p["translation"],key
     check_sources(papers)
+    check_reading(papers)
     assert not list(DATA.parent.rglob("*.pdf"))
     print(f"Catalog checked: {len(papers)} library papers; {len(feed['items'])} candidates; no duplicates.")
 
 def sample_tests():
+    event={"action":"opened","repository":{"full_name":shelf.REPO,"owner":{"id":shelf.OWNER}},
+           "sender":{"id":shelf.OWNER},"issue":{"user":{"id":shelf.OWNER},"title":shelf.TITLE,
+           "created_at":"2026-01-02T12:00:00Z","body":"Agent Atlas v1\nreact 在读 1767268800000"}}
+    update=shelf.parse(event)
+    sample_shelf=shelf.merge({"version":1,"books":{}},update)
+    assert sample_shelf["books"]["react"]["state"]=="在读"
+    event["issue"]["body"]="Agent Atlas v1\nreact 移除 1767268801000"
+    removed=shelf.merge(sample_shelf,shelf.parse(event))
+    assert shelf.merge(removed,update)["books"]["react"]["state"] is None
+    for invalid in [dict(event,sender={"id":0}),dict(event,issue=dict(event["issue"],user={"id":0})),
+                    dict(event,issue=dict(event["issue"],body="Agent Atlas v1\nbad-id 待读 1767268800000")),
+                    dict(event,issue=dict(event["issue"],body="Agent Atlas v1\nreact note 1767268800000"))]:
+        try:
+            shelf.parse(invalid)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid shelf update accepted")
     sample=b'<li class="ltx_bibitem" id="bib.bib2"><a href="https://arxiv.org/abs/2210.03629v2">ReAct</a></li>'
     target={"id":"react","arxiv":"2210.03629","title":"ReAct: Synergizing Reasoning and Acting in Language Models"}
     assert list(matches([target],extract(sample,"arxiv")))==[("react","arxiv","bib.bib2")]

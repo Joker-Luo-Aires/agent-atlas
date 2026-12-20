@@ -55,6 +55,7 @@ def arxiv(query):
         if not re.fullmatch(r"\d{4}\.\d{4,5}", aid):
             continue
         yield dict(id="ax-"+aid, arxiv=aid, title=clean(item.findtext("{*}title")),
+                   abstract=" ".join((item.findtext("{*}summary") or "").split()),
                    date=item.findtext("{*}published")[:10], venue="arXiv",
                    authors=[clean(a.text) for a in item.findall("{*}author/{*}name")])
 
@@ -62,7 +63,7 @@ def crossref(query, doc_type="journal-article", issns=()):
     filters = [f"from-pub-date:{SINCE}",f"until-pub-date:{TODAY}","type:"+doc_type]
     filters.extend("issn:"+value for value in issns)
     params = {"query.title": query, "filter":",".join(filters),
-              "rows":70, "select":"title,author,DOI,published,published-online,container-title,ISSN"}
+              "rows":70, "select":"title,author,DOI,published,published-online,container-title,ISSN,abstract"}
     venues=json.loads((DATA/"venues.json").read_text(encoding="utf8"))
     journal_names={v["issn"]:name for name,v in venues.items() if "issn" in v}
     data = json.loads(fetch("https://api.crossref.org/works?"+urllib.parse.urlencode(params)))
@@ -76,6 +77,7 @@ def crossref(query, doc_type="journal-article", issns=()):
             venue=next((journal_names[i] for i in r.get("ISSN",[]) if i in journal_names),venue)
         authors=[clean(a.get("given","")+" "+a.get("family",a.get("name",""))) for a in r.get("author",[])]
         yield dict(id="doi-"+doi, title=clean(r["title"][0]), venue=venue,
+                   abstract=re.sub(r"^Abstract\b\s*", "", clean(r.get("abstract"))),
                    date=date(*dt).isoformat(), doi=doi,authors=list(filter(None,authors)),
                    kind="journal" if doc_type=="journal-article" else "track")
 
@@ -118,6 +120,7 @@ def combine(library, old, batch, today=TODAY):
     cutoff=(today-timedelta(days=RETAIN-1)).isoformat()
     limits={"design":6, "sim":8, "industry":6, "other":5, "science":5, "general":6}
     counts={}
+    fresh={p.get("id"):p["abstract"] for p in batch if p.get("id") and p.get("abstract")}
     for p in sorted(old+batch,key=lambda p:(p["date"],"doi" in p),reverse=True):
         if not (cutoff<=p["date"]<=today.isoformat()) or not p["authors"] or not p["title"]:
             continue
@@ -131,7 +134,10 @@ def combine(library, old, batch, today=TODAY):
             continue
         counts[day]=counts.get(day,0)+1
         seen.update(keys(p))
-        results.append({**p,"area":area})
+        row={**p,"area":area}
+        if not row.get("abstract") and row.get("id") in fresh:
+            row["abstract"]=fresh[row["id"]]
+        results.append(row)
     return results
 
 def main():

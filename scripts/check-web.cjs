@@ -20,6 +20,7 @@ for(const [,file] of read('index.html').matchAll(/<script src="([\w./-]+\.js)"/g
 }
 function check(){
   lib=data('library');
+  articles=data('abstracts');
   venues=data('venues');
   citations=data('citations');
   feed=data('radar');
@@ -28,6 +29,12 @@ function check(){
     index.set(p.id,p);
   }
   readState();
+  const overview=libraryOverview();
+  assert(overview.includes('<b>'+lib.length.toLocaleString('zh-CN')+'</b>'));
+  assert(overview.includes('<b>'+new Set(lib.map(p=>p.area)).size+'</b>'));
+  lib.push({...lib[0],id:'test-increment'});
+  assert.notEqual(libraryOverview(),overview);
+  lib.pop();
   const questions=new Set();
   for(const [area,,,steps] of routes){
     const guide=guides[area];
@@ -54,6 +61,17 @@ function check(){
   assert.deepEqual([...editionIds].sort(),Object.keys(areas).sort(),'Expected one illustration per research direction');
   for(const p of feed.items)assert.equal(edition(p),'','Candidates do not have a publication type');
   for(const p of lib){
+    const a=articles[p.id];
+    const guide=readerGuide(p);
+    assert(guide.includes(esc(a.problem))&&guide.includes(esc(a.limit||a.check)),p.id);
+    const zh=abstractBlock(p);
+    if(a.en){
+      assert(zh.includes('lang="zh-CN"')&&zh.includes(esc(a.zh)),p.id);
+      assert(abstractBlock(p,'en').includes(esc(a.en)),p.id);
+    }else{
+      assert(zh.includes('abstract-missing')&&!zh.includes('英文原文'),p.id);
+    }
+    assert(readerHeader(p).includes(ranks(p)),p.id);
     const entry=card(p);
     assert(entry.includes(ranks(p)),p.id);
     assert(entry.includes('href="assets/editions.svg#'+p.area+'"'),p.id);
@@ -77,6 +95,8 @@ function check(){
     }
   }
   const find=q=>searchRows(lib,q);
+  assert(find('摘要:方程').some(p=>p.id==='srscientist'));
+  assert(find('abstract:"scientific equation discovery"').some(p=>p.id==='srscientist'));
   assert.equal(find('https://arxiv.org/pdf/2210.03629v2.pdf')[0].id,'react');
   assert.equal(find('作者:Yao "ReAct"')[0].id,'react');
   assert.equal(find('https://doi.org/10.1016/j.cja.2026.104607')[0].id,'turboagent');
