@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T01:47+08:00",
+  "checked": "2026-12-20T18:57+08:00",
   "completed": 9,
   "total": 9,
   "sources": [
@@ -9,6 +9,20 @@
     "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.26798/jiss.v5i2.2826",
+      "title": "Agentic AI Workflow for Automated Document Quality Assurance in Software Requirements Engineering",
+      "venue": "Journal of Intelligent Software Systems",
+      "abstract": "Software Requirements Specifications (SRS) often contain quality defects such as ambiguity, incompleteness, and non-verifiability that propagate costly errors downstream, andmanual review is labour-intensive and inconsistent. This paper proposes the AgenticAI Workflow for Requirements Quality Assurance (AAW-RQA), which orchestrates fourspecialised LLM agents (Ingestion, Analysis, Quality Assurance, and Reporting) withretrieval-augmented generation (RAG) and a confidence-triggered reflection loop to detect, classify, and remediate quality defects according to ISO/IEC/IEEE 29148:2018. TheRAG knowledge base holds 10,729 requirements from the PURE and PROMISE opendatasets and excludes the 500 manually annotated PURE requirements used for evaluation. Across five quality dimensions, AAW-RQA reaches a macro-average F1-score of0.794, compared with 0.630 for zero-shot GPT-4 (+26.0%) and 0.710 for a fine-tunedBERT baseline (+11.8%), and it has the highest F1 in every dimension. The differencesare reported as effect sizes only: with five dimension-level scores the exact Wilcoxon testcannot fall below p = 0.0625, and no per-requirement significance test or confidence interval is reported, so statistical superiority is not claimed. Ablation results indicate thatRAG grounding, the reflection loop, and the Analysis Agent features each contribute. At4.1 s per requirement AAW-RQA is 28% slower than zero-shot GPT-4; the 63% reductionin review effort is a latency-based estimate, not a measured workload reduction. Validation uses public academic datasets only; evaluation on industrial SRS documents remainsfuture work.",
+      "date": "2026-12-20",
+      "doi": "10.26798/jiss.v5i2.2826",
+      "authors": [
+        "WIDYASTUTI ANDRIYANI",
+        "Aryo De Wibowo"
+      ],
+      "kind": "journal",
+      "area": "general"
+    },
     {
       "id": "doi-10.36074/logos-18.12.2026.032",
       "title": "A METHOD FOR REDUCING LLM TOKEN COSTS IN A DECISION SUPPORT SYSTEM FOR DAIRY PRODUCTION BASED ON DIGITAL TWIN DATA",
@@ -629,6 +643,23 @@
       "area": "general",
       "abstract": "Institutions deploying AI agents built on large language models (LLMs) need assurance that their rules are followed. Current agent governance is typically model-centric: alignment training and prompt engineering reduce violations but cannot rule them out under hallucination, prompt injection, or jailbreaks. We argue that formal verification can serve as the foundation of agent governance. The model's behavior cannot be proved, but the agent harness around it is deterministic software whose decisions can be verified for every possible input; with the rules enforced there, compliance can be proved rather than merely measured. We instantiate this view with TAP (Trustworthy Agentic Plugin), a runtime enforcement framework that holds enterprise agents to their institution's Standard Operating Procedures (SOPs). The institution states its SOPs as a formal contract in Lean. A coding agent develops a guard with a machine-checked proof that it allows exactly the compliant tool calls, then translates it into a harness plugin validated by differential testing. The plugin checks every tool call before execution, so any run it admits provably complies with the SOP, regardless of which model drives the agent. Mounted in DeepSeek-Harness, TAP reaches 100% constraint satisfaction on 680 held-out tasks across the seven SOPBench domains, and raises average compliant task completion in all three trials from 56.2% to 85.2% on DeepSeek-V4.1-Flash and from 56.5% to 80.4% on Qwen4-35B-A3B. We therefore call for laws and regulations that agents can be proved to follow, with official formal versions published by the authorities that enact them. Proofs against such laws then become machine-checkable certificates of legal compliance that regulators, customers, and auditors can check for themselves. Keywords: AI Agent Governance, AI Safety, LLM Agents, DeepSeek-Harness, Formal Verification",
       "translation": "部署基于大语言模型（LLM）的智能体的机构需要确保其规则被遵守。当前的智能体治理通常以模型为中心，对齐训练和提示工程可以减少违规行为，但在幻觉、提示注入或越狱等情况下仍无法彻底杜绝违规。我们认为，形式化验证可以作为智能体治理的基础。模型的行为无法被证明，但围绕模型的智能体框架是确定性软件，其决策可以针对所有可能的输入进行验证。\n\n在该框架中强制执行规则，即可证明合规性，而不仅仅是测量合规性。我们通过 TAP（可信智能体插件）这一运行时强制执行框架来体现这一观点，该框架将企业智能体约束于其机构的标准化操作程序（SOPs）。机构将其 SOPs 以 Lean 形式表达为正式合同。一个编码智能体开发一个守卫，该守卫附带机器可验证的证明，确保仅允许符合规定的工具调用，然后将其转换为一个通过差分测试验证的框架插件。\n\n该插件在执行前会检查每一个工具调用，因此无论由哪个模型驱动智能体，其任何运行都可被证明符合 SOPs。TAP 部署在 DeepSeek-Harness 中，在七个 SOPBench 领域的 680 个未见任务上实现了 100% 的约束满足率，并在所有三次试验中，将 DeepSeek-V4.1-Flash 上的平均合规任务完成率从 56.2% 提升至 85.2%，在 Qwen4-35B-A3B 上的平均合规任务完成率从 56.5% 提升至 80.4%。\n\n因此，我们呼吁制定能够被证明被遵循的法律法规，并由立法机构正式发布其形式化版本。针对此类法律的证明则成为可由监管机构、客户和审计人员自行验证的机器可检查的合规证书。关键词，智能体治理，AI 安全，LLM 智能体，DeepSeek-Harness，形式化验证"
+    },
+    {
+      "id": "doi-10.3389/fdata.2026.2019402",
+      "title": "PS-LLM: pattern- and semantics-augmented large language models for time series forecasting",
+      "venue": "Frontiers in Big Data",
+      "abstract": "Introduction Large language models (LLMs) have been adapted to time series forecasting, but their effectiveness depends on how numerical temporal structure is represented for pretrained language backbones. We evaluate PS-LLM, a pattern- and semantics-augmented architecture for multivariate forecasting. Methods PS-LLM combines multi-scale temporal pattern extraction, numerical statistical descriptors, gated pattern-semantic fusion, an optional alignment objective, and a frozen pretrained LLM backbone. Frozen text encoders are evaluated separately. The benchmark compares PS-LLM with persistence, DLinear, NLinear, PatchTST-style, iTransformer-style, and LLM-direct baselines on nine datasets spanning ETT, Weather, Traffic, Electricity, Exchange, and ILI. It evaluates forecasting accuracy, component ablations, backbone and semantic encoder sensitivity, training-time Gaussian-noise augmentation, and reduced supervision. The comparisons use common data partitions, forecasting horizons, and training rules. Wall-clock time and floating-point operation counts are not equalized. Results The numerical baselines achieve lower forecasting errors and require less training time than the frozen-LLM variants. The benefit of the pattern-semantic front end over LLM-direct varies by dataset. Aggregate ablations favor explicit numerical feature extraction. Discussion Under the evaluated protocol, compact numerical forecasters offer a more favorable accuracy-training-time trade-off. The single-seed comparisons and architecture-changing ablations leave the contribution of language pretraining unresolved.",
+      "date": "2026-12-11",
+      "doi": "10.3389/fdata.2026.2019402",
+      "authors": [
+        "Ivan P. Malashin",
+        "Andrei P. Gantimurov",
+        "Vladimir A. Nelyub",
+        "Aleksei S. Borodulin",
+        "Vadim S. Tynchenko"
+      ],
+      "kind": "journal",
+      "area": "industry"
     },
     {
       "id": "ax-2612.18004",
