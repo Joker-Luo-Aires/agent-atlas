@@ -112,6 +112,16 @@ def keys(p):
     if p.get("edition") and not p["edition"].endswith("/papers/"):
         result.add("edition:"+p["edition"].rstrip("/"))
     return result
+def with_versions(library, versions):
+    """Match a public manuscript to its published record even after a title change."""
+    for paper in library:
+        if not paper.get("arxiv"):
+            for v in versions.get(paper["id"],[]):
+                if v["kind"]=="arxiv":
+                    paper={**paper,"arxiv":v["url"].rsplit("/",1)[-1]}
+                    break
+        yield paper
+
 def combine(library, old, batch, today=TODAY):
     seen=set()
     for p in library:
@@ -164,7 +174,8 @@ def main():
             print(f"::warning::{source.__name__} returned {type(ex).__name__}")
     if not completed:
         raise SystemExit("All feeds unavailable. Previous data kept.")
-    items=combine(library,old,batch)
+    versions=json.loads((DATA/"pdfs.json").read_bytes())
+    items=combine(with_versions(library,versions),old,batch)
     if not items and not old:
         raise SystemExit("No records on first refresh")
     status={"checked":datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="minutes"),

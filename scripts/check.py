@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
-from radar import DATA, keys, classify, combine
+from radar import DATA, keys, classify, combine, with_versions
 from citations import extract, matches
 import shelf
 
@@ -129,12 +129,15 @@ def validate():
     areas={"design","general","sim","industry","science","other"}
     ids,seen=set(),set()
     assert areas=={p["area"] for p in papers}
+    versions=json.loads((DATA/"pdfs.json").read_bytes())
+    aliases={p["id"]:keys(p) for p in with_versions(papers,versions)}
     for group,formal in [(papers,True),(feed["items"],False)]:
         for p in group:
             key=p["id"]
-            assert key not in ids and not (seen & keys(p)), key
+            identities=aliases[key] if formal else keys(p)
+            assert key not in ids and not (seen & identities), key
             ids.add(key)
-            seen.update(keys(p))
+            seen.update(identities)
             assert p["area"] in areas and p["title"].strip() and p["venue"].strip(),key
             assert p["authors"] and all(a.strip() for a in p["authors"]), key
             dt=p["date"]
@@ -218,6 +221,10 @@ def sample_tests():
     other=dict(p,title="LLM Agents: in CAD!",arxiv="2601.01002")
     assert len(combine([],[],[p,other],now))==1
     assert not combine([p],[],[other],now)
+    released={"id":"sample","title":"An earlier title","doi":"10.1234/example"}
+    copies={"sample":[{"kind":"arxiv","url":"https://arxiv.org/pdf/2601.01001"}]}
+    assert not combine(with_versions([released],copies),[],[p],now)
+    assert "arxiv" not in released
     assert not combine([],[],[dict(p,date="2025-12-15")],now)
     assert not combine([],[],[dict(p,date="2026-01-22")],now)
     old=dict(p,date="2026-01-01",area="sim")

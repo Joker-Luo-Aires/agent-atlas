@@ -49,7 +49,8 @@ function formalUrl(p){
 }
 function publicationLinks(p){
  const doi=p.doi&&'https://doi.org/'+p.doi;
- const ax=p.arxiv&&'https://arxiv.org/abs/'+p.arxiv;
+ const aid=arxivId(p);
+ const ax=aid&&'https://arxiv.org/abs/'+aid;
  const formal=formalUrl(p);
  let links=formal?ext(formal,kind(p)!=='journal'&&p.edition&&!formal.startsWith('https://doi.org')?'会议原文':'出版原文','btn primary'):'';
  if(formal&&doi&&formal!==doi)links+=ext(doi,'DOI','btn');

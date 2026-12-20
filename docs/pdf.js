@@ -8,6 +8,9 @@ function pdfVersions(p){
 function pdfLabel(v){
  return v.kind==='published'?'正式版':v.kind==='arxiv'?'arXiv 版':'本机 PDF';
 }
+function arxivId(p){
+ return p.arxiv||pdfVersions(p).find(v=>v.kind==='arxiv')?.url.split('/').pop();
+}
 function edition(p,large=false){
  const first=pdfIndex[p.id]?.[0];
  if(!first)return '';

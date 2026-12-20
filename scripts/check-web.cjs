@@ -75,6 +75,9 @@ function check(){
   assert.equal(pdfVersions(sr)[0].kind,'published');
   assert.equal(pdfVersions(sr).find(v=>v.kind==='arxiv').url,'https://arxiv.org/pdf/2510.11661');
   assert(abstractBlock(sr).includes('data-page="6"'));
+  const gym=index.get('agentgymrl');
+  assert(publicationLinks(gym).includes('https://arxiv.org/abs/2509.08755'));
+  assert(pdfActions(gym).includes('正式版 PDF')&&pdfActions(gym).includes('站内读 arXiv'));
   assert(!pdfEvidence(sr,'https://example.org/test#page=6','表 1').includes('data-act'));
   assert.equal(pdfVersions({id:'ax-new',arxiv:'2612.12345'})[0].url,'https://arxiv.org/pdf/2612.12345');
   for(const p of lib){

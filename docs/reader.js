@@ -15,7 +15,8 @@ function readerHeader(p,expanded){
  const label=p.level?saved?'已收藏':'收藏':saved?'移出清单':'加入收录清单';
  const by=p.authors.slice(0,3).join(', ')+(p.authors.length>3?' 等':'');
  const cover=edition(p,true);
- const identifiers=[p.arxiv?'arXiv '+p.arxiv:'',p.doi?'DOI '+p.doi:''].filter(Boolean);
+ const aid=arxivId(p);
+ const identifiers=[aid?'arXiv '+aid:'',p.doi?'DOI '+p.doi:''].filter(Boolean);
  return `<header class="paper-heading">
  <div class="paper-identity">${cover}<div>
  <div class="paper-kicker">${ranks(p)}<span>${esc(p.venue)} · ${esc(p.date.slice(0,4))}</span>${badge(p)}</div>

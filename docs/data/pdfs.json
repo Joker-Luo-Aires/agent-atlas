@@ -143,6 +143,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 43
+    },
+    {
+      "url": "https://arxiv.org/pdf/2509.08755",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 39
     }
   ],
   "agents": [
@@ -1025,6 +1031,12 @@
       "kind": "published",
       "mode": "js",
       "pages": 38
+    },
+    {
+      "url": "https://arxiv.org/pdf/2601.16344",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 37
     }
   ],
   "dspy": [
@@ -1063,6 +1075,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 44
+    },
+    {
+      "url": "https://arxiv.org/pdf/2508.00831",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 43
     }
   ],
   "engineeringagi": [
@@ -1070,6 +1088,12 @@
       "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/664f777548205fb6e0cbb0965e8d2e16-Paper-Datasets_and_Benchmarks_Track.pdf",
       "kind": "published",
       "mode": "external",
+      "pages": 61
+    },
+    {
+      "url": "https://arxiv.org/pdf/2509.16204",
+      "kind": "arxiv",
+      "mode": "js",
       "pages": 61
     }
   ],
@@ -1147,6 +1171,12 @@
       "kind": "published",
       "mode": "js",
       "pages": 34
+    },
+    {
+      "url": "https://arxiv.org/pdf/2602.02905",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
     }
   ],
   "flexcad": [
@@ -1154,6 +1184,12 @@
       "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/090b23d52bc2722eef2fbf79c5ebf9ec-Paper-Conference.pdf",
       "kind": "published",
       "mode": "external",
+      "pages": 24
+    },
+    {
+      "url": "https://arxiv.org/pdf/2411.05823",
+      "kind": "arxiv",
+      "mode": "js",
       "pages": 24
     }
   ],
@@ -1203,6 +1239,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2311.12983",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 24
     }
   ],
   "gap": [
@@ -1457,6 +1499,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 54
+    },
+    {
+      "url": "https://arxiv.org/pdf/2503.13657",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 47
     }
   ],
   "matter": [
@@ -1487,6 +1535,12 @@
     {
       "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kou26c/kou26c.pdf",
       "kind": "published",
+      "mode": "js",
+      "pages": 28
+    },
+    {
+      "url": "https://arxiv.org/pdf/2605.30794",
+      "kind": "arxiv",
       "mode": "js",
       "pages": 28
     }
@@ -1585,6 +1639,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 40
+    },
+    {
+      "url": "https://arxiv.org/pdf/2507.02554",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
     }
   ],
   "multiscience": [
@@ -1600,6 +1660,12 @@
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a0e1c2c40fc245b5fe7251ea33fbb045-Paper-Conference.pdf",
       "kind": "published",
       "mode": "external",
+      "pages": 71
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.07172",
+      "kind": "arxiv",
+      "mode": "js",
       "pages": 71
     }
   ],
@@ -1833,6 +1899,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 28
+    },
+    {
+      "url": "https://arxiv.org/pdf/2506.19724",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 27
     }
   ],
   "researchagent": [
@@ -1893,6 +1965,12 @@
       "kind": "published",
       "mode": "js",
       "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2602.12984",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
     }
   ],
   "sciagents": [
@@ -1930,6 +2008,12 @@
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7a9745f251508a053425a256490b0665-Paper-Conference.pdf",
       "kind": "published",
       "mode": "external",
+      "pages": 38
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.19897",
+      "kind": "arxiv",
+      "mode": "js",
       "pages": 38
     }
   ],
@@ -2063,6 +2147,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 42
+    },
+    {
+      "url": "https://arxiv.org/pdf/2407.10956",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
     }
   ],
   "srscientist": [
@@ -2317,6 +2407,12 @@
       "kind": "published",
       "mode": "external",
       "pages": 49
+    },
+    {
+      "url": "https://arxiv.org/pdf/2509.23986",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 49
     }
   ],
   "twin": [
@@ -2349,6 +2445,12 @@
       "kind": "published",
       "mode": "js",
       "pages": 20
+    },
+    {
+      "url": "https://arxiv.org/pdf/2501.19054",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 20
     }
   ],
   "vlcad": [
@@ -2356,6 +2458,12 @@
       "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/81a934cd364e18ea6fdeaf57a93c17d4-Paper-Conference.pdf",
       "kind": "published",
       "mode": "external",
+      "pages": 27
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.05340",
+      "kind": "arxiv",
+      "mode": "js",
       "pages": 27
     }
   ],
