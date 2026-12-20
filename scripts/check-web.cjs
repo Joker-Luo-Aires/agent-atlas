@@ -9,7 +9,6 @@ const data = name => JSON.parse(read('data/'+name+'.json'));
 const stub = {addEventListener(){}, dataset:{}};
 const context = vm.createContext({
   assert, data, URLSearchParams, console,
-  editionIds: Array.from(read('assets/editions.svg').matchAll(/<symbol\s+id="([^"]+)"/g),m=>m[1]),
   document:{querySelector:()=>({...stub}),documentElement:stub,addEventListener(){}},
   localStorage:{getItem:()=>null}, location:{hash:'#library'},
   // Suspend the automatic network bootstrap and use the validated snapshots instead.
@@ -21,6 +20,7 @@ for(const [,file] of read('index.html').matchAll(/<script src="([\w./-]+\.js)"/g
 function check(){
   lib=data('library');
   articles=data('abstracts');
+  pdfIndex=data('pdfs');
   venues=data('venues');
   citations=data('citations');
   feed=data('radar');
@@ -58,8 +58,25 @@ function check(){
     }
   }
   assert.equal(routes.length,Object.keys(areas).length);
-  assert.deepEqual([...editionIds].sort(),Object.keys(areas).sort(),'Expected one illustration per research direction');
-  for(const p of feed.items)assert.equal(edition(p),'','Candidates do not have a publication type');
+  for(const p of [...lib,...feed.items]){
+    const first=pdfIndex[p.id]?.[0];
+    const header=readerHeader(p);
+    assert.equal(header.includes('class="cover-preview"'),!!first,p.id);
+    if(!first)assert.equal(edition(p),'',p.id);
+    else{
+      assert(edition(p).includes('covers/'+p.id+'.webp'),p.id);
+      assert(header.includes(pdfLabel(first)+' · '+first.pages+' 页'),p.id);
+      if(first.mode==='external')assert(header.includes('href="'+esc(first.url)+'"'),p.id);
+      if(first.kind==='published')assert(!pdfActions(p).startsWith('<button')||first.mode!=='external',p.id);
+    }
+    assert(header.includes('data-act="read-pdf"'),p.id);
+  }
+  const sr=index.get('srscientist');
+  assert.equal(pdfVersions(sr)[0].kind,'published');
+  assert.equal(pdfVersions(sr).find(v=>v.kind==='arxiv').url,'https://arxiv.org/pdf/2510.11661');
+  assert(abstractBlock(sr).includes('data-page="6"'));
+  assert(!pdfEvidence(sr,'https://example.org/test#page=6','表 1').includes('data-act'));
+  assert.equal(pdfVersions({id:'ax-new',arxiv:'2612.12345'})[0].url,'https://arxiv.org/pdf/2612.12345');
   for(const p of lib){
     const a=articles[p.id];
     const guide=readerGuide(p);
@@ -74,7 +91,7 @@ function check(){
     assert(readerHeader(p).includes(ranks(p)),p.id);
     const entry=card(p);
     assert(entry.includes(ranks(p)),p.id);
-    assert(entry.includes('href="assets/editions.svg#'+p.area+'"'),p.id);
+    assert.equal(entry.includes('class="edition"'),!!pdfIndex[p.id],p.id);
     assert(bib(p).includes(src(p)),p.id);
     assert(ris(p).includes('TI  - '+p.title),p.id);
     if(p.detail){
@@ -98,6 +115,7 @@ function check(){
   assert(find('摘要:方程').some(p=>p.id==='srscientist'));
   assert(find('abstract:"scientific equation discovery"').some(p=>p.id==='srscientist'));
   assert.equal(find('https://arxiv.org/pdf/2210.03629v2.pdf')[0].id,'react');
+  assert.equal(find('https://arxiv.org/pdf/2406.07496')[0].id,'textgrad');
   assert.equal(find('作者:Yao "ReAct"')[0].id,'react');
   assert.equal(find('https://doi.org/10.1016/j.cja.2026.104607')[0].id,'turboagent');
   assert(find('CFD 多智能体').some(p=>p.id==='turboagent'));

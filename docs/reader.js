@@ -14,12 +14,14 @@ function readerHeader(p,expanded){
  const saved=p.level?shelf.has(p.id):queue.has(p.id);
  const label=p.level?saved?'已收藏':'收藏':saved?'移出清单':'加入收录清单';
  const by=p.authors.slice(0,3).join(', ')+(p.authors.length>3?' 等':'');
- const url=src(p);
+ const cover=edition(p,true);
  const identifiers=[p.arxiv?'arXiv '+p.arxiv:'',p.doi?'DOI '+p.doi:''].filter(Boolean);
  return `<header class="paper-heading">
+ <div class="paper-identity">${cover}<div>
  <div class="paper-kicker">${ranks(p)}<span>${esc(p.venue)} · ${esc(p.date.slice(0,4))}</span>${badge(p)}</div>
  <h2 id="dlg-title">${esc(cn?p.zh:p.title)}</h2>
  ${p.zh?`<p class="other-title" lang="${cn?'en':'zh-CN'}">${esc(cn?p.title:p.zh)}</p>`:''}
+ </div></div>
  <details class="source-details" ${expanded?'open':''}><summary><span>${esc(by)}</span><b>题录与分级 ${ic('chevron-down',14)}</b></summary>
  <p class="authors">${esc(p.authors.join(', '))}</p>
  <div class="citation">${esc(p.venue)} · ${esc(p.date)}${esc(imprint(p))}${p.first?' · 预印本首发 '+esc(p.first):''}</div>
@@ -27,7 +29,7 @@ function readerHeader(p,expanded){
  ${rankInfo(p)}${tagRow(p,true)}
  <div class="actions">${publicationLinks(p)}</div></details>
  <div class="actions main-actions">
- ${ext(url,formalUrl(p)?'查看原文':'arXiv 原文','btn primary')}
+ ${pdfActions(p)}
  <button class="btn" data-act="${p.level?'save':'queue'}" aria-pressed="${saved}">${ic(p.level?'bookmark':saved?'check':'plus',16)}${label}</button>
  <button class="btn" data-act="bib">${ic('quote',15)}BibTeX</button>
  <button class="btn" data-act="link" aria-label="复制链接">${ic('link2',16)}<span>复制链接</span></button>
@@ -58,7 +60,7 @@ function abstractBlock(p,lang){
  <p class="abstract-text" id="abstract-text" lang="${en?'en':'zh-CN'}">${esc(en?a.en:a.zh)}</p>
  <div class="abstract-source"><span>${a.zh?'<span class="translation-label" '+(en?'hidden':'')+'>AI 辅助翻译 · </span>':'英文原文 · '}摘要来源</span>
  ${ext(a.url,esc(a.source),'soft-link')}</div>
- </section>${a.evidence?experiment(a.evidence):''}`;
+ </section>${a.evidence?experiment(a.evidence,p):''}`;
 }
 function switchAbstract(button){
  const section=button.closest('.abstract');
@@ -75,11 +77,11 @@ function switchAbstract(button){
  paper.scrollTop+=section.getBoundingClientRect().top-top;
  paper.onscroll();
 }
-function experiment(e){
+function experiment(e,p){
  return `<section class="reading experiment"><h3>${ic('chart-no-axes-combined')} 读懂实验</h3>
  <h4>${esc(e.title)}</h4><p>${esc(e.setup)}</p>
  <table><thead><tr>${e.columns.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
  <tbody>${e.rows.map(([label,...values])=>`<tr><th scope="row">${esc(label)}</th>${values.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
  <p>${esc(e.analysis)}</p><h4>用于工程数据时</h4><p>${esc(e.caution)}</p>
- <div class="refs evidence">作者报告的数据 · 核对原文 ${e.links.map(([label,url])=>ext(url,esc(label),'soft-link')).join('')}</div></section>`;
+ <div class="refs evidence">作者报告的数据 · 核对原文 ${e.links.map(([label,url])=>pdfEvidence(p,url,label)).join('')}</div></section>`;
 }

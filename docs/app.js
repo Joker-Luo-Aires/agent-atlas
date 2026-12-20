@@ -135,13 +135,6 @@ function tagRow(p,full=false){
  ${(p.tags||[]).filter(t=>full||t!==group[0]).slice(0,full?99:3).map(t=>`<button data-filter="tag" data-value="${esc(t)}">${esc(t)}</button>`).join('')}
  ${full?`<span>${esc(p.type||'候选')}</span>`:''}</div>`;
 }
-// Original topic artwork, independent of a paper's venue or ranking.
-function edition(p){
- if(!p.level)return '';
- return `<div class="edition ${esc(p.area)}" aria-hidden="true">
- <svg viewBox="0 0 100 132"><use href="assets/editions.svg#${esc(p.area)}" width="100" height="132"></use></svg>
- <span>${esc(p.type)}</span></div>`;
-}
 function card(p){
  const cn=p.zh&&read('title','zh')==='zh';
  return `<article class="entry${p.level?'':' candidate'}" ${withId(p.id)}>
@@ -341,6 +334,11 @@ document.addEventListener('click',e=>{
  if(button.dataset.filter==='tab')return switchSegment('.tabs',button,()=>filter('tab',button.dataset.value));
  if(button.dataset.filter)return filter(button.dataset.filter,button.dataset.value);
  if(!act)return;
+ if(act==='read-pdf'){
+  if(button.href&&(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey))return;
+  e.preventDefault();
+  return pdfReader.open(index.get(id),button.dataset.page);
+ }
  if(act==='abstract-lang')return switchAbstract(button);
  if(handleDiscovery(act,button)||handleLearning(act,button,id))return;
  if(act==='standards')return standards();
@@ -359,7 +357,7 @@ document.addEventListener('click',e=>{
  if(act==='back'||act==='next')return filter('p',s.p+(act==='back'?-1:1));
  if(act==='copy-queue')return review();
  if(act==='remove-queue'){queue.delete(id);save('queue',JSON.stringify([...queue]));list();return review()}
- if(act==='send-queue')return copy('请按以下等级核实论文并收录到 Joker-Luo-Aires/agent-atlas 公开论文库，保留原文链接，无需存放 PDF。\n'+selected().map(p=>`- ${levels[queue.get(p.id)]} | ${p.title} | ${src(p)}`).join('\n'));
+ if(act==='send-queue')return copy('请按以下等级核实论文并收录到 Joker-Luo-Aires/agent-atlas 公开论文库。优先正式发表版，核对题名、作者和原文链接，为可取得的公开 PDF 生成真实首页缩略图和阅读入口。仓库不存放 PDF 或全文译文。\n'+selected().map(p=>`- ${levels[queue.get(p.id)]} | ${p.title} | ${src(p)}`).join('\n'));
  if(act==='share-shelf'){
   if(!shelf.size)return toast('请先收藏一篇论文');
   return copy(location.href.split('#')[0]+'#shelf?books='+[...shelf].map(([k,v])=>k+':'+states.indexOf(v)).join(','));
@@ -395,12 +393,13 @@ async function loadData(name){
  return r.json();
 }
 async function start(){
- [lib,venues,citations,feed,articles]=await Promise.all([loadData('library'),loadData('venues'),loadData('citations'),loadData('radar').catch(()=>({items:[],checked:'未知',completed:0,total:9})),loadData('abstracts').catch(()=>({}))]);
+ [lib,venues,citations,feed,articles,pdfIndex]=await Promise.all([loadData('library'),loadData('venues'),loadData('citations'),loadData('radar').catch(()=>({items:[],checked:'未知',completed:0,total:9})),loadData('abstracts').catch(()=>({})),loadData('pdfs').catch(()=>({}))]);
  for(const p of [...lib,...feed.items]){p.keys=corpus(p);index.set(p.id,p)}
  shelf=restore('shelf',states);
  queue=restore('queue',['1','2','3']);
  prepareDesk();startSync();render();
  window.addEventListener('hashchange',()=>{
+  pdfReader.close();
   const before=s.view;
   render();
   if(!s.id&&(before!==s.view||location.hash.indexOf('?')<0))window.scrollTo(0,0);

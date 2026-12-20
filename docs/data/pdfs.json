@@ -1,0 +1,2398 @@
+{
+  "abaqus": [
+    {
+      "url": "https://arxiv.org/pdf/2606.00138",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 45
+    }
+  ],
+  "abgen": [
+    {
+      "url": "https://aclanthology.org/2025.acl-long.611.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 20
+    },
+    {
+      "url": "https://arxiv.org/pdf/2507.13300",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "actionreview": [
+    {
+      "url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11471-9.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 59
+    }
+  ],
+  "adapt-survey": [
+    {
+      "url": "https://arxiv.org/pdf/2512.16301",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 89
+    }
+  ],
+  "adas": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/36b7acf6f6010652b3f2a433774a66fe-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 34
+    },
+    {
+      "url": "https://arxiv.org/pdf/2408.08435",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "aflow": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/5492ecbce4439401798dcd2c90be94cd-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 38
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.10762",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 38
+    }
+  ],
+  "agent-survey": [
+    {
+      "url": "https://link.springer.com/content/pdf/10.1007/s11704-024-40231-1.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 26
+    },
+    {
+      "url": "https://arxiv.org/pdf/2308.11432",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 42
+    }
+  ],
+  "agent95": [
+    {
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CF2A6AAEEA1DBD486EF019F6217F1597/S0269888900008122a.pdf/div-class-title-intelligent-agents-theory-and-practice-div.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 38
+    }
+  ],
+  "agentbench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/e9df36b21ff4ee211a8b71ee8b7e9f57-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 58
+    },
+    {
+      "url": "https://arxiv.org/pdf/2308.03688",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 58
+    }
+  ],
+  "agentboard": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/877b40688e330a0e2a3fc24084208dfa-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 38
+    },
+    {
+      "url": "https://arxiv.org/pdf/2401.13178",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 38
+    }
+  ],
+  "agentexpt": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/li26cb/li26cb.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 18
+    },
+    {
+      "url": "https://arxiv.org/pdf/2511.04921",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "agentgym": [
+    {
+      "url": "https://aclanthology.org/2025.acl-long.1355.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 48
+    }
+  ],
+  "agentgymrl": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/1571ce1ff735be4551db50887043726e-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 43
+    }
+  ],
+  "agents": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/394c7c30ea87b5c3521b4d9e9d419071-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 23
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.08164",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "ai-nature": [
+    {
+      "url": "https://www.nature.com/articles/s41586-026-10265-5.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 9
+    }
+  ],
+  "aicfd": [
+    {
+      "url": "https://arxiv.org/pdf/2605.06607",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 41
+    }
+  ],
+  "aiops": [
+    {
+      "url": "https://arxiv.org/pdf/2507.12472",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 35
+    }
+  ],
+  "airfoil": [
+    {
+      "url": "https://arxiv.org/pdf/2511.03179",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 36
+    }
+  ],
+  "alab": [
+    {
+      "url": "https://www.nature.com/articles/s41586-023-06734-w.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 12
+    }
+  ],
+  "algosurvey": [
+    {
+      "url": "https://arxiv.org/pdf/2410.14716",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 35
+    }
+  ],
+  "allfem": [
+    {
+      "url": "https://arxiv.org/pdf/2603.21011",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 50
+    }
+  ],
+  "alphaevolve": [
+    {
+      "url": "https://arxiv.org/pdf/2506.13131",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 44
+    }
+  ],
+  "amem": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/19909c36f51abc4856b4560aff3d36d6-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 28
+    },
+    {
+      "url": "https://arxiv.org/pdf/2502.12110",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 28
+    }
+  ],
+  "assetops": [
+    {
+      "url": "https://arxiv.org/pdf/2506.03828",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 26
+    }
+  ],
+  "astabench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b2ce9568dbb559aefc8c98ca5b5314ce-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 88
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.21652",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 88
+    }
+  ],
+  "audit-survey": [
+    {
+      "url": "https://aclanthology.org/2026.emnlp-main.1285.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 17
+    },
+    {
+      "url": "https://arxiv.org/pdf/2507.23276",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 44
+    }
+  ],
+  "auto-manuf": [
+    {
+      "url": "https://arxiv.org/pdf/2406.01893",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 7
+    }
+  ],
+  "autogen": [
+    {
+      "url": "https://arxiv.org/pdf/2308.08155",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 43
+    }
+  ],
+  "automo": [
+    {
+      "url": "https://arxiv.org/pdf/2406.08987",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "autonomysurvey": [
+    {
+      "url": "https://aclanthology.org/2025.emnlp-main.895.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 18
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.13259",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 18
+    }
+  ],
+  "autoscience": [
+    {
+      "url": "https://arxiv.org/pdf/2610.18449",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "autoscientists": [
+    {
+      "url": "https://arxiv.org/pdf/2605.28655",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 42
+    }
+  ],
+  "autosurr": [
+    {
+      "url": "https://arxiv.org/pdf/2604.11945",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 22
+    }
+  ],
+  "awm": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25bx/wang25bx.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 15
+    },
+    {
+      "url": "https://arxiv.org/pdf/2409.07429",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 16
+    }
+  ],
+  "ax-2612.16239": [
+    {
+      "url": "https://arxiv.org/pdf/2612.16239",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "ax-2612.18004": [
+    {
+      "url": "https://arxiv.org/pdf/2612.18004",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "ax-2612.19555": [
+    {
+      "url": "https://arxiv.org/pdf/2612.19555",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 22
+    }
+  ],
+  "ax-2612.19882": [
+    {
+      "url": "https://arxiv.org/pdf/2612.19882",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "ax-2612.20681": [
+    {
+      "url": "https://arxiv.org/pdf/2612.20681",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 12
+    }
+  ],
+  "ax-2612.21257": [
+    {
+      "url": "https://arxiv.org/pdf/2612.21257",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 37
+    }
+  ],
+  "ax-2612.21492": [
+    {
+      "url": "https://arxiv.org/pdf/2612.21492",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 8
+    }
+  ],
+  "ax-2612.21578": [
+    {
+      "url": "https://arxiv.org/pdf/2612.21578",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "ax-2612.21593": [
+    {
+      "url": "https://arxiv.org/pdf/2612.21593",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 30
+    }
+  ],
+  "ax-2612.21679": [
+    {
+      "url": "https://arxiv.org/pdf/2612.21679",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "ax-2612.22224": [
+    {
+      "url": "https://arxiv.org/pdf/2612.22224",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "ax-2612.22551": [
+    {
+      "url": "https://arxiv.org/pdf/2612.22551",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 41
+    }
+  ],
+  "ax-2612.23474": [
+    {
+      "url": "https://arxiv.org/pdf/2612.23474",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 27
+    }
+  ],
+  "ax-2612.23601": [
+    {
+      "url": "https://arxiv.org/pdf/2612.23601",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 11
+    }
+  ],
+  "ax-2612.23724": [
+    {
+      "url": "https://arxiv.org/pdf/2612.23724",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 15
+    }
+  ],
+  "ax-2612.23943": [
+    {
+      "url": "https://arxiv.org/pdf/2612.23943",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 12
+    }
+  ],
+  "ax-2612.24075": [
+    {
+      "url": "https://arxiv.org/pdf/2612.24075",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 28
+    }
+  ],
+  "ax-2612.24264": [
+    {
+      "url": "https://arxiv.org/pdf/2612.24264",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "ax-2612.24625": [
+    {
+      "url": "https://arxiv.org/pdf/2612.24625",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "ax-2612.24915": [
+    {
+      "url": "https://arxiv.org/pdf/2612.24915",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "ax-2612.25873": [
+    {
+      "url": "https://arxiv.org/pdf/2612.25873",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "ax-2612.26367": [
+    {
+      "url": "https://arxiv.org/pdf/2612.26367",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 24
+    }
+  ],
+  "ax-2612.26456": [
+    {
+      "url": "https://arxiv.org/pdf/2612.26456",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "ax-2612.26678": [
+    {
+      "url": "https://arxiv.org/pdf/2612.26678",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 22
+    }
+  ],
+  "ax-2612.26750": [
+    {
+      "url": "https://arxiv.org/pdf/2612.26750",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "ax-2612.26821": [
+    {
+      "url": "https://arxiv.org/pdf/2612.26821",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 7
+    }
+  ],
+  "ax-2612.29081": [
+    {
+      "url": "https://arxiv.org/pdf/2612.29081",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 38
+    }
+  ],
+  "ax-2612.29183": [
+    {
+      "url": "https://arxiv.org/pdf/2612.29183",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 68
+    }
+  ],
+  "ax-2612.29395": [
+    {
+      "url": "https://arxiv.org/pdf/2612.29395",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "bilevel": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/ma24m/ma24m.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 23
+    },
+    {
+      "url": "https://arxiv.org/pdf/2405.09783",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "brep": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26jd/li26jd.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 16
+    },
+    {
+      "url": "https://arxiv.org/pdf/2603.11831",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "cadbench": [
+    {
+      "url": "https://arxiv.org/pdf/2612.06015",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "cadcoder": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/564a224e88f2490f3c1deaae877d37e3-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2505.19713",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "cadeditor": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/yuan25g/yuan25g.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 16
+    },
+    {
+      "url": "https://arxiv.org/pdf/2502.03997",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 16
+    }
+  ],
+  "cadfea": [
+    {
+      "url": "https://arxiv.org/pdf/2605.17448",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
+    }
+  ],
+  "cadmate": [
+    {
+      "url": "https://aclanthology.org/2026.acl-long.834.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 25
+    }
+  ],
+  "cadmorph": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/909d6b6a7c6ac13ea51de4c4cace35db-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 19
+    }
+  ],
+  "cadreview": [
+    {
+      "url": "https://arxiv.org/pdf/2505.08137",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 39
+    }
+  ],
+  "cadsmith": [
+    {
+      "url": "https://arxiv.org/pdf/2603.26512",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 8
+    }
+  ],
+  "cadtests": [
+    {
+      "url": "https://arxiv.org/pdf/2605.07807",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "caebench": [
+    {
+      "url": "https://arxiv.org/pdf/2611.21273",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "camel": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a3621ee907def47c1b952ade25c67698-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 18
+    },
+    {
+      "url": "https://arxiv.org/pdf/2303.17760",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 77
+    }
+  ],
+  "caragents": [
+    {
+      "url": "https://arxiv.org/pdf/2503.23315",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "cfdagent": [
+    {
+      "url": "https://arxiv.org/pdf/2507.23693",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 19
+    }
+  ],
+  "cfdrecovery": [
+    {
+      "url": "https://arxiv.org/pdf/2612.16358",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 24
+    }
+  ],
+  "chatcfd": [
+    {
+      "url": "https://arxiv.org/pdf/2506.02019",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 26
+    }
+  ],
+  "clarify": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yuan26p/yuan26p.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 28
+    },
+    {
+      "url": "https://arxiv.org/pdf/2602.03045",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 28
+    }
+  ],
+  "coala": [
+    {
+      "url": "https://arxiv.org/pdf/2309.02427",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 32
+    }
+  ],
+  "codeact": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/wang24h/wang24h.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.01030",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "codingcfd": [
+    {
+      "url": "https://arxiv.org/pdf/2602.11689",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "constraintllm": [
+    {
+      "url": "https://aclanthology.org/2025.emnlp-main.809.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 21
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.05774",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "copilot": [
+    {
+      "url": "https://arxiv.org/pdf/2512.07917",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "coscientist": [
+    {
+      "url": "https://www.nature.com/articles/s41586-026-10644-y.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 28
+    },
+    {
+      "url": "https://arxiv.org/pdf/2502.18864",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 157
+    }
+  ],
+  "cot": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 14
+    },
+    {
+      "url": "https://arxiv.org/pdf/2201.11903",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 43
+    }
+  ],
+  "credit": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/li25e/li25e.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 42
+    }
+  ],
+  "critic": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 78
+    },
+    {
+      "url": "https://arxiv.org/pdf/2305.11738",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 78
+    }
+  ],
+  "dabench": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/hu24s/hu24s.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 29
+    },
+    {
+      "url": "https://arxiv.org/pdf/2401.05507",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 27
+    }
+  ],
+  "dacode": [
+    {
+      "url": "https://aclanthology.org/2024.emnlp-main.748.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 35
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.07331",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 35
+    }
+  ],
+  "datainter": [
+    {
+      "url": "https://aclanthology.org/2025.findings-acl.1016.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 26
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.18679",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 29
+    }
+  ],
+  "datasci": [
+    {
+      "url": "https://aclanthology.org/2026.findings-acl.181.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 44
+    },
+    {
+      "url": "https://arxiv.org/pdf/2502.13897",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 40
+    }
+  ],
+  "datascienceagents": [
+    {
+      "url": "https://aclanthology.org/2024.acl-long.308.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 24
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.17168",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "datawise": [
+    {
+      "url": "https://aclanthology.org/2025.emnlp-main.58.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 25
+    }
+  ],
+  "deepanalyze": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/zhang26aq/zhang26aq.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 24
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.16872",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "deepbench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/465f22be10e07b301c6ed58f0472f704-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 35
+    },
+    {
+      "url": "https://arxiv.org/pdf/2506.11763",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 31
+    }
+  ],
+  "discoveryworld": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/13836f251823945316ae067350a5c366-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 29
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.06769",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 29
+    }
+  ],
+  "drivaerstar": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/8dcedad1f5635033b4170a1ce40f05d4-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 20
+    }
+  ],
+  "dsagent": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/guo24b/guo24b.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 36
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.17453",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 36
+    }
+  ],
+  "dsbench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/50e9ad960ae78b741a6b4fea533f2eaf-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 53
+    },
+    {
+      "url": "https://arxiv.org/pdf/2409.07703",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 56
+    }
+  ],
+  "dsgym": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/nie26b/nie26b.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 38
+    }
+  ],
+  "dspy": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/f1cf02ce09757f57c3b93c0db83181e0-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 31
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.03714",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 32
+    }
+  ],
+  "dziner": [
+    {
+      "url": "https://arxiv.org/pdf/2410.03963",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 32
+    }
+  ],
+  "engiai": [
+    {
+      "url": "https://arxiv.org/pdf/2605.19743",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 42
+    }
+  ],
+  "engibench": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/0013efa1327c079e73154d4061c3a396-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 44
+    }
+  ],
+  "engineeringagi": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/664f777548205fb6e0cbb0965e8d2e16-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 61
+    }
+  ],
+  "eoh": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24bs/liu24bs.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 23
+    },
+    {
+      "url": "https://arxiv.org/pdf/2401.02051",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "eureka": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/70c26937fbf3d4600b69a129031b66ec-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 45
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.12931",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 45
+    }
+  ],
+  "eval-survey": [
+    {
+      "url": "https://arxiv.org/pdf/2507.21504",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 11
+    }
+  ],
+  "evolution": [
+    {
+      "url": "https://arxiv.org/pdf/2401.10034",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "factory": [
+    {
+      "url": "https://arxiv.org/pdf/2409.18009",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 7
+    }
+  ],
+  "faultcontrol": [
+    {
+      "url": "https://arxiv.org/pdf/2606.28011",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "feal": [
+    {
+      "url": "https://arxiv.org/pdf/2612.25628",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 44
+    }
+  ],
+  "firebench": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/wang26d/wang26d.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "flexcad": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/090b23d52bc2722eef2fbf79c5ebf9ec-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 24
+    }
+  ],
+  "foam1": [
+    {
+      "url": "https://arxiv.org/pdf/2505.04997",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 36
+    }
+  ],
+  "foam2": [
+    {
+      "url": "https://arxiv.org/pdf/2509.18178",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 28
+    }
+  ],
+  "foamrsi": [
+    {
+      "url": "https://arxiv.org/pdf/2612.23954",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "frame": [
+    {
+      "url": "https://www.nature.com/articles/s41524-026-02387-1.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 32
+    }
+  ],
+  "funsearch": [
+    {
+      "url": "https://www.nature.com/articles/s41586-023-06924-6.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 14
+    }
+  ],
+  "gaia": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/25ae35b5b1738d80f1f03a8713e405ec-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 25
+    }
+  ],
+  "gap": [
+    {
+      "url": "https://arxiv.org/pdf/2608.05179",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 119
+    }
+  ],
+  "gear": [
+    {
+      "url": "https://arxiv.org/pdf/2612.13230",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 30
+    }
+  ],
+  "genagents": [
+    {
+      "url": "https://arxiv.org/pdf/2304.03442",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 22
+    }
+  ],
+  "generalization": [
+    {
+      "url": "https://arxiv.org/pdf/2509.16330",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 41
+    }
+  ],
+  "geocad": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/bdd4cb9ca5cf3bed4fa66e0677a0ab6a-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 26
+    }
+  ],
+  "gorilla": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/e4c61f578ff07830f5c37378dd3ecb0d-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 22
+    },
+    {
+      "url": "https://arxiv.org/pdf/2305.15334",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 18
+    }
+  ],
+  "harness": [
+    {
+      "url": "https://arxiv.org/pdf/2609.03718",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "hugginggpt": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/77c33e6a367922d003ff102ffb92b658-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 27
+    },
+    {
+      "url": "https://arxiv.org/pdf/2303.17580",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 27
+    }
+  ],
+  "hybridmas": [
+    {
+      "url": "https://arxiv.org/pdf/2511.18258",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 12
+    }
+  ],
+  "ideacad": [
+    {
+      "url": "https://arxiv.org/pdf/2503.04417",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 11
+    }
+  ],
+  "ideas": [
+    {
+      "url": "https://aclanthology.org/2025.findings-emnlp.477.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 34
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.13185",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 30
+    }
+  ],
+  "idesign": [
+    {
+      "url": "https://www.nature.com/articles/s41467-026-68672-1.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 15
+    }
+  ],
+  "intentcad": [
+    {
+      "url": "https://arxiv.org/pdf/2611.03449",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "laboratory": [
+    {
+      "url": "https://aclanthology.org/2025.findings-emnlp.320.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 67
+    },
+    {
+      "url": "https://arxiv.org/pdf/2501.04227",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 84
+    }
+  ],
+  "lats": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhou24r/zhou24r.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 23
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.04406",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "leastmost": [
+    {
+      "url": "https://arxiv.org/pdf/2205.10625",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 61
+    }
+  ],
+  "littlem": [
+    {
+      "url": "https://aclanthology.org/2026.findings-emnlp.650.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 18
+    },
+    {
+      "url": "https://arxiv.org/pdf/2609.16680",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 18
+    }
+  ],
+  "llambo": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/84b8d9fcb4e262fcd429544697e1e720-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 33
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.03921",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
+    }
+  ],
+  "llm4sr": [
+    {
+      "url": "https://arxiv.org/pdf/2501.04306",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 71
+    }
+  ],
+  "llmind": [
+    {
+      "url": "https://arxiv.org/pdf/2508.13920",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 15
+    }
+  ],
+  "logclean": [
+    {
+      "url": "https://papers.phmsociety.org/index.php/phmap/article/download/4486/phmap_25_4486",
+      "kind": "published",
+      "mode": "external",
+      "pages": 12
+    },
+    {
+      "url": "https://arxiv.org/pdf/2511.05311",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 12
+    }
+  ],
+  "manconcept": [
+    {
+      "url": "https://arxiv.org/pdf/2507.01376",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 22
+    }
+  ],
+  "manyminds": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/f34f0630c33be15b8c89426bb8056798-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 32
+    }
+  ],
+  "mas-survey": [
+    {
+      "url": "https://www.ijcai.org/proceedings/2024/0890.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 10
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.01680",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 15
+    }
+  ],
+  "masfailure": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 54
+    }
+  ],
+  "matter": [
+    {
+      "url": "https://arxiv.org/pdf/2407.01502",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
+    }
+  ],
+  "mech": [
+    {
+      "url": "https://arxiv.org/pdf/2404.17525",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 19
+    }
+  ],
+  "mechatronics": [
+    {
+      "url": "https://openaccess.thecvf.com/content/CVPR2025W/MEIS/papers/Wang_An_LLM-enabled_Multi-Agent_Autonomous_Mechatronics_Design_Framework_CVPRW_2025_paper.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 11
+    }
+  ],
+  "mechvqa": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kou26c/kou26c.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 28
+    }
+  ],
+  "memgpt": [
+    {
+      "url": "https://arxiv.org/pdf/2310.08560",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 13
+    }
+  ],
+  "metacfd": [
+    {
+      "url": "https://arxiv.org/pdf/2407.21320",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "metagpt": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 29
+    },
+    {
+      "url": "https://arxiv.org/pdf/2308.00352",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 29
+    }
+  ],
+  "mfbo": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v258/main/assets/zhang25g/zhang25g.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "microscopy": [
+    {
+      "url": "https://www.nature.com/articles/s41467-025-64105-7.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 15
+    }
+  ],
+  "mind2web": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/5950bf290a1570ea401bf98882128160-Paper-Datasets_and_Benchmarks.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 24
+    },
+    {
+      "url": "https://arxiv.org/pdf/2306.06070",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 24
+    }
+  ],
+  "mlagent": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/huang24y/huang24y.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 39
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.03302",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 39
+    }
+  ],
+  "mle": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7e3767db483c942b883eb4f8cfb74e31-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 29
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.07095",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 29
+    }
+  ],
+  "mlesearch": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/328b81881da145412f2bc56c998dfb6a-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 40
+    }
+  ],
+  "multiscience": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c5bf5ddafabe070d214d3f9a6c7e2067-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 15
+    }
+  ],
+  "newton": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a0e1c2c40fc245b5fe7251ea33fbb045-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 71
+    }
+  ],
+  "nextcae": [
+    {
+      "url": "https://arxiv.org/pdf/2509.11447",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 29
+    }
+  ],
+  "novelidea": [
+    {
+      "url": "https://aclanthology.org/2025.emnlp-main.1704.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2409.06185",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "numerics": [
+    {
+      "url": "https://arxiv.org/pdf/2602.17607",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 10
+    }
+  ],
+  "opcad": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/bai26a/bai26a.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "opengpt": [
+    {
+      "url": "https://arxiv.org/pdf/2501.06327",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "opro": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3339f19c5fcee3ad74502947a32be9e6-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 41
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.03409",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 42
+    }
+  ],
+  "optimus": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/ahmaditeshnizi24a/ahmaditeshnizi24a.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 20
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.10172",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "osworld": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/5d413e48f84dc61244b6be550f1cd8f5-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 55
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.07972",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 51
+    }
+  ],
+  "pal": [
+    {
+      "url": "https://proceedings.mlr.press/v202/gao23f/gao23f.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 36
+    },
+    {
+      "url": "https://arxiv.org/pdf/2211.10435",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "paperqa2": [
+    {
+      "url": "https://arxiv.org/pdf/2409.13740",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "paperqa": [
+    {
+      "url": "https://arxiv.org/pdf/2312.07559",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "partbook": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/dabf612543b97ea9c8f46d058d33cf74-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 20
+    }
+  ],
+  "phm": [
+    {
+      "url": "https://arxiv.org/pdf/2604.01532",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "physdesign": [
+    {
+      "url": "https://arxiv.org/pdf/2611.40007",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 83
+    }
+  ],
+  "plancad": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/364b1fd43002260dd1a9502d51d5375e-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 24
+    }
+  ],
+  "plc": [
+    {
+      "url": "https://arxiv.org/pdf/2410.14209",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 12
+    }
+  ],
+  "power": [
+    {
+      "url": "https://arxiv.org/pdf/2606.20950",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 19
+    }
+  ],
+  "preferencebo": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/85381f4549b5ddf1d48e2e287d7d3d15-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 31
+    }
+  ],
+  "rag": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 16
+    },
+    {
+      "url": "https://arxiv.org/pdf/2005.11401",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 19
+    }
+  ],
+  "react": [
+    {
+      "url": "https://arxiv.org/pdf/2210.03629",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
+    }
+  ],
+  "reevo": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/4ced59d480e07d290b6f29fc8798f195-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 38
+    },
+    {
+      "url": "https://arxiv.org/pdf/2402.01145",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 32
+    }
+  ],
+  "reflexion": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 19
+    },
+    {
+      "url": "https://arxiv.org/pdf/2303.11366",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 19
+    }
+  ],
+  "replication": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c97be322f9cd2923f8f48620a205f006-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 28
+    }
+  ],
+  "researchagent": [
+    {
+      "url": "https://aclanthology.org/2025.naacl-long.342.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 30
+    },
+    {
+      "url": "https://arxiv.org/pdf/2404.07738",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 30
+    }
+  ],
+  "reviewcad": [
+    {
+      "url": "https://aclanthology.org/2025.acl-long.489.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 19
+    }
+  ],
+  "rise": [
+    {
+      "url": "https://link.springer.com/content/pdf/10.1007/s11432-024-4222-0.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 44
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.07864",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 86
+    }
+  ],
+  "riskset": [
+    {
+      "url": "https://arxiv.org/pdf/2604.16687",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 45
+    }
+  ],
+  "rollcontrol": [
+    {
+      "url": "https://arxiv.org/pdf/2511.22975",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 11
+    }
+  ],
+  "sciagentgym": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/shen26aa/shen26aa.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "sciagents": [
+    {
+      "url": "https://arxiv.org/pdf/2409.05556",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 79
+    }
+  ],
+  "scidata": [
+    {
+      "url": "https://www.nature.com/articles/s41467-026-78887-x.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 16
+    }
+  ],
+  "sciencebench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/f12b4df26344f3be803c06b555252efe-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 57
+    },
+    {
+      "url": "https://arxiv.org/pdf/2410.05080",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 60
+    }
+  ],
+  "scienceboard": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7a9745f251508a053425a256490b0665-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 38
+    }
+  ],
+  "sciencepipeline": [
+    {
+      "url": "https://arxiv.org/pdf/2502.05151",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 46
+    }
+  ],
+  "scientist2": [
+    {
+      "url": "https://arxiv.org/pdf/2504.08066",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 69
+    }
+  ],
+  "scientist": [
+    {
+      "url": "https://arxiv.org/pdf/2408.06292",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 186
+    }
+  ],
+  "scinav": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/577cd5863ec73be4e6871340be0936ae-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 20
+    }
+  ],
+  "scinet": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/shao26h/shao26h.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 18
+    }
+  ],
+  "scireview": [
+    {
+      "url": "https://arxiv.org/pdf/2508.14111",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 84
+    }
+  ],
+  "seekcad": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/97e5dedbffc41f621d9cf8082f0ec00c-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 21
+    }
+  ],
+  "selfrag": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/25f7be9694d7b32d5cc670927b8091e1-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 30
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.11511",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 30
+    }
+  ],
+  "selfrefine": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/91edff07232fb1b55a505a9e9f6c0ff3-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 61
+    },
+    {
+      "url": "https://arxiv.org/pdf/2303.17651",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 54
+    }
+  ],
+  "shopfloor": [
+    {
+      "url": "https://arxiv.org/pdf/2405.16887",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
+    }
+  ],
+  "silentcad": [
+    {
+      "url": "https://arxiv.org/pdf/2611.10063",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 18
+    }
+  ],
+  "sop": [
+    {
+      "url": "https://arxiv.org/pdf/2506.08119",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 27
+    }
+  ],
+  "spada": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zheng26q/zheng26q.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 26
+    }
+  ],
+  "specialist": [
+    {
+      "url": "https://arxiv.org/pdf/2610.05031",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "spider2v": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/c2f71567cd53464161cab3336e8fc865-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 42
+    }
+  ],
+  "srscientist": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7a9d48d13056b6b6a7f5bce1c3ba8f2d-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2510.11661",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "stepcad": [
+    {
+      "url": "https://arxiv.org/pdf/2610.03799",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 43
+    }
+  ],
+  "structure": [
+    {
+      "url": "https://arxiv.org/pdf/2607.14896",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "swe-review": [
+    {
+      "url": "https://arxiv.org/pdf/2409.02977",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 57
+    }
+  ],
+  "sweagent": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 125
+    },
+    {
+      "url": "https://arxiv.org/pdf/2405.15793",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 118
+    }
+  ],
+  "swebench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 51
+    },
+    {
+      "url": "https://arxiv.org/pdf/2310.06770",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 52
+    }
+  ],
+  "taubench": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/1b126cc38b8638e07bef37e7b2bb72bf-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 53
+    },
+    {
+      "url": "https://arxiv.org/pdf/2406.12045",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 50
+    }
+  ],
+  "text2cad": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 28
+    },
+    {
+      "url": "https://arxiv.org/pdf/2409.17106",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 21
+    }
+  ],
+  "textgrad": [
+    {
+      "url": "https://arxiv.org/pdf/2406.07496",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 41
+    }
+  ],
+  "timesurvey": [
+    {
+      "url": "https://aclanthology.org/2026.findings-emnlp.367.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 25
+    },
+    {
+      "url": "https://arxiv.org/pdf/2608.26226",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 25
+    }
+  ],
+  "tomaster": [
+    {
+      "url": "https://arxiv.org/pdf/2607.01812",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 29
+    }
+  ],
+  "tool-survey": [
+    {
+      "url": "https://link.springer.com/content/pdf/10.1007/s41019-025-00296-9.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 31
+    }
+  ],
+  "toolformer": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/d842425e4bf79ba039352da0f658a906-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 13
+    },
+    {
+      "url": "https://arxiv.org/pdf/2302.04761",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 17
+    }
+  ],
+  "toolllm": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/28e50ee5b72e90b50e7196fde8ea260e-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 23
+    },
+    {
+      "url": "https://arxiv.org/pdf/2307.16789",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 24
+    }
+  ],
+  "topopt": [
+    {
+      "url": "https://arxiv.org/pdf/2605.23273",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 28
+    }
+  ],
+  "topref": [
+    {
+      "url": "https://arxiv.org/pdf/2605.21622",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 26
+    }
+  ],
+  "tot": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 14
+    },
+    {
+      "url": "https://arxiv.org/pdf/2305.10601",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 14
+    }
+  ],
+  "tracebench": [
+    {
+      "url": "https://arxiv.org/pdf/2608.27182",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 33
+    }
+  ],
+  "trajectory": [
+    {
+      "url": "https://arxiv.org/pdf/2612.05702",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 23
+    }
+  ],
+  "tscaption": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/hou26i/hou26i.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 31
+    }
+  ],
+  "tsexam": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/8b6dd6597c2edeb9ee62468ccea6f512-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 42
+    }
+  ],
+  "tss": [
+    {
+      "url": "https://arxiv.org/pdf/2510.01538",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "turboagent": [
+    {
+      "url": "https://arxiv.org/pdf/2604.06747",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 34
+    }
+  ],
+  "turbulence": [
+    {
+      "url": "https://arxiv.org/pdf/2611.16082",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 64
+    }
+  ],
+  "tuso": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/522cc00c26345fa54815ed6262f13a63-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 49
+    }
+  ],
+  "twin": [
+    {
+      "url": "https://arxiv.org/pdf/2606.20761",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 107
+    }
+  ],
+  "twinfault": [
+    {
+      "url": "https://arxiv.org/pdf/2505.02076",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 8
+    }
+  ],
+  "unidatabench": [
+    {
+      "url": "https://aclanthology.org/2026.acl-long.1556.pdf",
+      "kind": "published",
+      "mode": "native",
+      "pages": 26
+    }
+  ],
+  "visualcad": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25eg/wang25eg.pdf",
+      "kind": "published",
+      "mode": "js",
+      "pages": 20
+    }
+  ],
+  "vlcad": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/81a934cd364e18ea6fdeaf57a93c17d4-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 27
+    }
+  ],
+  "voyager": [
+    {
+      "url": "https://arxiv.org/pdf/2305.16291",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 42
+    }
+  ],
+  "webarena": [
+    {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/4410c0711e9154a7a2d26f9b3816d1ef-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 22
+    },
+    {
+      "url": "https://arxiv.org/pdf/2307.13854",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 22
+    }
+  ],
+  "webshop": [
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/82ad13ec01f9fe44c01cb91814fd7b8c-Paper-Conference.pdf",
+      "kind": "published",
+      "mode": "external",
+      "pages": 14
+    },
+    {
+      "url": "https://arxiv.org/pdf/2207.01206",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 28
+    }
+  ]
+}

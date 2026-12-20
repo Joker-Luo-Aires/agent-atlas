@@ -2,7 +2,7 @@
 
 **[论文库](https://joker-luo-aires.github.io/agent-atlas/)** · [研究图谱](https://joker-luo-aires.github.io/agent-atlas/#map) · [论文雷达](https://joker-luo-aires.github.io/agent-atlas/#radar) · [学习指南](https://joker-luo-aires.github.io/agent-atlas/#paths) · [我的书架](https://joker-luo-aires.github.io/agent-atlas/#shelf)
 
-这是一个面向工程应用与通用智能体研究的开放论文索引。站点保存题录、摘要、导读与原文链接，不托管论文 PDF。首页概览从正式库统计文献、研究方向、综述与精读篇数，不受当前筛选条件或雷达候选影响。
+这是一个面向工程应用与通用智能体研究的开放论文索引。站点保存题录、摘要、导读、原文链接与论文首页缩略图，不托管论文 PDF 或全文译文。首页概览从正式库统计文献、研究方向、综述与精读篇数，不受当前筛选条件或雷达候选影响。
 
 ## 如何开始
 
@@ -24,6 +24,14 @@
 | 对照论文证据 | 点击天平图标选择 2–3 篇，比较方法、证据、复核要点与来源，支持 Markdown 导出 |
 
 打开 [SR-Scientist](https://joker-luo-aires.github.io/agent-atlas/#library?id=srscientist) 可以先看问题、方法、关键发现和结论边界，再在「中文译文」和「英文原文」之间切换。实验表附原文页码。作者姓名旁可展开完整题录、分区依据与其他版本。
+
+### 阅读原文
+
+打开 [SPADA](https://joker-luo-aires.github.io/agent-atlas/#library?id=spada)，点首页缩略图或「阅读 PDF」查看 ICML 论文集原文。宽屏可对照导读和笔记，窄屏点「导读」切换。用方向键或输入页码翻页。点「文本」查看本页的可复制文字，点底部「英文全文」在单独的网页提取整篇文字，加载完毕后可使用浏览器的整页翻译。公式、图表、分栏和扫描页请核对原版。翻译服务及其隐私设置由浏览器决定。
+
+封面直接取自所标版本的 PDF 第一页。优先使用正式版。出版方限制嵌入时，点「正式版 PDF」在新标签页查看。若有已核对的作者公开稿，可另选「站内读 arXiv」。实验引用按实际核对的版本定位，例如 SR-Scientist 的表 1 跳至 arXiv 第 6 页。未找到公开原文时，保留出版链接，也可以点「读本机 PDF」。选择的文件只在当前浏览器处理。站内页码按论文和版本在本机记录，不写入公开书架。
+
+本次核对的 265 篇正式库记录中，215 篇附真实首页，其中 125 篇使用正式发表版。190 篇有站内阅读入口，其中 157 篇默认使用 PDF.js，另 33 篇默认使用浏览器 PDF 查看器。后者的翻页、搜索与移动端显示能力取决于设备。来源网站可能更改权限或暂时无法连接，必要时请外开原文。其余 25 篇有首页的论文提供外部 PDF 链接。50 篇尚无经核实的公开 PDF。
 
 2026-12-20 的正式库有 265 篇中文导读，其中 248 篇附英文摘要和 AI 辅助中文译文。每篇注明摘要来源，个别论文引用的是预印本、机构库或权威索引版本，标点、公式和换行按网页阅读需要做了排版处理。其余 17 篇仅做题录导读，保留出版链接。译文和导读供初读，引用数据和技术细节请核对原文。
 
@@ -89,6 +97,8 @@ GitHub Actions 计划于每天 UTC 05:23（北京时间 13:23）运行，平台�
 
 - `docs/data/library.json` 存放正式库。请保持 `id` 唯一且稳定，保留已合并条目的预印本入口和首次提交日期。候选转正时移除雷达中的重复项。
 - `docs/data/abstracts.json` 按正式论文 ID 存放研究问题、阅读提示和可核实的中英文摘要。收录时同时维护两份数据。缺少摘要时只写题录导读，勿将回译或推测当成英文原文。
+- `docs/data/pdfs.json` 按 ID 存放版本、公开链接、打开方式与页数。先核对出版记录、作者、题名和 PDF 内容。`published` 排在 `arxiv` 前，`docs/covers/<id>.webp` 对应第一项。仅在来源允许跨域读取时选 `js`，允许嵌入但不支持跨域读取时选 `native`，其余选 `external`。新增来源时同步核查 `scripts/check.py` 的域名和模式。雷达候选转正时同步迁移 ID 并复核正式版本。
+- 本地制作首页缩略图时安装 `pypdfium2` 和 `Pillow`，在仓库根目录运行 `python scripts/cover.py 论文ID 本机PDF路径`。核对脚本输出与首页，更新版本清单，再运行 `python scripts/check.py` 和 `node scripts/check-web.cjs`。仅提交缩略图和版本信息。没有经核实的 PDF 时不生成替代图。
 - `docs/data/venues.json` 仅存放本站已核对的来源标注及其出处。新增期刊须核对 ISSN 和同一版大类分区。`docs/app.js` 中的 `routes` 定义阅读路线。`docs/learning.js` 存放指南、自测与阅读工具，`docs/discovery.js` 负责检索、筛选和关注词。
 - 领域图谱从正式库实时计算。`docs/data/citations.json` 以引用论文 ID 为键，每条记录包括被引论文 ID、数据源、匹配方式和参考文献键。使用 `python scripts/citations.py 论文ID` 追踪新增论文的参考文献，或用 `--all` 检查全库是否有新增关系。脚本只追加关系，需人工审查变更并移除误配或失效的边。
 - `scripts/radar.py` 负责发现新论文。手动更新前先同步远程快照，避免覆盖定时提交。推送到 main 后，工作流校验数据和脚本并只发布 `docs` 文件夹。每次发布使用 `scripts/shelf.py snapshot` 注入当前公开书架。Issue 确认发布会触发重建，可选自动写入则由浏览器直接读取最新公开文件。
@@ -105,3 +115,5 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 已安装 Node.js 时，可运行 `node scripts/check-web.cjs` 离线检查检索、题录、阅读路线、研究脉络与引用两侧的标注。
 
 图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页插图使用 AI 生成，主题为阅读论文的智能体。
+
+阅读器使用 [PDF.js 6.5.438](https://github.com/mozilla/pdf.js) 的浏览器兼容构建，附 [Apache 2.0 许可](docs/assets/pdfjs-6.5.438/LICENSE)和 [WASM 组件许可](docs/assets/pdfjs-6.5.438/wasm)。论文首页缩略图仅用于文献识别，原文版权归相应权利人。

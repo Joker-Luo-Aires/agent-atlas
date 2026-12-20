@@ -139,7 +139,7 @@ function studyData(p){
  ${chart.rows.map(([label,n])=>`<div class="measure"><span>${esc(label)}</span><div><i style="width:${n}%"></i></div><b>${n}%</b></div>`).join('')}
  <small>${esc(chart.caption)} 数值由论文作者报告，横轴为 0–100%。</small></figure>`:'';
  const sourceLink=evidenceUrl(p);
- return figure+`<div class="refs evidence">${ic('book-open',15)}${esc(source)} ${ext(sourceLink,anchor||p.detail.page?'定位原文':'打开公开稿','soft-link')}</div>`;
+ return figure+`<div class="refs evidence">${ic('book-open',15)}${esc(source)} ${pdfEvidence(p,sourceLink,anchor||p.detail.page?'定位原文':'打开公开稿')}</div>`;
 }
 function sizeReader(){
  const scale=Number(read('size','16'));

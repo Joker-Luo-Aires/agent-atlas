@@ -76,6 +76,51 @@ def check_reading(papers):
     shelf.validate(json.loads((DATA/"shelf.json").read_bytes()))
     print(f"Checked {len(entries)} reading guides and {len(unique)} sourced bilingual abstracts.")
 
+def check_pdfs(papers):
+    catalog={p["id"]:p for p in papers}
+    pdfs=json.loads((DATA/"pdfs.json").read_bytes())
+    covers=DATA.parent/"covers"
+    assert {file.name for file in covers.iterdir()}=={key+".webp" for key in pdfs}
+    modes={
+        "js":{"arxiv.org","raw.githubusercontent.com","proceedings.mlr.press","cdn.jsdelivr.net"},
+        "native":{"aclanthology.org","link.springer.com","www.nature.com","www.ijcai.org","openaccess.thecvf.com"},
+        "external":{"proceedings.neurips.cc","proceedings.iclr.cc","www.cambridge.org","papers.phmsociety.org"}
+    }
+    seen=set()
+    for key,versions in pdfs.items():
+        # A daily radar refresh can rotate out a previously checked arXiv record.
+        assert key in catalog or re.fullmatch(r"ax-\d{4}\.\d{4,5}",key),key
+        image=(covers/(key+".webp")).read_bytes()
+        assert image[:4]==b"RIFF" and image[8:12]==b"WEBP" and len(image)<240000,key
+        assert [v["kind"] for v in versions] in (["published","arxiv"],["published"],["arxiv"]),key
+        for v in versions:
+            assert set(v)=={"kind","mode","url","pages"} and type(v["pages"]) is int and v["pages"]>0,key
+            url=urlsplit(v["url"])
+            assert url.scheme=="https" and url.netloc in modes[v["mode"]] and not url.fragment,key
+            assert v["url"] not in seen,key
+            seen.add(v["url"])
+            if v["kind"]=="arxiv":
+                assert re.fullmatch(r"https://arxiv.org/pdf/\d{4}\.\d{4,5}",v["url"]),key
+                aid=catalog[key].get("arxiv") if key in catalog else key[3:]
+                if aid:
+                    assert url.path=="/pdf/"+aid,key
+            else:
+                assert key in catalog and catalog[key]["kind"]!="preprint",key
+                assert url.netloc!="arxiv.org" and (url.path.endswith(".pdf") or
+                    (url.netloc=="papers.phmsociety.org" and "/article/download/" in url.path)),key
+                if url.netloc=="raw.githubusercontent.com":
+                    assert url.path.startswith("/mlresearch/"),key
+                if url.netloc=="cdn.jsdelivr.net":
+                    assert url.path.startswith("/gh/mlresearch/"),key
+    abstracts=json.loads((DATA/"abstracts.json").read_bytes())
+    for p in papers:
+        for name,link in abstracts[p["id"]].get("evidence",{}).get("links",[]):
+            if "#page=" in link:
+                source,page=link.split("#page=")
+                assert any(v["url"]==source and 1<=int(page)<=v["pages"] for v in pdfs[p["id"]]),name
+    found=[pdfs[key] for key in catalog if key in pdfs]
+    print(f"Checked {len(found)} catalog covers, {sum(v[0]['kind']=='published' for v in found)} published editions, {len(seen)} distinct PDF links including radar.")
+
 def validate():
     papers=json.loads((DATA/"library.json").read_text(encoding="utf-8"))
     feed=json.loads((DATA/"radar.json").read_text(encoding="utf-8"))
@@ -135,6 +180,7 @@ def validate():
                     assert p["abstract"] and p["translation"],key
     check_sources(papers)
     check_reading(papers)
+    check_pdfs(papers)
     assert not list(DATA.parent.rglob("*.pdf"))
     print(f"Catalog checked: {len(papers)} library papers; {len(feed['items'])} candidates; no duplicates.")
 

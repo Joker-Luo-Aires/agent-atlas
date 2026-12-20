@@ -5,7 +5,7 @@ function corpus(p){
  const field=(...values)=>values.flat(Infinity).filter(Boolean).map(normalize).join('|');
  return {
   title:field(p.title,p.zh),author:field(p.authors),venue:field(p.venue,grades(p).name),
-  year:p.date.slice(0,4),id:field(p.id,p.doi,p.arxiv,p.edition),
+  year:p.date.slice(0,4),id:field(p.id,p.doi,p.arxiv,p.edition,pdfVersions(p).map(v=>v.url)),
   tag:field(p.tags,p.type),rank:field(rankText(p),grades(p).cas?'中科院'+'一二三四'[grades(p).cas-1]+'区':''),
   abstract:field(articles[p.id]?.zh,articles[p.id]?.en,p.abstract,p.translation),
   summary:field(p.summary,levels[p.level||0],'L'+(p.level||0),p.date,p.first,p.area==='sim'?'仿真 数值模拟 建模 simulation 计算机辅助':[areas[p.area][0],areas[p.area][2]]),
@@ -274,7 +274,7 @@ function prepareDesk(){
   }
  });
  document.addEventListener('keydown',e=>{
-  if(paper.open||panel.open||e.isComposing)return;
+  if(paper.open||panel.open||$('#pdf-reader').open||e.isComposing)return;
   const keyboard=e.key.toLowerCase();
   if((e.metaKey||e.ctrlKey)&&keyboard==='k'){e.preventDefault();finder();return}
   if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;

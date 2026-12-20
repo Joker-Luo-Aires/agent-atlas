@@ -87,7 +87,7 @@
       "Xuyang Su",
       "Jiewu Leng"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/62308"
+    "edition": "https://proceedings.mlr.press/v306/zheng26q.html"
   },
   {
     "id": "mech",
@@ -756,7 +756,7 @@
       "Ginny Wong",
       "Simon See"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10010465"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a0e1c2c40fc245b5fe7251ea33fbb045-Abstract-Conference.html"
   },
   {
     "id": "opengpt",
@@ -1604,7 +1604,7 @@
       "几何重建适合检验部件外形。用于承载结构时，还要独立核对材料、载荷和强度等工程要求。"
     ],
     "venue": "NeurIPS",
-    "edition": "https://neurips.cc/virtual/2025/poster/118098",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/564a224e88f2490f3c1deaae877d37e3-Abstract-Conference.html",
     "date": "2025",
     "kind": "conference",
     "title": "CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward",
@@ -1712,7 +1712,7 @@
       "多个角色都报告同一错误时，应先定位首个错误动作。直接按报错消息计数容易将后续连锁反应重复统计。"
     ],
     "venue": "NeurIPS · Datasets & Benchmarks",
-    "edition": "https://neurips.cc/virtual/2025/poster/121528",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html",
     "date": "2025",
     "kind": "track",
     "title": "Why Do Multi-Agent LLM Systems Fail?",
@@ -1869,7 +1869,7 @@
     ],
     "level": 2,
     "first": "2023-09-07",
-    "edition": "https://iclr.cc/virtual/2024/poster/19209",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/3339f19c5fcee3ad74502947a32be9e6-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -2428,7 +2428,7 @@
       "Avi Sil",
       "Hannaneh Hajishirzi"
     ],
-    "edition": "https://iclr.cc/virtual/2024/poster/18095",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/25f7be9694d7b32d5cc670927b8091e1-Abstract-Conference.html",
     "arxiv": "2310.11511",
     "first": "2023-10-17"
   },
@@ -2468,7 +2468,7 @@
       "Matei Zaharia",
       "Christopher Potts"
     ],
-    "edition": "https://iclr.cc/virtual/2024/poster/17642",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/f1cf02ce09757f57c3b93c0db83181e0-Abstract-Conference.html",
     "arxiv": "2310.03714",
     "first": "2023-10-05"
   },
@@ -2578,7 +2578,7 @@
       "Ruiyu Wang",
       "Jiang Bian"
     ],
-    "edition": "https://neurips.cc/virtual/2025/poster/116489"
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/909d6b6a7c6ac13ea51de4c4cace35db-Abstract-Conference.html"
   },
   {
     "id": "replication",
@@ -2607,7 +2607,7 @@
       "Louis-Philippe Morency",
       "Daniel Fried"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10007273"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c97be322f9cd2923f8f48620a205f006-Abstract-Conference.html"
   },
   {
     "id": "deepbench",
@@ -2638,7 +2638,7 @@
       "Xiaorui Wang",
       "Zhendong Mao"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10008065",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/465f22be10e07b301c6ed58f0472f704-Abstract-Conference.html",
     "arxiv": "2506.11763",
     "first": "2025-06-13"
   },
@@ -2690,7 +2690,7 @@
       "Jakob Foerster",
       "Yoram Bachrach"
     ],
-    "edition": "https://neurips.cc/virtual/2025/poster/117980"
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/328b81881da145412f2bc56c998dfb6a-Abstract-Conference.html"
   },
   {
     "id": "autoscientists",
@@ -2805,7 +2805,7 @@
     "summary": "GAIA 选取需要组合推理、检索、多模态理解和工具使用的问题，用可核对的答案评价通用助手。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2024/poster/18176",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/25ae35b5b1738d80f1f03a8713e405ec-Abstract-Conference.html",
     "date": "2024",
     "kind": "conference",
     "title": "GAIA: a benchmark for General AI Assistants",
@@ -2856,7 +2856,7 @@
     "summary": "Agent S 从过去的操作经验中组织任务知识，通过界面观察和分层规划操作计算机。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2025/poster/28525",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/394c7c30ea87b5c3521b4d9e9d419071-Abstract-Conference.html",
     "date": "2025",
     "kind": "conference",
     "title": "Agent S: An Open Agentic Framework that Uses Computers Like a Human",
@@ -2910,7 +2910,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-08-07",
-    "edition": "https://iclr.cc/virtual/2024/poster/17388",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/e9df36b21ff4ee211a8b71ee8b7e9f57-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -3064,7 +3064,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2024-02-06",
-    "edition": "https://iclr.cc/virtual/2024/poster/18743",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/84b8d9fcb4e262fcd429544697e1e720-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -3412,7 +3412,7 @@
     "venue": "ICML",
     "level": 1,
     "first": "2026-02-03",
-    "edition": "https://icml.cc/virtual/2026/poster/66672",
+    "edition": "https://proceedings.mlr.press/v306/yuan26p.html",
     "kind": "conference"
   },
   {
@@ -3482,7 +3482,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2024-09-12",
-    "edition": "https://iclr.cc/virtual/2025/poster/30458",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/50e9ad960ae78b741a6b4fea533f2eaf-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -3736,7 +3736,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2024-10-07",
-    "edition": "https://iclr.cc/virtual/2025/poster/32108",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/f12b4df26344f3be803c06b555252efe-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -3770,7 +3770,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2024-10-09",
-    "edition": "https://iclr.cc/virtual/2025/poster/30860",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7e3767db483c942b883eb4f8cfb74e31-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -3908,7 +3908,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-07-31",
-    "edition": "https://iclr.cc/virtual/2024/poster/18267",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/28e50ee5b72e90b50e7196fde8ea260e-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -3966,7 +3966,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-05-19",
-    "edition": "https://iclr.cc/virtual/2024/poster/18586",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/fef126561bbf9d4467dbb8d27334b8fe-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -4032,7 +4032,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-08-01",
-    "edition": "https://iclr.cc/virtual/2024/poster/18491",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -4116,7 +4116,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2024-08-15",
-    "edition": "https://iclr.cc/virtual/2025/poster/28073",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -4152,7 +4152,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2024-10-14",
-    "edition": "https://iclr.cc/virtual/2025/poster/27691",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -4186,7 +4186,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-07-25",
-    "edition": "https://iclr.cc/virtual/2024/poster/17826",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/4410c0711e9154a7a2d26f9b3816d1ef-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -4215,7 +4215,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-10-10",
-    "edition": "https://iclr.cc/virtual/2024/poster/18505",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -4384,7 +4384,7 @@
     "venue": "ICLR",
     "level": 1,
     "first": "2023-10-19",
-    "edition": "https://iclr.cc/virtual/2024/poster/18971",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/70c26937fbf3d4600b69a129031b66ec-Abstract-Conference.html",
     "kind": "conference"
   },
   {
@@ -5280,7 +5280,7 @@
     "summary": "FlexCAD 在统一框架中支持从草图、拉伸到面、环和曲线等不同层级的生成控制。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2025/poster/29237",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/090b23d52bc2722eef2fbf79c5ebf9ec-Abstract-Conference.html",
     "date": "2025",
     "kind": "conference",
     "title": "FlexCAD: Unified and Versatile Controllable CAD Generation with Fine-tuned Large Language Models",
@@ -5305,7 +5305,7 @@
     "summary": "AgentGym-RL 为语言智能体提供多轮训练流程，针对持续交互中需要长期规划的任务。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2026/poster/10008785",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1571ce1ff735be4551db50887043726e-Abstract-Conference.html",
     "date": "2026",
     "kind": "conference",
     "title": "AgentGym-RL: An Open-Source Framework to Train LLM Agents for Long-Horizon Decision Making via Multi-Turn RL",
@@ -5349,7 +5349,7 @@
     "summary": "将智能体用于生成时序推理评测，扩展对时间序列理解能力的检查范围。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2026/poster/10010760",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/8b6dd6597c2edeb9ee62468ccea6f512-Abstract-Conference.html",
     "date": "2026",
     "kind": "conference",
     "title": "TimeSeriesExamAgent: Creating Time Series Reasoning Benchmarks at Scale",
@@ -5374,7 +5374,7 @@
     "summary": "将偏好信息引入贝叶斯优化，为有限实验预算下选择下一次测量提供另一种思路。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2026/poster/10010010",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/85381f4549b5ddf1d48e2e287d7d3d15-Abstract-Conference.html",
     "date": "2026",
     "kind": "conference",
     "title": "Unleashing LLMs in Bayesian Optimization: Preference-Guided Framework for Scientific Discovery",
@@ -5401,7 +5401,7 @@
     "summary": "AstaBench 用一组研究任务评估科学智能体，适合比较文献综合、分析和实际执行等不同阶段。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2026/poster/10009971",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/b2ce9568dbb559aefc8c98ca5b5314ce-Abstract-Conference.html",
     "date": "2026",
     "kind": "conference",
     "title": "AstaBench: Rigorous Benchmarking of AI Agents with a Scientific Research Suite",
@@ -5460,7 +5460,7 @@
     "summary": "关注科学问题中的多种数据表示，研究语言智能体如何把数据分析与发现过程联系起来。",
     "level": 1,
     "venue": "ICLR",
-    "edition": "https://iclr.cc/virtual/2026/poster/10007776",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c5bf5ddafabe070d214d3f9a6c7e2067-Abstract-Conference.html",
     "date": "2026",
     "kind": "conference",
     "title": "Towards Multimodal Data-Driven Scientific Discovery Powered by LLM Agents",
@@ -5483,7 +5483,7 @@
     "summary": "A-Mem 为经历生成结构化笔记，在存入新信息时连接和修改已有记忆，支持后续检索。",
     "level": 1,
     "venue": "NeurIPS",
-    "edition": "https://neurips.cc/virtual/2025/poster/119020",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html",
     "date": "2025",
     "kind": "conference",
     "title": "A-Mem: Agentic Memory for LLM Agents",
@@ -5509,7 +5509,7 @@
     "summary": "面向统计特性和预测跨度各异的时间序列，将不同预测子任务交给专门角色协同处理。",
     "level": 1,
     "venue": "NeurIPS",
-    "edition": "https://neurips.cc/virtual/2025/poster/117740",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f34f0630c33be15b8c89426bb8056798-Abstract-Conference.html",
     "date": "2025",
     "kind": "conference",
     "title": "Many Minds, One Goal: Time Series Forecasting via Sub-task Specialization and Inter-agent Cooperation",
@@ -5535,7 +5535,7 @@
     "summary": "GeoCAD 研究如何根据指令生成特定局部结构，适合关注已有设计的局部修改任务。",
     "level": 1,
     "venue": "NeurIPS",
-    "edition": "https://neurips.cc/virtual/2025/poster/120273",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/bdd4cb9ca5cf3bed4fa66e0677a0ab6a-Abstract-Conference.html",
     "date": "2025",
     "kind": "conference",
     "title": "GeoCAD: Local Geometry-Controllable CAD Generation with Large Language Models",
@@ -5794,7 +5794,7 @@
     "summary": "把文本描述与 B-Rep 几何基元联系起来，研究如何提高建模程序的几何保真度。",
     "level": 1,
     "venue": "ICML",
-    "edition": "https://icml.cc/virtual/2026/poster/62121",
+    "edition": "https://proceedings.mlr.press/v306/li26jd.html",
     "date": "2026",
     "kind": "conference",
     "title": "Towards High-Fidelity CAD Generation via LLM-Driven Program Generation and Text-Based B-Rep Primitive Grounding",
@@ -5820,7 +5820,7 @@
     "summary": "DSGym 为数据科学任务的训练与评估提供共同框架，便于对照不同智能体的执行过程。",
     "level": 1,
     "venue": "ICML",
-    "edition": "https://icml.cc/virtual/2026/poster/66567",
+    "edition": "https://proceedings.mlr.press/v306/nie26b.html",
     "date": "2026",
     "kind": "conference",
     "title": "DSGym: A Standardized and Holistic Framework for Evaluating and Training Data Science Agents",
@@ -7271,7 +7271,7 @@
     "summary": "汇集不同工程领域的设计数据与仿真环境，帮助比较候选生成和优化策略。",
     "level": 1,
     "venue": "NeurIPS · Datasets & Benchmarks",
-    "edition": "https://neurips.cc/virtual/2025/poster/121581",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/0013efa1327c079e73154d4061c3a396-Abstract-Datasets_and_Benchmarks_Track.html",
     "date": "2025",
     "kind": "track",
     "title": "EngiBench: A Framework for Data-Driven Engineering Design Research",
@@ -7303,7 +7303,7 @@
     "summary": "从真正的设计需求出发，考察语言模型如何处理开放式工程问题和多项设计约束。",
     "level": 1,
     "venue": "NeurIPS · Datasets & Benchmarks",
-    "edition": "https://neurips.cc/virtual/2025/poster/121598",
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/664f777548205fb6e0cbb0965e8d2e16-Abstract-Datasets_and_Benchmarks_Track.html",
     "date": "2025",
     "kind": "track",
     "title": "Toward Engineering AGI: Benchmarking the Engineering Design Capabilities of LLMs",
@@ -7946,7 +7946,7 @@
       "Wei Xu",
       "Matthew Gombolay"
     ],
-    "edition": "https://iclr.cc/virtual/2025/poster/30576"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/81a934cd364e18ea6fdeaf57a93c17d4-Abstract-Conference.html"
   },
   {
     "id": "plancad",
@@ -7973,7 +7973,7 @@
       "Huiyuan Zhang",
       "Tianshui Chen"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10010015"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/364b1fd43002260dd1a9502d51d5375e-Abstract-Conference.html"
   },
   {
     "id": "seekcad",
@@ -7998,7 +7998,7 @@
       "Yunzhong Lou",
       "Xiangdong Zhou"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10009633"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/97e5dedbffc41f621d9cf8082f0ec00c-Abstract-Conference.html"
   },
   {
     "id": "partbook",
@@ -8022,7 +8022,7 @@
       "Nan Zhang",
       "Zhiming Tan"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10010204"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/dabf612543b97ea9c8f46d058d33cf74-Abstract-Conference.html"
   },
   {
     "id": "drivaerstar",
@@ -8051,7 +8051,7 @@
       "Yixin Zhu",
       "Rita Zhang"
     ],
-    "edition": "https://neurips.cc/virtual/2025/poster/121752"
+    "edition": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/8dcedad1f5635033b4170a1ce40f05d4-Abstract-Datasets_and_Benchmarks_Track.html"
   },
   {
     "id": "cadeditor",
@@ -8159,7 +8159,7 @@
       "Yufei Gu",
       "Zeke Xie"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/66571"
+    "edition": "https://proceedings.mlr.press/v306/bai26a.html"
   },
   {
     "id": "mechvqa",
@@ -8186,7 +8186,7 @@
       "Hua Zhou",
       "Cao Dongxing"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/66437"
+    "edition": "https://proceedings.mlr.press/v306/kou26c.html"
   },
   {
     "id": "stepcad",
@@ -8272,7 +8272,7 @@
       "Lingpeng Kong",
       "Zhiyong Wu"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10008621"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7a9745f251508a053425a256490b0665-Abstract-Conference.html"
   },
   {
     "id": "tuso",
@@ -8296,7 +8296,7 @@
       "Lei Li",
       "Martin J. Zhang"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10011945"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/522cc00c26345fa54815ed6262f13a63-Abstract-Conference.html"
   },
   {
     "id": "scinav",
@@ -8318,7 +8318,7 @@
       "Tianshu Zhang",
       "Huan Sun"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10011180"
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/577cd5863ec73be4e6871340be0936ae-Abstract-Conference.html"
   },
   {
     "id": "discoveryworld",
@@ -8371,7 +8371,7 @@
       "Fengli Xu",
       "Yong Li"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/66769"
+    "edition": "https://proceedings.mlr.press/v306/shao26h.html"
   },
   {
     "id": "firebench",
@@ -8403,7 +8403,7 @@
       "Zhiting Hu",
       "Eric Xing"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/61975"
+    "edition": "https://proceedings.mlr.press/v306/wang26d.html"
   },
   {
     "id": "agentexpt",
@@ -8429,7 +8429,7 @@
       "Fengli Xu",
       "Yong Li"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/62358"
+    "edition": "https://proceedings.mlr.press/v306/li26cb.html"
   },
   {
     "id": "sciagentgym",
@@ -8469,7 +8469,7 @@
       "Xuanjing Huang",
       "Yu-Gang Jiang"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/66785"
+    "edition": "https://proceedings.mlr.press/v306/shen26aa.html"
   },
   {
     "id": "srscientist",
@@ -8492,7 +8492,7 @@
       "Yuhan Sun",
       "Pengfei Liu"
     ],
-    "edition": "https://iclr.cc/virtual/2026/poster/10010150",
+    "edition": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7a9d48d13056b6b6a7f5bce1c3ba8f2d-Abstract-Conference.html",
     "arxiv": "2510.11661",
     "first": "2025-10-13"
   },
@@ -8685,7 +8685,7 @@
       "Yuxin Zhang",
       "Xiaoyong Du"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/61106",
+    "edition": "https://proceedings.mlr.press/v306/zhang26aq.html",
     "arxiv": "2510.16872",
     "first": "2025-10-19"
   },
@@ -8710,7 +8710,7 @@
       "Jiaqi Yue",
       "Chunhui Zhao"
     ],
-    "edition": "https://icml.cc/virtual/2026/poster/64438"
+    "edition": "https://proceedings.mlr.press/v306/hou26i.html"
   },
   {
     "id": "evoinspect",
