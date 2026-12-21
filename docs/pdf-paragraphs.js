@@ -78,7 +78,10 @@ const pdfParagraphs=(()=>{
   return bands;
  }
  function kindOf({text,h},typical){
-  if(/^(?:fig(?:ure)?\.?|table|algorithm|scheme)\s*[\dA-Z]+\b/i.test(text))return 'caption';
+  // Require a label and a real identifier. "algorithms, such as ..." can
+  // start a wrapped line in a sentence, not an Algorithm S caption.
+  const label=text.match(/^(?:fig(?:ure)?|table|algorithm|scheme)\b\.?\s*(\S+)/i)?.[1];
+  if(label&&/^(?:[A-Z]?\d+(?:[.-]\d+)*|[IVXLCDM]+|[A-Z])(?:[.:()—–]|$)/.test(label))return 'caption';
   const letters=(text.match(/[a-z]/gi)||[]).length;
   const math=(text.match(/[=∑∫∇±×≥≤→∞∈√∥≈∏⊂∂^{}]/g)||[]).length;
   const numbers=(text.match(/\d+(\.\d+)?/g)||[]).length;
@@ -103,8 +106,9 @@ const pdfParagraphs=(()=>{
     const kind=kindOf(l,typical);
     const rect={x:x/width,y:(y-h*.86)/height,w:(end-x)/width,h:h*1.12/height};
     const stop=prev&&/[.?!:]["”)\]]?$/.test(prev.text);
-    const join=prev&&y-prev.y<Math.max(prev.h,h)*1.77&&
-     (block.kind===kind||block.kind==='caption'&&kind==='body')&&
+    const title=page===1&&kind==='heading'&&y<height*.2&&h>typical*1.14;
+    const join=prev&&y-prev.y<Math.max(prev.h,h)*(title?2.1:1.77)&&
+     (block.kind===kind||block.kind==='caption'&&kind==='body'&&!stop)&&
      (kind==='literal'||kind==='heading'&&h>typical*1.14&&Math.abs(h-prev.h)<1||
        kind==='body'&&h/prev.h<1.17&&prev.h/h<1.17&&
         !(stop&&(prev.end-end<-h*2||x>prev.x+h*.75||block.text.length>260||prev.text.length<32))&&
@@ -143,5 +147,26 @@ const pdfParagraphs=(()=>{
   }
   return compact;
  }
- return {parse};
+ // Reflow only a clear continuation between two matching body paragraphs.
+ // Shift the shorter fragment across the page break, never an entire block.
+ // Keep the original page text and its PDF selection rectangles untouched.
+ function continuation(before,after){
+  if(!(before?.length>1&&after?.length>1))return;
+  const a=before.at(-1),b=after[0];
+  if(a.kind!=='body'||b.kind!=='body'||!/[a-z],?$/.test(a.text)||!/^[a-z]{2,}\b/.test(b.text))return;
+  const end=a.rects.at(-1),start=b.rects[0];
+  if(end.y<.72||start.y>.2||Math.abs(end.h/start.h-1)>.1||Math.abs(end.w-start.w)>.14)return;
+  const boundary=/[.!?] (?=[A-Z])/g;
+  const split=Array.from(a.text.matchAll(boundary)).at(-1);
+  const left=split?split.index+2:0,right=b.text.search(boundary);
+  if(right<0&&!b.text.endsWith('.'))return;
+  const head=b.text.slice(0,right<0?b.text.length:right+1);
+  const tail=a.text.slice(left);
+  if(head.length+tail.length>350||!/[a-z]{3}/i.test(tail))return;
+  if(right>=0&&(!left||head.length<=tail.length)){
+   return [a.text+' '+head,b.text.slice(right+2)];
+  }
+  if(left)return [a.text.slice(0,left-1),tail+' '+b.text];
+ }
+ return {parse,continuation};
 })();

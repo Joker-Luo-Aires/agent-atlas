@@ -59,10 +59,49 @@ function check(){
   assert.equal(pdfParagraphs.parse({items:[]},viewport,1).length,0);
   const wrap=pdfParagraphs.parse({items:[run(30,120,475,'This is a simula-'),run(30,132,475,'tion of multi-'),run(30,144,475,'agent systems.')]},viewport,1);
   assert.equal(wrap[0].text,'This is a simulation of multi-agent systems.');
+  const paragraph=(...lines)=>pdfParagraphs.parse({items:lines.map((s,i)=>run(60,120+i*12,480,s))},viewport,3);
+  const prose=paragraph('Surrogate models coupled with high-dimensional optimization',
+    'algorithms, such as genetic algorithms (GA) and particle swarm optimization (PSO),',
+    'improve the search capability in complex design spaces [3-6].');
+  assert.equal(prose.length,1);
+  assert.equal(prose[0].kind,'body');
+  assert(prose[0].text.includes('optimization algorithms, such as'));
+  for(const line of ['Algorithm 1: Selection.','Table II. Validation.','Figure 1. Results.','Fig. S2: Flow.']){
+    const [caption,body]=paragraph(line,'The following paragraph summarizes the results.');
+    assert.equal(caption.kind,'caption');
+    assert.equal(body.kind,'body');
+  }
+  for(const line of ['Algorithms for design','Figuring out the result','Table shows an example']){
+    assert.equal(paragraph(line)[0].kind,'body');
+  }
+  const pageBreak=(a,b)=>{
+    const prev=pdfParagraphs.parse({items:[run(60,125,480,'Overview.'),run(60,690,480,a)]},viewport,3);
+    const next=pdfParagraphs.parse({items:[run(60,95,480,b),run(60,240,480,'More results.')]},viewport,4);
+    const joined=pdfParagraphs.continuation(prev,next);
+    if(joined)assert.equal(joined.join(' '),a+' '+b,'Keep each source word exactly once');
+    assert.equal(prev.at(-1).text,a);
+    assert.equal(next[0].text,b);
+    return joined;
+  };
+  assert.equal(pageBreak('The process moves from experience to a data-driven','approach. Later work builds on this.')[0],
+    'The process moves from experience to a data-driven approach.');
+  assert.equal(pageBreak('Results are promising. The agents','perform the validation.')[1],'The agents perform the validation.');
+  assert.equal(pageBreak('A complete sentence.','another topic. New material.'),undefined);
+  assert.equal(pageBreak('An unfinished paragraph','Figure 2. A separate illustration.'),undefined);
+  assert.equal(pageBreak('A single fragment','without a clear boundary'),undefined);
   assert.equal(localTranslation.heading('ABSTRACT'),'摘要');
   assert.equal(localTranslation.heading('3.1 Related Work'),'3.1 相关工作');
   assert.equal(localTranslation.heading('An abstract model'),'');
   assert.equal(localTranslation.terminology('An agent','一个代理人'),'一个智能体');
+  assert.equal(localTranslation.terminology('Surrogate models and genetic algorithms','代孕模型和基因算法'),'代理模型和遗传算法');
+  assert.equal(localTranslation.terminology('A turbomachinery blade','涡轮机械刀片'),'叶轮机械叶片');
+  assert.equal(localTranslation.terminology('A razor blade','剃须刀片'),'剃须刀片');
+  assert.equal(localTranslation.terminology('Isentropic efficiency and total pressure ratio','占温效率和总压力比'),'等熵效率和总压比');
+  assert.equal(localTranslation.terminology('TurboAgent','TurboAgen特'),'TurboAgent');
+  assert.equal(localTranslation.chunks('TestAgent: A new study.')[0].raw,'TestAgent：');
+  assert.equal(localTranslation.terminology('Forward design and throughflow design','前瞻性设计和穿流设计'),'正向设计和通流设计');
+  assert.equal(localTranslation.terminology('Particle swarm optimization (PSO)','（如粒子群优化）（PSO）'),'（如粒子群优化（PSO））');
+  assert.equal(localTranslation.chunks('Observed gains [3-6]. More work.')[1].raw,'[3-6]。');
   const chunks=localTranslation.chunks('A long sentence. '.repeat(85)+'See [12, 17] and E = mc2.');
   assert(chunks.filter(c=>c.source).every(c=>c.source.length<=360));
   assert(chunks.some(c=>c.raw==='[12, 17]'));

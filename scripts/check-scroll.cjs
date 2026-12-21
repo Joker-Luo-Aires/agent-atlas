@@ -13,6 +13,11 @@ async function check(){
   const tab=await browser.newPage({viewport:{width:1380,height:940}});
   const errors=[];
   tab.on('pageerror',e=>errors.push(e.message));
+  // Deterministic text reflow without a browser model download.
+  await tab.addInitScript(()=>Object.defineProperty(window,'Translator',{value:{
+   availability:async()=>'available',
+   create:async()=>({translate:async text=>text.replaceAll('Sample text for scrolling.','用于滚动测试的示例文本。')})
+  }}));
   await tab.setContent(Array.from({length:39},(_,i)=>
    `<section style="break-before:page"><h1>Page ${i+1}</h1><p>${'Sample text for scrolling. '.repeat(80)}</p></section>`).join(''));
   const pdf=await tab.pdf({format:'Letter'});
@@ -52,6 +57,39 @@ async function check(){
   await tab.click('#paper .main-actions [data-act=read-pdf]');
   await at(3);
   assert(Math.abs(await offset()-previous)<3,'Restore the offset inside the saved page');
+  const right=tab.locator('#dual-scroll');
+  const translated=n=>tab.waitForFunction(n=>
+   document.querySelector('#dual-page').textContent==='第 '+n+' 页'&&
+   document.querySelector('#dual-info').textContent.includes('本机机器翻译'),n);
+  await translated(3);
+  const para=right.locator('[data-dual-page="3"] .dual-block').filter({hasText:'滚动测试'}).first();
+  await para.hover();
+  const style=await para.evaluate(el=>{
+   const s=getComputedStyle(el);
+   return [s.backgroundColor,s.borderWidth,s.outlineStyle,s.boxShadow];
+  });
+  assert.deepEqual(style,['rgba(0, 0, 0, 0)','0px','none','none']);
+  const wheelTo=async n=>{
+   await right.hover();
+   const dy=await right.evaluate((el,n)=>el.querySelector('[data-dual-page="'+n+'"]').offsetTop-el.scrollTop,n);
+   await tab.mouse.wheel(0,dy);
+   await translated(n);
+  };
+  await wheelTo(4);
+  await at(4);
+  await wheelTo(3);
+  await at(3);
+  const toggle=tab.locator('[data-dual=sync]');
+  await toggle.click();
+  const fixed=await offset();
+  await wheelTo(4);
+  assert.equal(await offset(),fixed,'Unlinked translation must leave the source still');
+  await toggle.click();
+  await at(4);
+  await stage.evaluate(el=>el.scrollTop=el.children[2].offsetTop);
+  await at(3);
+  await translated(3);
+  assert(await right.locator('.dual-sheet:not(:empty)').count()<8,'Release distant translations');
   await click('plus');
   await at(3);
   await click('text');
@@ -67,7 +105,7 @@ async function check(){
   await click('exit');
   assert.equal(await tab.locator('#pdf-reader canvas').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Continuous PDF and text scrolling, page jumps, zoom, resume and cleanup passed.');
+  console.log('Continuous PDF, text and translation scrolling, sync, page jumps, zoom, resume and cleanup passed.');
  }finally{await browser.close()}
 }
 check().catch(error=>{console.error(error);process.exitCode=1});

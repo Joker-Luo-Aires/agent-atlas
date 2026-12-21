@@ -24,24 +24,29 @@
 #dual-info{padding:0 var(--gutter) 12px;gap:8px;line-height:1.45;border-bottom:1px solid var(--line)}
 #dual-info:before{content:"";flex:none;width:6px;height:6px;background:var(--blue);border-radius:50%}
 #pdf-reader #dual-info button{min-height:1.6em;color:var(--blue)}
-#dual-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px var(--gutter) 36px;overflow-wrap:anywhere}
-#dual-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
-#dual-prompt{background:var(--soft);padding:18px;border-radius:15px;margin:2px 0 22px}
+#dual-scroll{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;padding:0 var(--gutter);overflow-wrap:anywhere}
+#dual-scroll:focus-visible{outline:none}
+#dual-scroll:focus-visible~.dual-foot #dual-position{color:var(--blue);text-decoration:underline}
+#dual-prompt{padding:14px var(--gutter);max-height:55%;overflow:auto;border-bottom:1px solid var(--line)}
 #dual-prompt h3{font-size:16px;font-weight:600}
 #dual-prompt p,.dual-empty{font-size:14px;color:var(--body);line-height:1.8;margin-top:7px}
 #dual-prompt>div{gap:10px;flex-wrap:wrap;margin-top:14px}
 #pdf-reader #dual-prompt .btn{font-size:14px;min-height:37px;padding:6px 14px}
 #dual-prompt progress{flex:1;min-width:50px;accent-color:var(--blue)}
 #dual-content{font-size:var(--translation-size);line-height:1.88;color:var(--ink)}
-.dual-block{cursor:pointer;padding:5px 9px;margin:0 -9px 9px;border-radius:8px;transition:background .15s}
+.dual-sheet{display:flow-root;min-height:150px;padding:18px 0 20px}
+.dual-sheet+.dual-sheet:before{content:attr(aria-label);display:block;text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:18px}
+.dual-sheet[aria-busy=true]:empty:after{content:"正在读取本页文字…";display:block;color:var(--muted);font-size:14px}
+.dual-block{cursor:pointer;padding:5px 0;margin:0 0 9px}
 .dual-block.heading{font-size:1.14em;line-height:1.58;font-weight:650;margin-block:14px 6px}
 .dual-block:first-child{margin-top:0}
-.dual-block.caption{font-size:.9em;color:var(--body);background:var(--soft)}
-.dual-block.literal{font:13px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--body);background:var(--soft)}
+.dual-block.caption{font-size:.94em}
+.dual-block.literal{font-size:.92em;white-space:pre-wrap;color:var(--body)}
 .dual-block.literal canvas{display:block;max-width:100%;height:auto;margin:4px auto;background:white}
 .dual-block.pending,.dual-block.failed{font-family:Georgia,serif;color:var(--muted);line-height:1.67}
 .dual-block.failed:before{content:"未译 · ";color:var(--blue);font:13px system-ui}
-.dual-block.active,.dual-block:focus-visible,.pdf-text .dual-hit{background:var(--tint);outline:1px solid var(--focus)}
+.dual-block:focus-visible,.dual-block.active{outline:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--blue)}
+.pdf-text .dual-hit{background:var(--tint);outline:1px solid var(--focus)}
 .dual-mark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .dual-mark i{position:absolute;display:block;background:#fbcb3659;box-shadow:0 0 0 1px #eab82733;border-radius:2px}
 .dual-foot{font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-block:5px max(5px,env(safe-area-inset-bottom))}
@@ -71,7 +76,7 @@
  .pdf-panes svg{display:none}
  .dual-bar{padding-block:6px}
  #dual-info{padding-bottom:9px;font-size:12px}
- #dual-scroll{padding-top:12px}
+ .dual-sheet{padding-top:12px}
  .dual-foot{padding-inline:14px}
 }
 @media(min-width:851px) and (max-width:1020px){

@@ -132,7 +132,7 @@ const pdfReader=(()=>{
    <div class="pdf-info"><span id="pdf-status" role="status"></span>
    <a hidden id="pdf-full" target="_blank" rel="noopener noreferrer" title="打开适合用浏览器整页翻译的英文文本">英文全文 ${ic('arrow-up-right',14)}</a></div>
   </div><div id="pdf-split" role="separator" aria-orientation="vertical" aria-label="调整原文宽度" tabindex="0"></div>
-  <div id="pdf-guide"><aside id="pdf-translation" aria-label="本页中文翻译" hidden></aside>${guide(p)}</div></div>`;
+  <div id="pdf-guide"><aside id="pdf-translation" aria-label="中文翻译" hidden></aside>${guide(p)}</div></div>`;
   bilingualReader.resize(dialog);
   showPane(['guide','original','translate',...(p.level?['notes']:[])].includes(pane)?pane:'translate');
   const editor=get('#pdf-note');
@@ -358,7 +358,7 @@ const pdfReader=(()=>{
   }
   if(!s.active.has(page))renderPage(s,page);
   for(let i=first;i<=last;i++)if(!s.active.has(i))renderPage(s,i);
-  s.dual.update(anchor);
+  s.dual.update(anchor,force);
  }
  function discard(s,job){
   s.active.delete(job.page);
