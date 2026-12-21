@@ -38,7 +38,7 @@ function pdfEvidence(p,url,label){
  return `<a class="soft-link" title="站内阅读 arXiv 版第 ${page} 页" href="${esc(url)}" data-act="read-pdf" data-page="${page}" target="_blank" rel="noopener noreferrer">${esc(label)} · 第 ${page} 页${ic('book-open',14)}</a>`;
 }
 
-// Only the selected document and its active page live in memory. No PDF bytes
+// Only visible sheets and their immediate neighbors keep canvases. No PDF bytes
 // or extracted text are written to the catalog, shelf, browser storage or logs.
 const pdfReader=(()=>{
  const dialog=document.querySelector('#pdf-reader');
@@ -51,8 +51,13 @@ const pdfReader=(()=>{
   session=null;
   clearTimeout(resizeTimer);
   if(!prev)return;
-  prev.paint?.cancel();
-  prev.layer?.cancel();
+  prev.stage.onscroll=null;
+  cancelAnimationFrame(prev.frameRequest);
+  clearTimeout(prev.rememberTimer);
+  if(prev.sheets){
+   remember(prev);
+   for(const job of prev.active.values())discard(prev,job);
+  }
   prev.load?.destroy().catch(()=>{});
   if(prev.frame)prev.frame.remove();
  }
@@ -64,6 +69,9 @@ const pdfReader=(()=>{
   dialog.replaceChildren();
  }
  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&session?.sheets)remember(session);
+ });
  function guide(p){
   return `<aside class="pdf-side" aria-label="导读与笔记">
    <div class="pdf-by">${ranks(p)} ${esc(p.venue)} · ${esc(p.date.slice(0,4))}</div>
@@ -96,7 +104,7 @@ const pdfReader=(()=>{
    <div class="pdf-commands" hidden>
     <div>${control('prev','chevron-left','上一页')}<form id="pdf-jump"><input aria-label="页码" inputmode="numeric" pattern="[0-9]+" required size="3" autocomplete="off"><span></span></form>${control('next','chevron-right','下一页')}</div>
     <div>${control('minus','minus','缩小')}<button data-pdf="fit" title="恢复适合宽度">适宽</button>${control('plus','plus','放大')}</div>
-    <div><button data-pdf="text" aria-pressed="false" title="显示可供浏览器翻译的本页文字">文本</button>${control('search','search','查找全文')}</div>
+    <div><button data-pdf="text" aria-pressed="false" title="切换到可复制的连续文本">文本</button>${control('search','search','查找全文')}</div>
    </div>
    <form id="pdf-search" hidden>
     <input aria-label="查找全文" type="search" maxlength="120" placeholder="搜索原文，按回车查找" required>
@@ -135,14 +143,16 @@ const pdfReader=(()=>{
   get('#pdf-jump').onsubmit=e=>{
    e.preventDefault();
    turn(session,Number(get('#pdf-jump input').value));
+   get('#pdf-stage').focus({preventScroll:true});
   };
   get('#pdf-search').onsubmit=e=>{e.preventDefault();search(session)};
   dialog.showModal();
   observer=new ResizeObserver(()=>{
    const s=session;
-   if(!s?.doc||s.text||s.width===s.stage.clientWidth||!s.stage.clientWidth)return;
+   if(!s?.sheets||!s.stage.clientWidth)return;
+   if(s.width===s.stage.clientWidth&&!s.needsLayout)return schedule(s);
    clearTimeout(resizeTimer);
-   resizeTimer=setTimeout(()=>{if(session===s&&s.doc&&!s.text)draw(s,true)},120);
+   resizeTimer=setTimeout(()=>{if(session===s&&s.stage.clientWidth)layout(s)},100);
   });
   observer.observe(get('#pdf-stage'));
   if(version)select.value=String(allowed.indexOf(version));
@@ -159,9 +169,10 @@ const pdfReader=(()=>{
  async function load(p,v,page,canRetry=true){
   release();
   const stage=get('#pdf-stage');
-  const s=session={p,v,stage,zoom:1,text:false,revision:0,find:0};
+  const s=session={p,v,stage,zoom:1,text:false,find:0,active:new Map()};
   const link=get('#pdf-link');
   stage.replaceChildren();
+  stage.removeAttribute('aria-busy');
   const full=get('#pdf-full');
   full.hidden=v?.mode!=='js'||!v.url||!Object.hasOwn(pdfIndex,p.id);
   if(!full.hidden)full.href='text.html?'+new URLSearchParams({id:p.id,version:v.kind});
@@ -189,7 +200,8 @@ const pdfReader=(()=>{
    return;
   }
   s.key='pdf-page-'+p.id+'-'+(v.url||('local-'+v.file.size+'-'+v.file.lastModified));
-  s.page=page||Number(read(s.key,'1'))||1;
+  const savedPage=Number(read(s.key,'1'))||1;
+  s.page=page||savedPage;
   stage.innerHTML='<div class="pdf-message" role="status"><p>正在打开 PDF…</p></div>';
   status(v.file?'仅在本机打开':v.kind==='arxiv'&&formalUrl(p)?'当前阅读 arXiv 版，正式发表信息见出版方。':'直接从原始来源读取');
   try{
@@ -205,9 +217,25 @@ const pdfReader=(()=>{
    };
    s.doc=await s.load.promise;
    if(session!==s)return;
+   s.page=pageNumber(s,s.page);
+   const first=await s.doc.getPage(s.page);
+   if(session!==s)return;
+   const size=first.getViewport({scale:1});
+   s.aspect=size.height/size.width;
+   s.sheets=Array.from({length:s.doc.numPages},(_,i)=>{
+    const box=document.createElement('div');
+    box.className='pdf-sheet';
+    box.dataset.page=i+1;
+    box.setAttribute('role','group');
+    box.setAttribute('aria-label',`第 ${i+1} 页`);
+    return box;
+   });
+   stage.replaceChildren(...s.sheets);
+   stage.onscroll=()=>schedule(s);
    get('.pdf-commands').hidden=false;
    get('#pdf-jump span').textContent='/ '+s.doc.numPages;
-   turn(s,s.page);
+   const offset=page?0:Number(read(s.key+'-offset','0'));
+   layout(s,{page:s.page,offset:Number.isFinite(offset)?Math.max(-1,Math.min(1,offset)):0});
   }catch(error){
    if(session!==s)return;
    if(canRetry&&v.url&&/fetch|network|connection|load failed/i.test(error.message)){
@@ -221,13 +249,98 @@ const pdfReader=(()=>{
    status('阅读器不会上传文件或保存全文。');
   }
  }
- function turn(s,num){
-  if(!s?.doc)return;
-  s.page=Math.min(s.doc.numPages,Math.max(1,Math.trunc(num)||1));
-  get('#pdf-jump input').value=s.page;
-  ctl('prev').disabled=s.page===1;
-  ctl('next').disabled=s.page===s.doc.numPages;
-  draw(s);
+ function pageNumber(s,num){
+  return Math.min(s.doc.numPages,Math.max(1,Math.trunc(num)||1));
+ }
+ // A sheet stays in the scroll flow even after its canvas is released.
+ // Binary search lets a scrollbar drag jump directly to a distant page.
+ function pageAt(s,y){
+  let lo=0,hi=s.sheets.length;
+  while(lo+1<hi){
+   const mid=(lo+hi)>>1;
+   if(s.sheets[mid].offsetTop<=y)lo=mid;
+   else hi=mid;
+  }
+  return lo+1;
+ }
+ function position(s){
+  const {stage}=s;
+  if(!stage.clientHeight||!s.width)return s.anchor;
+  const top=stage.scrollTop;
+  const end=top+stage.clientHeight>=stage.scrollHeight-1;
+  // A short text-only page may fit entirely above the normal reading line.
+  const first=s.sheets[pageAt(s,top+6)-1];
+  const line=Math.min(stage.clientHeight*.4,first.offsetHeight*.5);
+  const page=top<=1?1:end?s.sheets.length:pageAt(s,top+line);
+  const box=s.sheets[page-1];
+  return {page,offset:(top-box.offsetTop)/Math.max(1,box.offsetHeight)};
+ }
+ function restorePosition(s,anchor){
+  const box=s.sheets[anchor.page-1];
+  s.stage.scrollTop=box.offsetTop+(anchor.offset?anchor.offset*box.offsetHeight:-6);
+ }
+ function remember(s){
+  const anchor=position(s);
+  if(!anchor)return;
+  save(s.key,anchor.page);
+  save(s.key+'-offset',anchor.offset.toFixed(6));
+ }
+ function turn(s,num,showMatch=false){
+  if(!s?.sheets)return;
+  const page=pageNumber(s,num);
+  s.matchPage=showMatch?page:null;
+  const anchor={page,offset:0};
+  if(s.text!==s.textLayout||s.query!==s.highlight)return layout(s,anchor);
+  restorePosition(s,anchor);
+  update(s,true);
+  if(showMatch)revealMatch(s,page);
+ }
+ function revealMatch(s,page){
+  if(s.matchPage!==page)return;
+  const mark=s.sheets[page-1].querySelector('mark');
+  if(!mark)return;
+  s.matchPage=null;
+  const offset=mark.getBoundingClientRect().top-s.stage.getBoundingClientRect().top;
+  s.stage.scrollTop+=offset-s.stage.clientHeight*.4;
+ }
+ function schedule(s){
+  if(s.frameRequest||s!==session)return;
+  s.frameRequest=requestAnimationFrame(()=>{
+   s.frameRequest=0;
+   if(session===s)update(s);
+  });
+ }
+ function update(s,force=false){
+  const {stage}=s;
+  if(!stage.clientHeight||!s.width)return;
+  const top=stage.scrollTop;
+  const anchor=s.anchor=position(s);
+  const page=anchor.page;
+  if(force||page!==s.page){
+   s.page=page;
+   get('#pdf-jump input').value=page;
+   ctl('prev').disabled=page===1;
+   ctl('next').disabled=page===s.sheets.length;
+   const hint=s.text?'可尝试浏览器翻译，公式和分栏请对照原版':'进度仅记在此浏览器';
+   status(`${pdfLabel(s.v)} · 第 ${page} / ${s.sheets.length} 页 · ${hint}`);
+  }
+  clearTimeout(s.rememberTimer);
+  s.rememberTimer=setTimeout(()=>remember(s),220);
+  const first=pageNumber(s,pageAt(s,top+6)-1);
+  const last=pageNumber(s,pageAt(s,top+stage.clientHeight)+1);
+  for(const job of s.active.values()){
+   if(job.page<first||job.page>last)discard(s,job);
+  }
+  if(!s.active.has(page))renderPage(s,page);
+  for(let i=first;i<=last;i++)if(!s.active.has(i))renderPage(s,i);
+ }
+ function discard(s,job){
+  s.active.delete(job.page);
+  job.paint?.cancel();
+  job.layer?.cancel();
+  job.box.replaceChildren();
+  job.box.removeAttribute('aria-busy');
+  job.pdfPage?.cleanup();
  }
  function textView(s,content){
   const article=document.createElement('article');
@@ -239,23 +352,42 @@ const pdfReader=(()=>{
   if(!article.childElementCount)article.textContent='此页没有可提取的文字，请切回 PDF 查看图像。';
   return article;
  }
- async function draw(s,keep=false){
-  const rev=++s.revision;
-  const stale=()=>session!==s||s.revision!==rev;
-  s.paint?.cancel();s.layer?.cancel();
-  const {stage,page,zoom}=s;
-  const offset=keep?stage.scrollTop/Math.max(1,stage.scrollHeight):0;
+ function layout(s,anchor=s.anchor){
+  const {stage,zoom}=s;
+  s.anchor=anchor;
+  if(!stage.clientWidth)return;
+  s.needsLayout=false;
+  for(const job of s.active.values())discard(s,job);
   s.width=stage.clientWidth;
+  s.textLayout=s.text;
+  s.highlight=s.query;
   ctl('fit').textContent=zoom===1?(s.text?'字号':'适宽'):Math.round(zoom*100)+'%';
   ctl('minus').disabled=zoom<=.65;
   ctl('plus').disabled=zoom>=3;
   ctl('text').textContent=s.text?'原版':'文本';
   ctl('text').setAttribute('aria-pressed',s.text);
-  ctl('text').title=s.text?'返回原版排版':'显示可供浏览器翻译的本页文字';
-  stage.setAttribute('aria-busy','true');
+  ctl('text').title=s.text?'返回原版排版':'切换到可复制的连续文本';
+  const width=Math.max(240,Math.min(1050,s.width-(s.width>650?60:20)));
+  s.pageWidth=s.text?Math.min(780,s.width):width*zoom;
+  s.estimate=s.text?Math.max(480,1400*zoom*700/s.pageWidth):s.pageWidth*s.aspect;
+  for(const box of s.sheets){
+   box.style.width=s.pageWidth+'px';
+   box.style.height=(s.text?s.estimate:s.pageWidth*(box.aspect||s.aspect))+'px';
+  }
+  stage.scrollLeft=0;
+  restorePosition(s,anchor);
+  update(s,true);
+ }
+ async function renderPage(s,page){
+  const box=s.sheets[page-1];
+  const job={page,box};
+  s.active.set(page,job);
+  const stale=()=>session!==s||s.active.get(page)!==job;
+  box.setAttribute('aria-busy','true');
   try{
    const pdfPage=await s.doc.getPage(page);
    if(stale())return;
+   job.pdfPage=pdfPage;
    let view;
    if(s.text){
     const content=await pdfPage.getTextContent();
@@ -263,38 +395,41 @@ const pdfReader=(()=>{
     view=textView(s,content);
    }else{
     const unit=pdfPage.getViewport({scale:1});
-    const width=Math.max(240,Math.min(1050,s.width-(s.width>650?60:20)));
-    const viewport=pdfPage.getViewport({scale:width*zoom/unit.width});
-    const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(10000000/(viewport.width*viewport.height)));
+    box.aspect=unit.height/unit.width;
+    const viewport=pdfPage.getViewport({scale:s.pageWidth/unit.width});
+    const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(8000000/(viewport.width*viewport.height)));
     const canvas=document.createElement('canvas');
     canvas.width=Math.ceil(viewport.width*ratio);
     canvas.height=Math.ceil(viewport.height*ratio);
     view=document.createElement('div');
     view.className='pdf-page';
-    view.style.width=viewport.width+'px';
     view.style.height=viewport.height+'px';
     view.style.setProperty('--total-scale-factor',viewport.scale*pdfPage.userUnit);
     const layer=document.createElement('div');
     layer.className='textLayer';layer.translate=false;
     view.append(canvas,layer);
-    s.paint=pdfPage.render({canvas,viewport,transform:[ratio,0,0,ratio,0,0]});
-    await s.paint.promise;
+    job.paint=pdfPage.render({canvas,viewport,transform:[ratio,0,0,ratio,0,0]});
+    await job.paint.promise;
     if(stale())return;
-    s.layer=new s.api.TextLayer({textContentSource:pdfPage.streamTextContent(),container:layer,viewport});
-    s.layer.render().catch(()=>{if(!stale())layer.remove()});
+    job.layer=new s.api.TextLayer({textContentSource:pdfPage.streamTextContent(),container:layer,viewport});
+    job.layer.render().catch(()=>{if(!stale())layer.remove()});
    }
-   if(stale())return;
-   stage.replaceChildren(view);
-   stage.scrollTo(0,offset*stage.scrollHeight);
-   if(s.text&&!keep)view.querySelector('mark')?.scrollIntoView({block:'center'});
-   if(s.last!==page){save(s.key,page);s.last=page}
-   const hint=s.text?'可尝试浏览器翻译，公式和分栏请对照原版':'页码仅记在此浏览器';
-   status(`${pdfLabel(s.v)} · 第 ${page} / ${s.doc.numPages} 页 · ${hint}`);
-   if(s.shown&&s.shown!==pdfPage)s.shown.cleanup();
-   s.shown=pdfPage;
+   // Landscape inserts and extracted text can differ from the initial estimate.
+   // Keep the line being read fixed when a sheet above it changes height.
+   const anchor=position(s);
+   box.replaceChildren(view);
+   const height=s.text?view.offsetHeight:parseFloat(view.style.height);
+   if(!height)s.needsLayout=true;
+   if(height&&Math.abs(height-parseFloat(box.style.height))>.01){
+    box.style.height=height+'px';
+    if(page<=anchor.page)restorePosition(s,anchor);
+    schedule(s);
+   }
+   revealMatch(s,page);
   }catch{
-   if(!stale())message('此页渲染失败，可以尝试切换阅读模式或外开原文。',s.v.url,true);
-  }finally{if(!stale())stage.removeAttribute('aria-busy')}
+   if(stale())return;
+   box.innerHTML=`<div class="pdf-message"><p>第 ${page} 页未能载入</p><button class="btn" data-pdf="retry-page">重新加载此页</button></div>`;
+  }finally{if(!stale())box.removeAttribute('aria-busy')}
  }
  async function search(s){
   if(!s?.doc)return;
@@ -314,7 +449,7 @@ const pdfReader=(()=>{
     const text=paperText.extract(await p.getTextContent()).replace(/\s+/g,' ').toLowerCase();
     if(s!==session||id!==s.find)return;
     if(text.includes(term))hits.push(page);
-    if(page!==s.page)p.cleanup();
+    if(!s.active.has(page))p.cleanup();
    }catch{skipped++}
   }
   if(s!==session||id!==s.find)return;
@@ -322,7 +457,7 @@ const pdfReader=(()=>{
   if(hits.length)match(s,0);
   else{
    output.textContent=skipped?'未匹配，部分页不可读':'未找到';
-   if(s.text)draw(s,true);
+   if(s.text)layout(s);
   }
  }
  function match(s,i){
@@ -331,17 +466,17 @@ const pdfReader=(()=>{
   s.hit=(i+n)%n;
   get('#pdf-search output').textContent=`${s.hit+1}/${n} 页${s.skipped?' *':''}`;
   ctl('up').disabled=ctl('down').disabled=n<2;
-  s.text=true;turn(s,s.hits[s.hit]);
+  s.text=true;turn(s,s.hits[s.hit],true);
  }
  function find(show){
   get('#pdf-search').hidden=!show;
   if(show)get('#pdf-search input').focus();
   else{
-   session.find++;session.query='';
+   session.find++;session.query='';session.matchPage=null;
    session.hits=[];
    ctl('up').disabled=ctl('down').disabled=true;
    get('#pdf-search output').textContent='';
-   if(session.text)draw(session,true);
+   if(session.text)layout(session);
   }
  }
  dialog.addEventListener('click',e=>{
@@ -359,7 +494,12 @@ const pdfReader=(()=>{
    return;
   }
   if(action==='retry')return load(s.p,s.v,s.page);
-  if(!s?.doc)return;
+  if(!s?.sheets)return;
+  if(action==='retry-page'){
+   const page=Number(btn.closest('.pdf-sheet').dataset.page);
+   discard(s,s.active.get(page));
+   return renderPage(s,page);
+  }
   if(action==='prev'||action==='next')return turn(s,s.page+(action==='prev'?-1:1));
   if(action==='search'||action==='hide')return find(action==='search'&&get('#pdf-search').hidden);
   if(action==='up'||action==='down')return match(s,s.hit+(action==='up'?-1:1));
@@ -367,10 +507,10 @@ const pdfReader=(()=>{
   else if(action==='fit')s.zoom=1;
   else if(action==='minus'||action==='plus')s.zoom=Math.min(3,Math.max(.65,Math.round(s.zoom*(action==='minus'?.8:1.25)*100)/100));
   else return;
-  draw(s,true);
+  layout(s);
  });
  dialog.addEventListener('keydown',e=>{
-  if(!session?.doc||e.isComposing)return;
+  if(!session?.sheets||e.isComposing)return;
   if(e.key==='Escape'&&!get('#pdf-search').hidden){e.preventDefault();find(false);return}
   if(e.target.closest('textarea,input,select'))return;
   if(e.key==='f'&&(e.ctrlKey||e.metaKey)){e.preventDefault();find(true);return}

@@ -27,7 +27,7 @@
 
 ### 阅读原文
 
-打开 [SPADA](https://joker-luo-aires.github.io/agent-atlas/#library?id=spada)，点首页缩略图或「阅读 PDF」查看 ICML 论文集原文。宽屏可对照导读和笔记，窄屏点「导读」切换。用方向键或输入页码翻页。点「文本」查看本页的可复制文字，点底部「英文全文」在单独的网页提取整篇文字，加载完毕后可使用浏览器的整页翻译。公式、图表、分栏和扫描页请核对原版。翻译服务及其隐私设置由浏览器决定。
+打开 [SPADA](https://joker-luo-aires.github.io/agent-atlas/#library?id=spada)，点首页缩略图或「阅读 PDF」查看 ICML 论文集原文。宽屏可对照导读和笔记，窄屏点「导读」切换。站内阅读器默认支持连续上下滚动，页码随阅读位置更新。可用左右方向键、翻页按钮或输入页码跳转。点「文本」连续阅读可复制的文字，点底部「英文全文」在单独的网页提取整篇文字，加载完毕后可使用浏览器的整页翻译。公式、图表、分栏和扫描页请核对原版。翻译服务及其隐私设置由浏览器决定。
 
 封面直接取自所标版本的 PDF 第一页。优先使用正式版。出版方限制嵌入时，点「正式版 PDF」在新标签页查看。若有已核对的作者公开稿，可另选「站内读 arXiv」。实验引用按实际核对的版本定位，例如 SR-Scientist 的表 1 跳至 arXiv 第 6 页。未找到公开原文时，保留出版链接，也可以点「读本机 PDF」。选择的文件只在当前浏览器处理。站内页码按论文和版本在本机记录，不写入公开书架。
 
@@ -112,7 +112,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 
 打开[本地预览](http://127.0.0.1:8080)。手动刷新候选可运行 `python scripts/radar.py`。
 
-已安装 Node.js 时，可运行 `node scripts/check-web.cjs` 离线检查检索、题录、阅读路线、研究脉络与引用两侧的标注。
+已安装 Node.js 时，可运行 `node scripts/check-web.cjs` 离线检查检索、题录、阅读路线、研究脉络与引用两侧的标注。装有 Playwright 和 Chrome 时，可运行 `node scripts/check-scroll.cjs`，用临时生成的 39 页文档检查连续滚动、缩放、跳页和续读。
 
 图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页插图使用 AI 生成，主题为阅读论文的智能体。
 
