@@ -51,6 +51,7 @@ const pdfReader=(()=>{
   session=null;
   clearTimeout(resizeTimer);
   if(!prev)return;
+  prev.dual?.destroy();
   prev.stage.onscroll=null;
   cancelAnimationFrame(prev.frameRequest);
   clearTimeout(prev.rememberTimer);
@@ -73,24 +74,40 @@ const pdfReader=(()=>{
   if(document.hidden&&session?.sheets)remember(session);
  });
  function guide(p){
-  return `<aside class="pdf-side" aria-label="导读与笔记">
+  return `<aside class="pdf-side" id="pdf-intro" aria-label="论文导读">
    <div class="pdf-by">${ranks(p)} ${esc(p.venue)} · ${esc(p.date.slice(0,4))}</div>
    <h3>${esc(p.zh||p.title)}</h3>${p.zh?`<p lang="en">${esc(p.title)}</p>`:''}
    ${readerGuide(p)}
-   ${p.level?`<label for="pdf-note">阅读笔记</label><textarea id="pdf-note" rows="5" maxlength="16000" placeholder="记下关键证据和疑问…">${esc($('#my-note')?.value??read('note-'+p.id))}</textarea><small id="pdf-saved">仅存此浏览器</small>`:''}
-   </aside>`;
+   </aside>
+   ${p.level?`<aside class="pdf-side" id="pdf-notes" hidden><label for="pdf-note">阅读笔记</label><textarea id="pdf-note" rows="12" maxlength="16000" placeholder="记下关键证据和疑问…">${esc($('#my-note')?.value??read('note-'+p.id))}</textarea><small id="pdf-saved">仅存此浏览器</small></aside>`:''}`;
+ }
+ function showPane(name,rememberChoice=false){
+  const narrow=window.innerWidth<=850;
+  dialog.dataset.pane=name;
+  dialog.classList.toggle('with-guide',name!=='original');
+  for(const button of dialog.querySelectorAll('.pdf-panes button'))button.setAttribute('aria-pressed',button.dataset.pdf===name);
+  get('#pdf-intro').hidden=name!=='guide';
+  if(get('#pdf-notes'))get('#pdf-notes').hidden=name!=='notes';
+  get('#pdf-translation').hidden=name!=='translate';
+  if(rememberChoice&&!narrow)save('pdf-pane',name);
+  session?.dual?.visibility(name==='translate');
  }
  function open(p,page){
   if(!p)return;
   const all=pdfVersions(p),allowed=all.filter(v=>v.mode!=='external');
   const version=(page&&allowed.find(v=>v.kind==='arxiv'))||allowed[0];
   const external=all.find(v=>v.mode==='external');
-  const sidebar=window.innerWidth>1020&&read('pdf-guide','yes')!=='no';
-  dialog.className=sidebar?'with-guide':'';
+  const pane=window.innerWidth<=850?'original':read('pdf-pane',read('pdf-guide')==='no'?'original':'translate');
+  dialog.className='';
   dialog.innerHTML=`<header class="pdf-top">
    <button data-pdf="exit" autofocus>${ic('chevron-left',19)}详情</button>
    <h2 id="pdf-title">${esc(p.zh||p.title)}</h2>
-   <button data-pdf="guide" aria-pressed="${sidebar}" aria-controls="pdf-guide">${ic('panel-left',17)}导读</button>
+   <div class="pdf-panes" role="group" aria-label="阅读模式">
+    <button data-pdf="original" aria-controls="pdf-stage">原文</button>
+    <button data-pdf="translate" aria-controls="pdf-translation">${ic('globe',15)}<span>译文</span></button>
+    <button data-pdf="guide" aria-controls="pdf-intro">导读</button>
+    ${p.level?'<button data-pdf="notes" aria-controls="pdf-notes">笔记</button>':''}
+   </div>
   </header>
   <div class="pdf-source">
     <select id="pdf-version" aria-label="选择 PDF 版本"></select>
@@ -114,7 +131,10 @@ const pdfReader=(()=>{
    <div id="pdf-stage" tabindex="0" aria-label="原文阅读区"></div>
    <div class="pdf-info"><span id="pdf-status" role="status"></span>
    <a hidden id="pdf-full" target="_blank" rel="noopener noreferrer" title="打开适合用浏览器整页翻译的英文文本">英文全文 ${ic('arrow-up-right',14)}</a></div>
-  </div><div id="pdf-guide">${guide(p)}</div></div>`;
+  </div><div id="pdf-split" role="separator" aria-orientation="vertical" aria-label="调整原文宽度" tabindex="0"></div>
+  <div id="pdf-guide"><aside id="pdf-translation" aria-label="本页中文翻译" hidden></aside>${guide(p)}</div></div>`;
+  bilingualReader.resize(dialog);
+  showPane(['guide','original','translate',...(p.level?['notes']:[])].includes(pane)?pane:'translate');
   const editor=get('#pdf-note');
   if(editor)editor.oninput=()=>{
    const other=$('#my-note');
@@ -170,6 +190,7 @@ const pdfReader=(()=>{
   release();
   const stage=get('#pdf-stage');
   const s=session={p,v,stage,zoom:1,text:false,find:0,active:new Map()};
+  s.dual=bilingualReader.attach(dialog,s,n=>turn(s,n),()=>showPane('original'));
   const link=get('#pdf-link');
   stage.replaceChildren();
   stage.removeAttribute('aria-busy');
@@ -187,10 +208,12 @@ const pdfReader=(()=>{
   if(v?.url)link.href=v.url;
   status('本机文件仅在当前浏览器中读取，不会上传。');
   if(!v){
+   s.dual.unreadable('local');
    message('暂时没有能直接嵌入的公开版本。已有 PDF 时，可以在这里对照导读阅读。',pdfVersions(p)[0]?.url||src(p));
    return;
   }
   if(v.mode==='native'){
+   s.dual.unreadable('native');
    const f=s.frame=document.createElement('iframe');
    f.title=p.title;
    f.referrerPolicy='no-referrer';
@@ -236,6 +259,7 @@ const pdfReader=(()=>{
    get('#pdf-jump span').textContent='/ '+s.doc.numPages;
    const offset=page?0:Number(read(s.key+'-offset','0'));
    layout(s,{page:s.page,offset:Number.isFinite(offset)?Math.max(-1,Math.min(1,offset)):0});
+   s.dual.visibility(dialog.dataset.pane==='translate');
   }catch(error){
    if(session!==s)return;
    if(canRetry&&v.url&&/fetch|network|connection|load failed/i.test(error.message)){
@@ -246,6 +270,7 @@ const pdfReader=(()=>{
    }
    const msg=error.name==='PasswordException'?'该文件需要密码，请用本机 PDF 软件打开。':v.file?'无法解析文件，请检查 PDF 是否完整。':'原文暂时无法载入。可以重试、外开原文，或在本机选择 PDF。';
    message(msg,v.url,true);
+   s.dual.unreadable('error');
    status('阅读器不会上传文件或保存全文。');
   }
  }
@@ -333,6 +358,7 @@ const pdfReader=(()=>{
   }
   if(!s.active.has(page))renderPage(s,page);
   for(let i=first;i<=last;i++)if(!s.active.has(i))renderPage(s,i);
+  s.dual.update(anchor);
  }
  function discard(s,job){
   s.active.delete(job.page);
@@ -342,13 +368,13 @@ const pdfReader=(()=>{
   job.box.removeAttribute('aria-busy');
   job.pdfPage?.cleanup();
  }
- function textView(s,content){
+ function textView(s,content,blocks){
   const article=document.createElement('article');
   article.className='pdf-text';
   article.lang='en';
   article.translate=true;
   article.style.fontSize=18*s.zoom+'px';
-  paperText.fill(article,content,s.query);
+  paperText.fill(article,content,s.query,blocks);
   if(!article.childElementCount)article.textContent='此页没有可提取的文字，请切回 PDF 查看图像。';
   return article;
  }
@@ -392,7 +418,7 @@ const pdfReader=(()=>{
    if(s.text){
     const content=await pdfPage.getTextContent();
     if(stale())return;
-    view=textView(s,content);
+    view=textView(s,content,pdfParagraphs.parse(content,pdfPage.getViewport({scale:1}),page));
    }else{
     const unit=pdfPage.getViewport({scale:1});
     box.aspect=unit.height/unit.width;
@@ -418,6 +444,7 @@ const pdfReader=(()=>{
    // Keep the line being read fixed when a sheet above it changes height.
    const anchor=position(s);
    box.replaceChildren(view);
+   s.dual.figures(page);
    const height=s.text?view.offsetHeight:parseFloat(view.style.height);
    if(!height)s.needsLayout=true;
    if(height&&Math.abs(height-parseFloat(box.style.height))>.01){
@@ -446,7 +473,8 @@ const pdfReader=(()=>{
    output.textContent=`${page}/${s.doc.numPages} 页`;
    try{
     const p=await s.doc.getPage(page);
-    const text=paperText.extract(await p.getTextContent()).replace(/\s+/g,' ').toLowerCase();
+    const content=await p.getTextContent();
+    const text=pdfParagraphs.parse(content,p.getViewport({scale:1}),page).map(b=>b.text).join(' ').replace(/\s+/g,' ').toLowerCase();
     if(s!==session||id!==s.find)return;
     if(text.includes(term))hits.push(page);
     if(!s.active.has(page))p.cleanup();
@@ -487,11 +515,11 @@ const pdfReader=(()=>{
   const s=session;
   if(action==='exit')return close();
   if(action==='file')return get('#pdf-file').click();
-  if(action==='guide'){
-   const show=dialog.classList.toggle('with-guide');
-   btn.setAttribute('aria-pressed',show);
-   if(window.innerWidth>1020)save('pdf-guide',show?'yes':'no');
-   return;
+  if(btn.closest('.pdf-panes'))return showPane(action===dialog.dataset.pane?'original':action,true);
+  if(action==='other-pdf'){
+   const select=get('#pdf-version');
+   select.value=btn.dataset.version;
+   return select.onchange();
   }
   if(action==='retry')return load(s.p,s.v,s.page);
   if(!s?.sheets)return;
@@ -512,7 +540,7 @@ const pdfReader=(()=>{
  dialog.addEventListener('keydown',e=>{
   if(!session?.sheets||e.isComposing)return;
   if(e.key==='Escape'&&!get('#pdf-search').hidden){e.preventDefault();find(false);return}
-  if(e.target.closest('textarea,input,select'))return;
+  if(e.target.closest('textarea,input,select,#pdf-split'))return;
   if(e.key==='f'&&(e.ctrlKey||e.metaKey)){e.preventDefault();find(true);return}
   if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
    e.preventDefault();turn(session,session.page+(e.key==='ArrowLeft'?-1:1));

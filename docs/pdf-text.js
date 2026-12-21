@@ -20,7 +20,11 @@ const paperText=(()=>{
   }
   return str.replace(/([a-z])-\n(?=[a-z])/g,'$1').replace(/[ \t]+/g,' ').trim();
  }
- function fill(article,content,query=''){
+ function fill(article,content,query='',blocks){
+  if(blocks?.length){
+   for(const block of blocks)append(block.text);
+   return;
+  }
   let paragraph='';
   for(const line of extract(content).split(/\n+/)){
    if(!line.trim())continue;

@@ -1,0 +1,127 @@
+[
+  {
+    "key": "engine",
+    "sha256": "a3a89d9ad0a4ed8f27bf3e403701b23f5709816f6376438503f2fa5b0182c2dc",
+    "files": [
+      {
+        "name": "engine.bin",
+        "size": 1779343,
+        "hash": "f79e3855439c305252f4eabbdaad52ba5ae0ee23e66dc951c3c72f1946148999"
+      }
+    ]
+  },
+  {
+    "key": "model",
+    "sha256": "4e5accc141373565ddc8fa1565bceaa8d0c3482a82cab8131c719ebcc6c2157c",
+    "files": [
+      {
+        "name": "model-00.bin",
+        "size": 2250000,
+        "hash": "a6ba39151b3ea9ba1341d6011b490530ead4bbf9f8eda736a38e6054d216bb8b"
+      },
+      {
+        "name": "model-01.bin",
+        "size": 2250000,
+        "hash": "4a0710524f934f955b14051bfbb31a45efac33a515cf3f7bb937bbf565f80f43"
+      },
+      {
+        "name": "model-02.bin",
+        "size": 2250000,
+        "hash": "3d84b65014a06013b0ba09e586b4213b7cf30d25dbcc62edba591bca3f6a99bd"
+      },
+      {
+        "name": "model-03.bin",
+        "size": 2250000,
+        "hash": "50f79756f36e0ac8e9b6490be2c110d58c403be2eb6a6f8d8869f1dc9e4f65c1"
+      },
+      {
+        "name": "model-04.bin",
+        "size": 2250000,
+        "hash": "3ff79aa2022b6edcce309e4893800a25800665b34f7b7568da0df4a74055b502"
+      },
+      {
+        "name": "model-05.bin",
+        "size": 2250000,
+        "hash": "8a281972738080e8e55a0d7982b3f7f9c015fc3b81f01a65340e5bf45e607fd7"
+      },
+      {
+        "name": "model-06.bin",
+        "size": 2250000,
+        "hash": "4e6ff8e7f3cccbe112b555d2264ecfe5fa16b1641745a22d2c38ad6562c6ca0e"
+      },
+      {
+        "name": "model-07.bin",
+        "size": 2250000,
+        "hash": "1b17c456c174ac235cf26c3da10987e824824746c780aa3265cd8a34a5502964"
+      },
+      {
+        "name": "model-08.bin",
+        "size": 2250000,
+        "hash": "84848b7275d7883a54e24cdcfc326a8703ad6bd72129efd05fd65bd8f3b5def3"
+      },
+      {
+        "name": "model-09.bin",
+        "size": 2250000,
+        "hash": "cb637537c3834badb8eb809082c36d8bab1d7e993e759f59857669cd9d62781c"
+      },
+      {
+        "name": "model-10.bin",
+        "size": 2250000,
+        "hash": "22b17c06d3f53fa06990dfde19e0ae2be0438f397dc6eeffaf3a3e73aeb1c5a7"
+      },
+      {
+        "name": "model-11.bin",
+        "size": 2250000,
+        "hash": "612012a026d1620c3fbf7621fb2b2dd8c1ca62eaf412a494c608852ca65984e1"
+      },
+      {
+        "name": "model-12.bin",
+        "size": 2250000,
+        "hash": "88097cc09b3b13c104201c83b95724c6f7abc28b30c42f4cf3cfc969e59b4b5e"
+      },
+      {
+        "name": "model-13.bin",
+        "size": 2250000,
+        "hash": "6f16db46c9e4291d8ce13138c8b2491ff51e1fb95da5fb0af65543c8d4d41a41"
+      },
+      {
+        "name": "model-14.bin",
+        "size": 1875922,
+        "hash": "3a4847e21c8f6ff8d074d52f6ce5b9e14666fc96b5cbbd13ca245261e5abf449"
+      }
+    ]
+  },
+  {
+    "key": "lex",
+    "sha256": "8575d8daa10e2dbff316dcdf8e1ce475357bcc2c92bdc63b736a2d5add22f681",
+    "files": [
+      {
+        "name": "lex.bin",
+        "size": 2536039,
+        "hash": "806f75821c0b838f4a8f4afe5bab3db8289cb7e5187753ba04c3bceadd75687a"
+      }
+    ]
+  },
+  {
+    "key": "src",
+    "sha256": "bd9b65504acc6d9726dd281f7defc2adb7c2c22d0688fe2f84697de25197c8c5",
+    "files": [
+      {
+        "name": "src.bin",
+        "size": 407784,
+        "hash": "7846e3c236388390f4e5d321f8413d67f34c1bab5f066165eeb673bfd07607cc"
+      }
+    ]
+  },
+  {
+    "key": "trg",
+    "sha256": "aded6993c36e440284d11cec3f6b8aef9c0e43188a772d80be342a713adf223d",
+    "files": [
+      {
+        "name": "trg.bin",
+        "size": 425748,
+        "hash": "4d641ce165b1f8478ee2ffb5149d2d46fab3779dc8fa1e9b97f9af1d2206c091"
+      }
+    ]
+  }
+]

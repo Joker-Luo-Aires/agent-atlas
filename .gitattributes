@@ -3,3 +3,4 @@
 *.webp binary
 *.wasm binary
 docs/assets/pdfjs-*/** -text
+docs/assets/bergamot-0.6/** -text

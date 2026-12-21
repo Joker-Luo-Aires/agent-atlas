@@ -3,9 +3,33 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {createHash}=require('node:crypto');
+const {gunzipSync}=require('node:zlib');
 
 const read = name => fs.readFileSync(path.join(__dirname, '..', 'docs', name), 'utf8');
 const data = name => JSON.parse(read('data/'+name+'.json'));
+function checkLanguagePack(){
+  const root=path.join(__dirname,'..','docs/assets/bergamot-0.6/en-zh-v1');
+  const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
+  const files=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
+  assert.deepEqual(files.map(f=>f.key),['engine','model','lex','src','trg']);
+  let bytes=0;
+  for(const group of files){
+    const parts=group.files.map(part=>{
+      assert.match(part.name,/^[a-z]+(-\d\d)?\.bin$/);
+      const content=fs.readFileSync(path.join(root,part.name));
+      assert.equal(content.length,part.size);
+      assert.equal(hash(content),part.hash,part.name);
+      bytes+=content.length;
+      return content;
+    });
+    const raw=gunzipSync(Buffer.concat(parts));
+    assert.equal(hash(raw),group.sha256,group.key);
+    if(group.key==='engine')assert(WebAssembly.validate(raw));
+  }
+  console.log('Verified',bytes,'bytes of offline translation assets.');
+}
+checkLanguagePack();
 const stub = {addEventListener(){}, dataset:{}};
 const context = vm.createContext({
   assert, data, URLSearchParams, console,
@@ -18,6 +42,32 @@ for(const [,file] of read('index.html').matchAll(/<script src="([\w./-]+\.js)"/g
   vm.runInContext(read(file),context,{filename:file});
 }
 function check(){
+  const viewport={width:600,height:800,transform:[1,0,0,-1,0,800]};
+  const run=(x,y,width,str)=>({str,width,height:10,transform:[10,0,0,10,x,800-y]});
+  const items=[run(80,60,440,'A full-width title')];
+  for(let i=0;i<4;i++){
+    // Interleave the two columns in reverse PDF stream order.
+    items.push(run(310,100+12*i,225,'Right column line '+i),run(58,100+12*i,224,'Left column line '+i));
+  }
+  items.push(run(55,148,224,'A control signal on the left.'),run(412,148,122,'E = mc2'));
+  const blocks=pdfParagraphs.parse({items},viewport,1);
+  const text=blocks.map(b=>b.text).join(' ');
+  assert(text.indexOf('Left column line 3')<text.indexOf('Right column line 0'));
+  assert(text.includes('A control signal on the left.'));
+  assert(blocks.every(b=>!b.text.includes('Left')||!b.text.includes('Right')));
+  assert(blocks.some(b=>b.figure&&b.text==='E = mc2'));
+  assert.equal(pdfParagraphs.parse({items:[]},viewport,1).length,0);
+  const wrap=pdfParagraphs.parse({items:[run(30,120,475,'This is a simula-'),run(30,132,475,'tion of multi-'),run(30,144,475,'agent systems.')]},viewport,1);
+  assert.equal(wrap[0].text,'This is a simulation of multi-agent systems.');
+  assert.equal(localTranslation.heading('ABSTRACT'),'摘要');
+  assert.equal(localTranslation.heading('3.1 Related Work'),'3.1 相关工作');
+  assert.equal(localTranslation.heading('An abstract model'),'');
+  assert.equal(localTranslation.terminology('An agent','一个代理人'),'一个智能体');
+  const chunks=localTranslation.chunks('A long sentence. '.repeat(85)+'See [12, 17] and E = mc2.');
+  assert(chunks.filter(c=>c.source).every(c=>c.source.length<=360));
+  assert(chunks.some(c=>c.raw==='[12, 17]'));
+  assert(chunks.some(c=>c.raw?.includes('E = mc2')));
+  assert.equal(localTranslation.portable(),false);
   lib=data('library');
   articles=data('abstracts');
   pdfIndex=data('pdfs');

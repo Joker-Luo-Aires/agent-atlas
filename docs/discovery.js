@@ -188,6 +188,7 @@ function help(){
  <h3>找依据，做对比</h3><p>点论文下方的 ${ic('workflow',15)} 查看库内引用。点 ${ic('scale',15)} 选两到三篇横向对读。列表右上角可切换中英文主标题或导出本次检索的全部结果。</p>
  <h3>追踪前沿</h3><p><a data-act="goto" href="#radar">论文雷达</a>每天按标题筛选候选。用「设置关注」创建本机关注词，再从匹配结果里挑选希望收录的论文。</p>
  <h3>双语摘要</h3><p>详情先显示研究问题、方法和关键发现。点「英文原文」核对作者措辞。输入「摘要:符号回归」或「abstract:"symbolic regression"」可检索已收录的摘要。</p>
+ <h3>对照阅读 PDF</h3><p>打开 PDF 后点「译文」，选择浏览器翻译或兼容语言包（约 39 MB）。两者都在本机运行。宽屏拖动分隔条调宽，点译文定位原段，手机点「原文」切回。若出版方只允许直接显示 PDF，请换用可读取的版本或本机文件。扫描页需先有文字层。</p>
  <h3>在其他设备上阅读</h3><p>打开<a data-act="goto" href="#shelf">我的书架</a>即可查看已发布的收藏和进度。新改动先存本机，站主可点「发布到公开书架」到 GitHub 确认。笔记、自测、保存的检索、最近阅读和对读选择只保存在此浏览器。</p>
  <div class="actions"><button class="btn" data-act="bookmarks">保存的检索</button><button class="btn" data-act="notes">我的笔记</button><button class="btn" data-act="standards">分区说明</button>${ext('https://github.com/Joker-Luo-Aires/agent-atlas#readme','项目说明','btn')}</div></div>`);
 }
