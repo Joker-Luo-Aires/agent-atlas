@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T18:57+08:00",
+  "checked": "2026-12-21T21:19+08:00",
   "completed": 9,
   "total": 9,
   "sources": [
@@ -9,6 +9,20 @@
     "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.3390/a19121146",
+      "title": "SymBearing-LLM: Unified Symbolic Space Learning for Bearing Fault Diagnosis",
+      "venue": "Algorithms",
+      "abstract": "Existing large language model (LLM)-based bearing fault diagnosis methods mostly describe vibration signals with numerical statistical features, inject domain knowledge externally in textual form, and rely on large-scale labeled pretraining. In contrast, this paper proposes SymBearing-LLM, which encodes each vibration window into a unified symbolic space comprising time-domain SAX symbols, full-band and order-domain envelope-spectrum SAX symbols, and quantile-discretized physical feature levels (including envelope-spectrum peak amplitudes at theoretical fault frequencies). On this basis, symbolic continual pretraining (S-CPT) is first performed on an unlabeled symbolic corpus, followed by fine-tuning the Llama-3.2-1B backbone with LoRA adapters (only 0.07% of parameters are trainable). Under a leakage-free leave-one-speed-out evaluation protocol, the method achieves average accuracies of 94.83% and 88.61% on the CWRU and JNU datasets, outperforming the reproduced “feature text + LLM” paradigm under the same strict protocol. On an aero-engine inter-shaft bearing benchmark where the characteristic fault frequencies are invisible in the envelope spectrum, same-condition accuracy reaches 100.00%, and leave-one-band-out transfer accuracy improves from 87.78% to 91.30%. The results demonstrate high stability and cross-condition generalization across the evaluated held-out speed bands.",
+      "date": "2026-12-21",
+      "doi": "10.3390/a19121146",
+      "authors": [
+        "Liang Zhao",
+        "Qimu Su"
+      ],
+      "kind": "journal",
+      "area": "industry"
+    },
     {
       "id": "doi-10.26798/jiss.v5i2.2826",
       "title": "Agentic AI Workflow for Automated Document Quality Assurance in Software Requirements Engineering",
@@ -22,6 +36,22 @@
       ],
       "kind": "journal",
       "area": "general"
+    },
+    {
+      "id": "doi-10.66408/fr.2026.27048",
+      "title": "Bridging Human-Digital Twin Interaction: An LLM-Driven Multi-Agent System for Built Infrastructure Management",
+      "venue": "Proceedings of Smart and Sustainable Built Environment Conference Series",
+      "abstract": "Digital twins (DTs) are transforming built infrastructure management, yet their practical value is often limited by GUI-based interaction, which imposes high cognitive load and rigid workflows. This study proposes an LLM-driven multi-agent system (MAS) as a natural-language interface to enhance human-DT interaction. The framework employs a Leader Agent for task coordination, a Reasoning Agent for structured planning, and specialized Member Agents for data querying, analytics, and visualization. To validate the approach, a prototype, HighwayMAS, was developed based on the UK iROADS digital twin. A mixed-design user study involving 18 highway professionals compared MAS and GUI-based interaction across four representative highway management tasks. Results show that HighwayMAS reduced task completion, lowered cognitive workload, and significantly improved usability. Notably, novice users achieved performance comparable to experienced users. While trust concerns remain, the findings demonstrate the potential of MAS-driven interfaces to improve efficiency, accessibility, and user experience in infrastructure DT systems.",
+      "date": "2026-12-20",
+      "doi": "10.66408/fr.2026.27048",
+      "authors": [
+        "Linjun Lu",
+        "Peihang Luo",
+        "Brian Sheil",
+        "Ioannis Brilakis"
+      ],
+      "kind": "journal",
+      "area": "other"
     },
     {
       "id": "doi-10.36074/logos-18.12.2026.032",
@@ -48,6 +78,69 @@
       "area": "general",
       "abstract": "With the accelerated construction of the new power system, its \"three-high\" characteristics have led to an exponential increase in the complexity and uncertainty of power grid operation. AI agents for power grids, with their powerful perception, cognition and decision-making capabilities, have gradually become the core technical support for dispatching auxiliary decision-making. However, existing evaluation systems have core defects such as poor scenario adaptability, single and one-sided indicators, unsystematic methods, and lack of closed-loop optimization mechanisms, which cannot scientifically measure the practical engineering application capabilities of AI agents and severely restrict their safe and reliable deployment. To address these challenges, this paper proposes a trusted multi-dimensional comprehensive evaluation method and system for AI agents in power grid dispatching auxiliary decision-making scenarios. This method innovatively adopts a three-dimensional data collection mode of \"historical actual collection + expert annotation + AI simulation\", constructs a hierarchical index system including five dimensions of decision accuracy, real-time performance, robustness, decision rationality and scenario adaptability, implements single-link independent evaluation and full-process weighted fusion, and first proposes a three-modal fusion verification mechanism of automated algorithms, dispatching experts and large language models, forming a complete technical closed loop of \"evaluationdiagnosis- optimization-re-evaluation\". Experimental results show that this method can comprehensively, objectively and accurately evaluate the comprehensive performance of power grid AI agents, and provide scientific support for the R&amp;D iteration and engineering deployment of AI agents.",
       "translation": "随着新型电力系统的加速建设，其“高电压、高比例、高动态”特性导致电网运行的复杂性和不确定性呈指数级增长。面向电网的智能体凭借其强大的感知、认知与决策能力，已逐渐成为调度辅助决策的核心技术支撑。然而，现有评估体系存在场景适应性差、指标单一且片面、方法体系不完善以及缺乏闭环优化机制等根本性缺陷，无法科学衡量智能体在实际工程应用中的能力，严重制约了其安全可靠部署。\n\n为解决上述挑战，本文提出一种面向电网调度辅助决策场景的可信多维综合评估方法与系统。该方法创新性地采用“历史实际采集+专家标注+智能体仿真”三维度数据采集模式，构建包含决策准确性、实时性、鲁棒性、决策合理性与场景适应性五个维度的分层指标体系，实现单链路独立评估与全流程加权融合，并首次提出自动化算法、调度专家与大语言模型三模态融合验证机制，形成“评估-诊断-优化-再评估”的完整技术闭环。实验结果表明，该方法能够全面、客观、准确地评估电网智能体的综合性能，为智能体的研发迭代与工程部署提供科学支撑。"
+    },
+    {
+      "id": "ax-2612.30539",
+      "arxiv": "2612.30539",
+      "title": "Porting a Production CFD Code from Fortran to C++ Using a Self-Hosted LLM with Bitwise Validation",
+      "abstract": "We report a case study of porting a real-world computational fluid dynamics (CFD) code with approximately 110,000 lines of Fortran to C++ using a self-hosted large language model (LLM). This work investigates two aspects of LLM-based code porting. First, we examine whether a self-hosted LLM combined with a general-purpose coding agent can handle production-scale code porting. Second, we explore a ``vibe coding''-like approach in which humans provide only instructions without directly writing, editing, or reviewing any code, including test scripts, during the porting process. We used a self-hosted DeepSeek-family model with OpenCode and adopted bitwise identity of numerical outputs as the acceptance criterion. The porting process took 18 active days and consumed approximately 7.2 billion tokens, including 7.0 billion cached tokens. Independent validation after porting confirmed that the Fortran and C++ implementations produced bitwise-identical numerical outputs under the tested conditions, demonstrating the feasibility of both approaches. However, stable operation of the self-hosted LLM and agent remained challenging, and the effectiveness of bitwise validation depended on the test conditions and the numerical outputs examined. These findings suggest the importance of managing reliable agent execution and carefully selecting verification conditions.",
+      "date": "2026-12-18",
+      "venue": "arXiv",
+      "authors": [
+        "Kengo Suzuki",
+        "Takeshi Iwashita",
+        "Kenya Kitada",
+        "Ryoichi Kurose"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.30433",
+      "arxiv": "2612.30433",
+      "title": "VQ-LLMTS: Vector Quantization-based Large Language Models for Time Series Forecasting and Understanding",
+      "abstract": "Integrating continuous time series with a discrete language-model vocabulary requires a representation that supports both numerical patterns and textual context. We propose VQ-LLMTS, which learns hierarchical temporal codes through residual vector quantization and adds them to an LLM's input and output vocabulary. A hybrid synthetic generator trains the temporal codebooks, followed by joint next-token alignment on synthetic tasks and real-world univariate series. The generative model produces text and temporal tokens through a shared head; a separately adapted regression variant provides numerical forecasts. Evaluation distinguishes history-only, history-predicted text, and target-derived oracle text. On M4, the regression variant achieves weighted OWA 0.8685 without future text and 0.8485 with PatchTST-predicted L2 context, although gains vary across datasets and the added TOTEM baseline remains stronger overall. The model also leads five held-out synthetic understanding metrics and achieves the lowest context-conditioned RCRPS among the compared CiK methods. Reconstruction, continuous-latent, and text-perturbation studies support the complete temporal-vocabulary framework without isolating RVQ's incremental downstream contribution.",
+      "date": "2026-12-18",
+      "venue": "arXiv",
+      "authors": [
+        "Zha Zhongyi",
+        "Jiawen Wei",
+        "Guangrui Ma",
+        "Yanbo Chen",
+        "Yuanbo Peng"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.30312",
+      "arxiv": "2612.30312",
+      "title": "Guiding ML Research Agents through Effect Prediction and Observation",
+      "abstract": "Autonomous machine-learning research agents optimize models through iterative code modifications, relying on scalar validation scores to guide exploration. A validation score reveals whether performance changed, but not whether the edit achieved its intended effect, leaving agents unable to separate flawed ideas from uncalibrated implementations. We introduce EffectPreconception, a framework that separates the predicted effect of an edit from its performance outcome. Before execution, the agent states an explicit, testable prediction about the observable behavior the edit should induce. When domain decompositions or accumulated observations support it, an outcome relation maps this predicted effect to an expected change in validation score. After execution, EffectPreconception checks the measured effect against the prediction and records the result in a persistent evidence ledger that informs every subsequent proposal, including evidence from discarded candidates. We evaluate EffectPreconception on Autoresearch, MLE-bench Lite, and PostTrainBench. On Autoresearch, it reduces mean best validation bits per byte from 0.9501 to 0.9404 across three runs with Sonnet 5. Applied to MLEvolve, it increases the mean gold-medal rate on MLE-bench Lite from 56.1\\% to 65.2\\% with Opus 5. These results demonstrate that evaluating targeted structural effects alongside validation performance provides substantially better guidance for autonomous research agents than score-only feedback or direct score prediction.",
+      "date": "2026-12-18",
+      "venue": "arXiv",
+      "authors": [
+        "Han Guo",
+        "Peijia Qin",
+        "Ruiyi Zhang",
+        "Pengtao Xie"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.30753",
+      "arxiv": "2612.30753",
+      "title": "Benchmarking and Developing Optimized Agentic AI Workflows for Enterprise Customer Service in Dual-Control Environments",
+      "abstract": "In online Customer Service Automation, the evaluation of Large Language Models (LLMs)-based Agentic AI systems remains a critical challenge due to the lack of interactive environments that capture real-world stateful constraints. This paper presents an interactive evaluation platform built upon the $τ^2$-Bench Dual-Control Environment framework. We construct 87 unique multi-turn evaluation scenarios by masking sensitive data from historical customer service logs of PT Qiscus Tekno Indonesia and extracting recurring interaction patterns through an automated generation pipeline. Under this platform, we conduct a comprehensive comparative analysis of four state-of-the-art agentic workflows implemented with the LangGraph framework: ReAct, Reflexion, Plan-Execute-Verify (PEV), and Tree of Thoughts (ToT). Based on empirical insights regarding the trade-offs of these baselines, we propose AURA (Adaptive Unified Routing Agent), a hybrid workflow that leverages a model-based route classifier to dynamically route queries. Simple queries are handled by a lightweight ReAct route, policy constraints are audited by a Reflexion route with a dedicated quality judge, and transactional sequences are executed by a modified PEV route using batch tool calls. Our experimental results across 174 simulations demonstrate that AURA outperforms all baselines, achieving a 73.0% Pass^1 rate and 69.0% Pass^2 rate while maintaining a highly cost-effective average operational cost of USD 0.0160 per task, achieving an optimal balance between performance and operational efficiency. We also provide a detailed qualitative failure analysis of edge cases, revealing critical insights into context retention and recovery behavior.",
+      "date": "2026-12-18",
+      "venue": "arXiv",
+      "authors": [
+        "Ahmad Rizki",
+        "Fadhlan Nazhif Azizy",
+        "Ayu Purwarianti",
+        "Muhammad Fadhil Amri",
+        "Ganjar Widiatmansyah",
+        "Evan Purnama"
+      ],
+      "area": "general"
     },
     {
       "id": "doi-10.3390/e28121410",
@@ -117,6 +210,22 @@
       "area": "general",
       "abstract": "Memory selection for large language model (LLM) agents hinges on a fundamental question: How should the value of a memory unit be defined? Existing methods often approximate memory value through relevance or novelty, while generative selectors and learned memory policies can require additional training and interaction. A practical observation is that many real-world agents operate repeatedly within bounded workflow domains, naturally accumulating execution histories over time. Motivated by this setting, we take a decision-centric view and define memory value by its query-conditioned contribution to downstream task utility. Based on this definition, we propose a practical trajectory-grounded Value-aware Memory (VAM) estimator, which directly induces a low-overhead Top-K memory selection method without additional learned selectors and rollouts. First, when does the estimated value meaningfully reflect downstream memory contribution? Second, how much trajectory evidence is enough to make the valuation reliable? We answer the first through an average marginal-contribution interpretation, and the second by deriving a Valuation Reliability Assessment (VRA) method to quantify how strongly the available trajectory evidence supports the reliability of the resulting valuation. Experiments on HotpotQA, ALFWorld, and ToolBench demonstrate a favorable performance-cost trade-off across tool use, multi-hop question answering, and interactive decision making. Cross-task evaluation on ALFWorld further shows that values estimated solely from training-task trajectories support effective memory selection for structurally matched, unseen test tasks, without using test-task trajectories for valuation. Additional analyses show that VRA characterizes trajectory-evidence sufficiency for reliable valuation and that VAM progressively improves downstream utility as execution history accumulates.",
       "translation": "大语言模型（LLM）智能体的记忆选择依赖于一个基本问题，如何定义一个记忆单元的价值？现有方法通常通过相关性或新颖性来近似记忆价值，而生成式选择器和学习记忆策略则需要额外的训练和交互。一个实际观察是，许多现实世界中的智能体在有界的工作流领域中反复运行，随着时间推移自然积累执行历史。\n\n受这一场景的启发，我们采取以决策为中心的视角，将记忆价值定义为其在下游任务效用上的查询条件贡献。基于这一定义，我们提出了一种实用的轨迹接地的价值感知记忆（VAM）估计器，该估计器能够直接诱导一种低开销的 Top-K 记忆选择方法，无需额外的学习选择器和轨迹回放。\n\n首先，何时估计的价值能够有意义地反映下游记忆的贡献？其次，多少轨迹证据足以使估值可靠？我们通过边际贡献的平均解释回答了第一个问题，并通过推导出估值可靠性评估（VRA）方法来量化现有轨迹证据对估值可靠性的支持程度。在 HotpotQA、ALFWorld 和 ToolBench 上的实验表明，在工具使用、多跳问答和交互决策方面均实现了良好的性能-成本权衡。\n\n在 ALFWorld 上的跨任务评估进一步表明，仅从训练任务轨迹中估计的价值能够支持对结构匹配但未见过的测试任务的有效记忆选择，且无需使用测试任务轨迹进行估值。额外分析显示，VRA 能够表征轨迹证据对可靠估值的充分性，且 VAM 随着执行历史的积累逐步提升下游任务的效用。"
+    },
+    {
+      "id": "ax-2612.31089",
+      "arxiv": "2612.31089",
+      "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents",
+      "abstract": "Persistent-memory LLM agents reuse past observations and summaries when proposing durable actions. Authentic records alone cannot establish current authority for an exact operation, target, payload, and execution context. Current authority alone cannot justify a material change to the proposal. ProvMem is an application-layer monitor that verifies current evidence or reconstructs provenance through a trusted resolver, checks exact issuer-key grants, and authorizes the complete action. It automatically executes only exact or canonically equivalent proposals. Material changes require fresh, version-bound confirmation. An isolated executor rechecks the typed authority certificate, snapshot, confirmation, nonce, and idempotency key in the PostgreSQL transaction that records the outcome. Recovery-Enabled IFC and Always-Resolve Exact match ProvMem on several safety and task outcomes. In a post-hoc audit of 1,800 terminal-matched artifact pairs, both Recovery-Enabled IFC and ProvMem artifacts supported verification of the exact action, context, checked snapshot, and effect binding. Only the ProvMem artifacts supported reconstruction of the exact issuer grant and complete provenance closure. An earlier rewrite rule produced 2,100 authorized but proposal-incompatible commits. Canonical rewriting with version-bound confirmation produced zero in the deterministic suite. All 670 benign ProvMem commits in the frozen replay carried the expected certificate. Confirmation binding was tested separately on 4,200 fault cases and 300 controls. Only 27 of 654 targeted continuations produced a parser-valid action. Results apply to synthetic domains, registered tools, recorded provider configurations, and an application-layer trusted computing base.",
+      "date": "2026-12-17",
+      "venue": "arXiv",
+      "authors": [
+        "Xu Zheng",
+        "FeiYu Wu",
+        "YiMing Dai",
+        "Zhuocheng Wang",
+        "Hui Li"
+      ],
+      "area": "general"
     },
     {
       "id": "doi-10.1117/12.3139395",
