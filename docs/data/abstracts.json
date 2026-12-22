@@ -40,6 +40,97 @@
     "method": "作者比较两条路线，一条从人给的代码模板起步，另一条让智能体搜索实验分支。两者都能运行实验、分析数据、写作并自评。",
     "basis": "全文"
   },
+  "minimax-code": {
+    "problem": "同一个模型换一套运行框架，能省多少 token，任务质量又会怎样变化？",
+    "method": "作者固定 M4 模型和验收程序，让八套框架各跑 230 个任务，另用分项实验考察上下文、人工监督和技能复用。",
+    "finding": "表 15 中，MiniMax Code 与 Claude Code 的得分分别为 57.59% 和 58.18%。按分配的任务数计算，前者每任务平均使用 2,068 万个原始 token，比后者少 57.1%。",
+    "limit": "这是 MiniMax 团队报告的单次对照。两者得分差的 95% 置信区间为 −3.65 至 +2.46 个百分点。该对照没有预先设定非劣效界值，尚不能据此认定质量等同。",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.13801v1",
+    "en": "Agent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency -- accepted work per unit of scarce resource under a non-inferiority quality gate -- across three human-centered layers: Token Efficiency (eliminating quadratic context re-reading), Attention Efficiency (freeing developers from multi-window supervision via asymmetric model coordination), and Leverage Efficiency (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier -- matching Claude Code's frontier quality using 57% fewer tokens (less than half the token cost per task), with no harness scoring higher on fewer tokens -- and is open-sourced under the MIT license.",
+    "zh": "人们常把智能体运行框架看作包在模型外面的一层简单接口。我们将同一版本的 M4 模型接入八种主流编程智能体框架，在 230 个任务上进行测试。结果发现，表现最好的几种框架得分接近，但八种框架中每任务 token 用量的最高值接近最低值的三倍。\n\n如果智能体靠让用户疲于应付来节省算力，代价就转移到了人的注意力上。因此，我们把整个系统的效率定义为在任务质量满足非劣效要求的前提下，每消耗一单位稀缺资源能完成多少通过验收的工作。我们从三个层面考察效率。第一，提高 token 使用效率，消除反复读取上下文造成的二次增长开销。第二，提高注意力使用效率，让能力不同的模型分工协作，使开发者无需同时盯着多个窗口。第三，提高复用效率，把经过验证的工作流封装成技能、插件和小型应用，让收益随着任务复用不断累积。\n\n我们围绕这三个层面设计了 MiniMax Code。它位于本次对照的帕累托前沿，得分与表现领先的 Claude Code 接近，token 用量少了 57%，每任务的 token 开销不到后者的一半。没有其他框架在消耗更少 token 的同时取得更高得分。MiniMax Code 已按 MIT 许可证开源。",
+    "basis": "全文",
+    "evidence": {
+      "title": "同一个 M4 模型，八套运行框架",
+      "setup": "表 15 的单次运行快照。每套框架分配 230 个任务。用量单位为百万 token／任务，原始用量包括 M4 的未缓存输入、缓存读取和输出。加权用量分别按 1、0.2、4 折算。",
+      "columns": [
+        "运行框架",
+        "得分",
+        "原始用量",
+        "加权用量"
+      ],
+      "rows": [
+        [
+          "Claude Code",
+          "58.18%",
+          "48.23",
+          "11.16"
+        ],
+        [
+          "oh-my-pi",
+          "57.64%",
+          "23.82",
+          "6.14"
+        ],
+        [
+          "MiniMax Code",
+          "57.59%",
+          "20.68",
+          "5.01"
+        ],
+        [
+          "OpenCode",
+          "56.96%",
+          "25.70",
+          "6.04"
+        ],
+        [
+          "Codex",
+          "56.90%",
+          "21.31",
+          "5.03"
+        ],
+        [
+          "DeepSeek Harness",
+          "56.87%",
+          "24.01",
+          "6.03"
+        ],
+        [
+          "pi",
+          "54.19%",
+          "17.35",
+          "4.21"
+        ],
+        [
+          "Hermes",
+          "53.89%",
+          "23.62",
+          "5.62"
+        ]
+      ],
+      "analysis": "相对 Claude Code，MiniMax Code 的原始用量少 57.1%，加权用量少 55.1%。换成 Codex 作对照，差距分别缩至 3.0% 和 0.4%。快照时 MiniMax Code 和 pi 各有一项未完成，得分按 229 项计，用量仍除以 230。附录 D.2 补报两者全部完成后的得分为 57.75% 和 53.99%。",
+      "caution": "用量统计包含自动重试，未计入评判模型和非 M4 辅助模型。实际费用还取决于缓存定价、工具调用和人工复核。用于工程项目时，应按通过验收的任务数核算成本。",
+      "links": [
+        [
+          "表 15",
+          "https://arxiv.org/pdf/2612.13801#page=37"
+        ],
+        [
+          "图 26",
+          "https://arxiv.org/pdf/2612.13801#page=38"
+        ],
+        [
+          "局限",
+          "https://arxiv.org/pdf/2612.13801#page=40"
+        ],
+        [
+          "附录 D.2",
+          "https://arxiv.org/pdf/2612.13801#page=50"
+        ]
+      ]
+    }
+  },
   "react": {
     "problem": "模型边推理边使用工具，能减少哪些错误？",
     "finding": "在 WebShop 上，仅采取行动的 Act 成功率为 30.1%，ReAct 达到 40.0%。",

@@ -3,8 +3,9 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
-from radar import DATA, keys, classify, combine, with_versions
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
+from radar import DATA, SYSTEM_QUERY, QUERIES, ARXIV_SINCE, TODAY, arxiv, keys, classify, combine, with_versions
 from citations import extract, matches
 import shelf
 
@@ -187,7 +188,52 @@ def validate():
     assert not list(DATA.parent.rglob("*.pdf"))
     print(f"Catalog checked: {len(papers)} library papers; {len(feed['items'])} candidates; no duplicates.")
 
+def check_agent_systems():
+    title="MiniMax Code: Harness Engineering for Agent Efficiency"
+    assert classify(title)=="general"
+    assert classify("Token-Efficient Coordination of Coding Agents")=="general"
+    assert classify("Context Engineering for AI Agents")=="general"
+    assert classify("An Agent Harness for CFD Simulation in OpenFOAM")=="sim"
+    assert classify("Runtime Technical Report","We evaluate agent harnesses by tokens per task.")=="general"
+    assert classify("Runtime Technical Report","We use an agent harness to collect data.") is None
+    for noise in ("Wiring Harness Optimization", "Harnessing Agents for Video Generation",
+                  "Token Efficiency in Neural Networks", "Benchmarking Coding Agents",
+                  "Medical Agent Harnesses", "AI Agents for Wire Harness Inspection"):
+        assert classify(noise) is None
+
+    # The target may lie past the first page and outside the former ten-day window.
+    assert SYSTEM_QUERY in QUERIES
+    assert all(term in SYSTEM_QUERY for term in ('ti:harness','ti:agent','abs:"agent harness"'))
+    def atom(start, name, number):
+        return f"""<feed xmlns="http://www.w3.org/2005/Atom">
+        <totalResults>2</totalResults><startIndex>{start}</startIndex>
+        <entry><title>{name}</title><id>http://arxiv.org/abs/{number}v1</id>
+        <author><name>Team</name></author><author><name>:</name></author>
+        <published>2026-12-08T16:46:40Z</published></entry></feed>""".encode()
+    pages=[atom(0,"Harnessing Wind Power","2612.13000"),atom(1,title,"2612.13801")]
+    with patch("radar.fetch",side_effect=pages) as fetch, patch("radar.time.sleep"), patch("radar.ARXIV_PAGE",1):
+        batch=list(arxiv(SYSTEM_QUERY))
+    queries=[parse_qs(urlsplit(call.args[0]).query) for call in fetch.call_args_list]
+    assert [q["start"][0] for q in queries]==["0","1"]
+    assert (TODAY-ARXIV_SINCE).days==29
+    assert all(f"submittedDate:[{ARXIV_SINCE:%Y%m%d}0000 TO {TODAY:%Y%m%d}2359]" in q["search_query"][0] for q in queries)
+    now=datetime(2026,12,22).date()
+    rows=combine([],[],batch,now)
+    assert len(rows)==1 and rows[0]["area"]=="general" and rows[0]["authors"]==["Team"]
+    assert rows[0]["arxiv"]=="2612.13801"
+    assert not combine([{"title":"Published title","arxiv":"2612.13801"}],rows,batch,now)
+    assert not combine([],[],[dict(batch[1],date="2026-11-22")],now)
+    assert combine([],[],[dict(batch[1],date="2026-11-23")],now)
+    # Filling the new category must leave the ordinary queue and translations intact.
+    general=[dict(batch[1],title=f"Memory for LLM agents {i}",id=str(i),arxiv=f"2612.0000{i}",
+                  area="general",abstract="Original",translation="译文") for i in range(6)]
+    systems=[dict(batch[1],title=f"Agent Harnesses {i}",id=f"sys-{i}",arxiv=f"2612.1000{i}") for i in range(4)]
+    mixed=combine([],general,systems+batch,now)
+    assert len(mixed)==9 and rows[0] in mixed and all(p in mixed for p in general)
+    assert combine([],mixed,systems+batch,now)==mixed
+
 def sample_tests():
+    check_agent_systems()
     event={"action":"opened","repository":{"full_name":shelf.REPO,"owner":{"id":shelf.OWNER}},
            "sender":{"id":shelf.OWNER},"issue":{"user":{"id":shelf.OWNER},"title":shelf.TITLE,
            "created_at":"2026-01-02T12:00:00Z","body":"Agent Atlas v1\nreact 在读 1767268800000"}}

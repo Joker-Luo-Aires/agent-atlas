@@ -189,6 +189,105 @@
     "pages": "914-919"
   },
   {
+    "id": "minimax-code",
+    "area": "general",
+    "type": "系统",
+    "tags": [
+      "智能体架构",
+      "代码智能体",
+      "上下文工程",
+      "工具调用",
+      "成本"
+    ],
+    "zh": "MiniMax Code 如何通过运行框架提升智能体效率",
+    "summary": "把同一个 M4 模型接入八套智能体运行框架，在 230 个任务上对照得分与 token 用量，分析上下文管理、人工监督和技能复用的代价。",
+    "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+    "authors": [
+      "MiniMax Code",
+      "Bowen Mao",
+      "Canyu Cai",
+      "Chenhao Zhang",
+      "Chunfu Zhou",
+      "Dian Li",
+      "Dongyang Lian",
+      "Fanjing Luo",
+      "Guang Zheng",
+      "Hanyu Wang",
+      "Haotian Long",
+      "Hezijian Xiao",
+      "Honglin Wang",
+      "Hongyan Li",
+      "Jiachen Yu",
+      "Jiahao Zheng",
+      "Jue Dong",
+      "Junjie Yan",
+      "Kewei Li",
+      "Li Xiong",
+      "Lirui Wang",
+      "Minlong Zhou",
+      "Peng Yu",
+      "Qihua Han",
+      "Qiyue Sun",
+      "Shijie Xie",
+      "Shuangyuan Wang",
+      "Sijie Tong",
+      "Tao He",
+      "Wenhui Gu",
+      "Xiaojie Wu",
+      "Xiaoyu Que",
+      "Xihao Song",
+      "Yan Zhang",
+      "Yixuan Diao",
+      "Yonghong Duan",
+      "Yuan He",
+      "Yuan Li",
+      "Yuping Guo",
+      "Yuting Tao",
+      "Zhen Wang",
+      "Zhixuan Li",
+      "Zijie Han"
+    ],
+    "date": "2026-12-08",
+    "arxiv": "2612.13801",
+    "venue": "arXiv",
+    "doi": "10.48550/arXiv.2612.13801",
+    "level": 3,
+    "kind": "preprint",
+    "detail": {
+      "question": "模型相同，为什么完成一项任务所用的 token 能相差近三倍？",
+      "steps": [
+        "固定模型与任务",
+        "记录每轮用量",
+        "核算人工投入",
+        "检验复用收益"
+      ],
+      "source": "选读范围 · arXiv v1 第 3–5 节、第 6.5 节表 15、第 8.2 节与附录 D.2",
+      "page": 37,
+      "sections": [
+        [
+          "把运行框架作为实验变量",
+          "运行框架（harness）决定模型每轮能看到哪些工具、保留多少历史、如何分派任务和验证结果。作者让八套框架接入同一 M4 模型，统一任务、超时和验收程序。各框架仍保留不同的上下文压缩、重试和子任务配置，因此表 15 比较的是整套系统。"
+        ],
+        [
+          "长任务为什么越来越贵",
+          "每轮都带上之前的交互记录，早期的一段日志就会被反复读取。若每轮新增内容大致相同，累计读取量会随轮数近似二次增长。MiniMax Code 按需加载工具说明，并在两次上下文压缩之间保持请求前缀不变。工具有变化时，把通知追加到末尾，便于复用前缀缓存。"
+        ],
+        [
+          "把人的时间也算进去",
+          "让协调模型汇总各个执行会话的进度，可以减少人在多个窗口之间切换的次数。第 4 节把阅读、输入和恢复上下文的负担分开估算。作者用模拟用户和 45 组速率假设检验结论，实际能节省多少工时，还需要真人计时。"
+        ],
+        [
+          "技能要用多少次才划算",
+          "把常用流程写成技能需要开发和维护。即使某次任务用不到它，常驻的说明仍会占据上下文。表 11 的离线测算显示，按需加载让每个 MCP 工具常驻的内容从约 285 个 token 降至 12 个。每项技能实际复用了多少次、每次省下多少工作，论文尚未直接测量。"
+        ],
+        [
+          "迁移到工程仿真时怎么验证",
+          "可以选一组有参考解的算例，固定模型、求解器、网格要求和误差容限，分别试验按需加载工具、压缩日志和复用脚本。同时记录合格算例数、全部重试的 token、求解器耗时及人工返工时间。先检查结果质量，再计算每个合格算例的总投入。"
+        ]
+      ]
+    }
+  },
+  {
     "id": "react",
     "area": "general",
     "type": "方法",

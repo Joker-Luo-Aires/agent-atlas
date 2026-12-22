@@ -12,8 +12,10 @@ import xml.etree.ElementTree as ET
 
 DATA = Path(__file__).resolve().parents[1] / "docs" / "data"
 TODAY = datetime.now(timezone.utc).date()
-SINCE = TODAY - timedelta(days=9)
 RETAIN = 30
+ARXIV_SINCE = TODAY - timedelta(days=RETAIN-1)
+CROSSREF_DAYS = 10
+ARXIV_PAGE = 200
 USER_AGENT = "AgentAtlas/1.0 (+https://github.com/Joker-Luo-Aires/agent-atlas)"
 TOPICS = {
     "sim": r"\b(cad|cae|cfd|fea|fem|openfoam|abaqus|ansys|comsol|fenics|solidworks|freecad|cadquery)\b|finite.element|computational fluid|computer.aided design|engineering simulation|mesh generation|parametric model|scientific computing|numerical simulat|airflow simulat|turbulence model|mechanical engineering|mechanical assembl",
@@ -24,11 +26,21 @@ TOPICS = {
     "general": r"\b(?:tool[s -]|planning|reasoning|reflection|memory|workflow|skills?|reliability|benchmark\w*|survey|evaluation|self.evol\w+|collaboration|verification|agentic search|long.horizon)\b",
 }
 AI = r"\b(?:agentic|agents?|llms?|[a-z]+agent(?:s|bench)?|language models?|ai scientist|agentbench)\b"
-BLOCK = r"\b(?:cancer|pharma\w*|medical|clinic\w*|healthcare|patients?|stock market|portfolio|trading|intrusion|jailbreak|malware|vulnerabilit\w*|protein|genomic|drug|attack\w*|crypto\w*|biomed\w*|pathogen\w*|oncology|traffic agents?|mechanism design|games?)\b|check field detection|coronary artery|social media|short answer|financial|ijcai|survey results|network for llm|edge digital twin|scientific workflow (scheduling|e)|security evaluation|permission.flow|guardrail"
+BLOCK = r"\b(?:cancer|pharma\w*|medical|medication|clinic\w*|healthcare|patients?|stock market|portfolio|trading|intrusion|jailbreak\w*|malware|vulnerabilit\w*|protein|genomic|drug|attack\w*|crypto\w*|biomed\w*|pathogen\w*|oncology|traffic agents?|mechanism design|games?)\b|check field detection|coronary artery|social media|short answer|financial|ijcai|survey results|network for llm|edge digital twin|scientific workflow (scheduling|e)|security evaluation|permission.flow|guardrail"
+# Match a system term and an agent term independently. Technical reports may
+# describe the harness in the abstract rather than in the title.
+SYSTEM_QUERY = (
+    '(ti:harness OR ti:harnesses OR ti:"agent efficiency" OR ti:"context engineering" '
+    'OR ti:"token efficiency" OR ti:"efficient agents" OR ti:"efficient agent" OR ti:"token cost" '
+    'OR abs:"agent harness" OR abs:"agent harnesses" OR abs:"coding harnesses" OR abs:"harness engineering") '
+    'AND (ti:agent OR ti:agents OR ti:agentic OR abs:"AI agent" OR abs:"AI agents" '
+    'OR abs:"LLM agent" OR abs:"LLM agents" OR abs:"coding agents" OR abs:"agent harness" OR abs:"agent harnesses")'
+)
 QUERIES = [
     '(ti:agent OR ti:agents OR ti:agentic OR ti:LLM OR ti:"language models") AND (ti:CAD OR ti:CFD OR ti:CAE OR ti:OpenFOAM OR ti:mechanical OR ti:"finite element" OR ti:"engineering design" OR ti:"inverse design" OR ti:"topology optimization" OR ti:aerodynamic OR ti:"scientific computing" OR ti:manufacturing OR ti:"digital twin" OR ti:"industrial" OR ti:"power systems" OR ti:"time series" OR ti:"fault diagnosis")',
     '(ti:"scientific discovery" OR ti:"research agents" OR ti:"AI scientist" OR ti:"research agent" OR ti:"scientific research" OR ti:"scientific software" OR ti:"autonomous laboratory" OR ti:"agentic science" OR ti:"experimental design") AND (ti:agent OR ti:agents OR ti:agentic OR ti:autonomous OR ti:"AI scientist")',
     '(ti:"LLM agents" OR ti:"language agents" OR ti:"AI agents" OR ti:"agentic AI") AND (ti:survey OR ti:memory OR ti:planning OR ti:"tool use" OR ti:collaboration OR ti:verification OR ti:reliability OR ti:benchmark)',
+    SYSTEM_QUERY,
 ]
 
 def clean(s):
@@ -45,22 +57,39 @@ def fetch(url):
                 raise
             time.sleep(6 * (attempt+1))
 
+def arxiv_entries(query):
+    window = f"submittedDate:[{ARXIV_SINCE:%Y%m%d}0000 TO {TODAY:%Y%m%d}2359]"
+    start = 0
+    while True:
+        params = dict(search_query=f"({query}) AND {window}", start=start, max_results=ARXIV_PAGE,
+                      sortBy="submittedDate", sortOrder="descending")
+        feed = ET.fromstring(fetch("https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params)))
+        if not feed.tag.endswith("feed") or feed.findtext("{*}entry/{*}title") == "Error":
+            raise ValueError("Bad Atom response")
+        total = int(feed.findtext("{*}totalResults"))
+        entries = feed.findall("{*}entry")
+        if int(feed.findtext("{*}startIndex")) != start or (not entries and start < total):
+            raise ValueError("Incomplete Atom page")
+        yield from entries
+        start += len(entries)
+        if start >= total:
+            return
+        time.sleep(3.5)
+
 def arxiv(query):
-    params = dict(search_query=query, max_results=75, sortBy="submittedDate", sortOrder="descending")
-    feed = ET.fromstring(fetch("https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params)))
-    if not feed.tag.endswith("feed") or feed.findtext("{*}entry/{*}title") == "Error":
-        raise ValueError("Bad Atom response")
-    for item in feed.findall("{*}entry"):
+    for item in arxiv_entries(query):
         aid = re.sub(r"v\d+$", "", item.findtext("{*}id").split("/")[-1])
         if not re.fullmatch(r"\d{4}\.\d{4,5}", aid):
             continue
+        names = (clean(a.text) for a in item.findall("{*}author/{*}name"))
         yield dict(id="ax-"+aid, arxiv=aid, title=clean(item.findtext("{*}title")),
                    abstract=" ".join((item.findtext("{*}summary") or "").split()),
                    date=item.findtext("{*}published")[:10], venue="arXiv",
-                   authors=[clean(a.text) for a in item.findall("{*}author/{*}name")])
+                   authors=[name for name in names if any(c.isalnum() for c in name)])
 
 def crossref(query, doc_type="journal-article", issns=()):
-    filters = [f"from-pub-date:{SINCE}",f"until-pub-date:{TODAY}","type:"+doc_type]
+    since = TODAY - timedelta(days=CROSSREF_DAYS-1)
+    filters = [f"from-pub-date:{since}",f"until-pub-date:{TODAY}","type:"+doc_type]
     filters.extend("issn:"+value for value in issns)
     params = {"query.title": query, "filter":",".join(filters),
               "rows":70, "select":"title,author,DOI,published,published-online,container-title,ISSN,abstract"}
@@ -91,17 +120,53 @@ def proceedings(query):
     # Proceedings can include workshops and special tracks. Confirm individually before ranking.
     yield from crossref(query,doc_type="proceedings-article")
 
-def classify(title):
+AGENT = r"\b(?:agents?|agentic)\b"
+HARNESS = r"\bharness(?:es)?\b"
+EFFICIENCY = r"\b(?:agent(?:ic|s)? efficiency|efficient agents?|token[- ](?:efficien(?:t|cy)|costs?)|context engineering)\b"
+AGENT_SYSTEM = r"\b(?:agent(?:ic)?|coding)[- ]harness(?:es)?\b|\bharness engineering\b"
+SPECIALIZED = (r"\b(?:embodied|video|gui|web|mobile|recommender|embodiment|robots?|robotics?|navigation|"
+               r"vision|visual|image|3d|audiovisual|humanoid|segmentation|wire|wiring)\b")
+
+def system_match(title, abstract):
+    """Rank explicit system studies ahead of incidental abstract matches."""
+    if re.search(SPECIALIZED, title):
+        return 0
+    harness = re.search(HARNESS, title)
+    efficiency = re.search(EFFICIENCY, title)
+    if re.search(AGENT, title) and (harness or efficiency):
+        return 3 if (harness and efficiency) or "harness engineering" in title else 2
+    # A passing mention of a harness in the abstract is not sufficient.
+    text = abstract.lower()
+    if not re.search(AGENT_SYSTEM, text) or not re.search(AGENT, title+" "+text):
+        return 0
+    if harness or efficiency:
+        return 1
+    focus = re.search(r"\b(?:context|cache|caching|tokens?|efficiency|technical report)\b", title)
+    metric = re.search(r"\b(?:token usage|tokens? per task|fewer tokens|context management|prefix cach\w*)\b", text)
+    if (focus or re.search(r"\bcoding harnesses\b", text)) and (metric or re.search(EFFICIENCY, text)):
+        return 1
+    return 0
+
+def match_topic(title, abstract):
     s = title.lower()
-    if re.search(BLOCK, s) or not re.search(AI,s):
-        return
-    for area,pattern in TOPICS.items():
-        if re.search(pattern,s):
-            if area=="general" and not re.search(r"language agents?|llm[- ]agents?|ai agents?|agentic ai|agents?.*tool use",s):
-                continue
-            if area=="general" and re.search(r"embodied|video|gui |web |coding|mobile|recommender|embodiment|robotic",s):
-                continue
-            return area
+    if re.search(BLOCK, s):
+        return None, 0
+    ai = re.search(AI,s)
+    if ai:
+        for area,pattern in TOPICS.items():
+            if area!="general" and re.search(pattern,s):
+                return area, 0
+    score = system_match(s, abstract)
+    if score:
+        return "general", score
+    if (ai and re.search(TOPICS["general"],s)
+            and re.search(r"language agents?|llm[- ]agents?|ai agents?|agentic ai|agents?.*tool use",s)
+            and not re.search(r"embodied|video|gui |web |coding|mobile|recommender|embodiment|robotic",s)):
+        return "general", 0
+    return None, 0
+
+def classify(title, abstract=""):
+    return match_topic(title, abstract)[0]
 
 def keys(p):
     normalize=lambda t: re.sub(r"[\W_]+","",unicodedata.normalize("NFKC",t).casefold())
@@ -128,19 +193,24 @@ def combine(library, old, batch, today=TODAY):
         seen.update(keys(p))
     results=[]
     cutoff=(today-timedelta(days=RETAIN-1)).isoformat()
-    limits={"design":6, "sim":8, "industry":6, "other":5, "science":5, "general":6}
+    limits={"design":6, "sim":8, "industry":6, "other":5, "science":5, "general":6, "systems":3}
     counts={}
     fresh={p.get("id"):p["abstract"] for p in batch if p.get("id") and p.get("abstract")}
-    for p in sorted(old+batch,key=lambda p:(p["date"],"doi" in p),reverse=True):
+    candidates=[]
+    for p in old+batch:
         if not (cutoff<=p["date"]<=today.isoformat()) or not p["authors"] or not p["title"]:
             continue
-        if not p.get("area") and p["date"]<(today-timedelta(days=9)).isoformat():
+        area,score=match_topic(p["title"],p.get("abstract") or fresh.get(p.get("id"),""))
+        if area:
+            candidates.append((p,area,score))
+    # Keep a separate allowance for harness studies so they cannot crowd out
+    # the existing general-agent queue. Stable ties preserve prior translations.
+    for p,area,score in sorted(candidates,key=lambda x:(x[0]["date"],"doi" in x[0],x[2]),reverse=True):
+        if seen & keys(p):
             continue
-        area=classify(p["title"])
-        if not area or seen & keys(p):
-            continue
-        day=(p["date"],area)
-        if counts.get(day,0)>=limits[area]:
+        group="systems" if score else area
+        day=(p["date"],group)
+        if counts.get(day,0)>=limits[group]:
             continue
         counts[day]=counts.get(day,0)+1
         seen.update(keys(p))

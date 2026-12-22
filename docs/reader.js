@@ -37,7 +37,7 @@ function readerHeader(p,expanded){
  </div></header>`;
 }
 function readerGuide(p){
- if(!p.level)return `<p class="blurb">雷达候选 · 按题名匹配到「${areas[p.area][0]}」，尚未核实研究内容与发表版本。</p>`;
+ if(!p.level)return `<p class="blurb">雷达候选 · 自动归入「${areas[p.area][0]}」，尚未核实研究内容与发表版本。</p>`;
  const a=articles[p.id];
  if(!a)return `<p class="blurb">${esc(p.summary)}</p>`;
  const survey=p.type==='综述';

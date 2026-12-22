@@ -1605,6 +1605,14 @@
       "pages": 24
     }
   ],
+  "minimax-code": [
+    {
+      "url": "https://arxiv.org/pdf/2612.13801",
+      "kind": "arxiv",
+      "mode": "js",
+      "pages": 53
+    }
+  ],
   "mlagent": [
     {
       "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/huang24y/huang24y.pdf",
