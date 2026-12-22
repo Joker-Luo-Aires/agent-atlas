@@ -50,6 +50,7 @@ const bilingualReader=(()=>{
   const names=(s.p.authors||[]).map(normalize).filter(name=>name.length>4);
   let visible=false,dead=false,availability,loading=false,engine,controller,engineKind;
   let current=0,busy=false,frame,focused,highlightTimer,low=1,high=1;
+  let pointer,hoverFrame;
   let rightTop=0,sourceTop=-1,direction=1;
   let size=Number(read('translation-size',17))||17,follow=read('translation-follow')!=='no';
   function settings(){
@@ -196,14 +197,26 @@ const bilingualReader=(()=>{
    else if(failed){
     status(failed+' 段未完成，已保留英文');
     info.insertAdjacentHTML('beforeend','<button type="button" data-dual="retry">重试</button>');
-   }else status('本机机器翻译 · 点击段落核对原文');
+   }else{
+    const review=tasks.filter(b=>b.review).length;
+    status('本机机器翻译 · '+(review?review+' 段数字需核对':'点击段落核对原文'));
+   }
   }
   function paint(item,i){
    const b=item.blocks[i],node=sheets[item.page-1].children[i];
-   node.textContent=b.zh||b.source||b.text;
+   const ink=document.createElement('span');
+   ink.textContent=b.zh||b.source||b.text;
+   node.replaceChildren(ink);
    node.lang=b.zh&&b.kind!=='literal'?'zh-CN':'en';
    node.className='dual-block '+b.kind+(b.zh?'':b.failed?' failed':' pending');
-   node.title=b.failed?'此段未译，显示英文原文':b.source?'跨页句子已合并，点击定位原文':'定位原文';
+   if(node===focused)node.classList.add('active');
+   if(b.zh&&b.review){
+    const tip=document.createElement('small');
+    tip.className='dual-review';tip.textContent='小数或百分比可能有误，点击核对';
+    node.append(tip);
+   }
+   if(b.failed)node.title='此段未译，显示英文原文';
+   else node.removeAttribute('title');
   }
   // Equations and numeric tables can lose subscript, fraction and column
   // alignment when extracted. Reuse only the visible, already rendered page.
@@ -234,6 +247,7 @@ const bilingualReader=(()=>{
   }
   function figures(page){
    if(mounted.has(page)&&pages.get(page)?.blocks.some(b=>b.figure))preserve(()=>drawFigures(page));
+   scheduleHover();
   }
   function display(item){
    const {page,blocks}=item,section=sheets[page-1];
@@ -287,13 +301,12 @@ const bilingualReader=(()=>{
       const translated=[];
       for(const part of localTranslation.chunks(b.source||b.text)){
        if(!valid()||item.page!==current&&nextJob()?.item!==item)break;
-       const text=part.raw||await engine.translate(part.source,{signal:ctrl.signal});
-       if(!text?.trim())throw Error('empty');
-       translated.push(part.raw||localTranslation.terminology(part.source,text.trim()));
+       translated.push(part.raw||await localTranslation.translate(engine,part.source,ctrl.signal));
       }
       if(!valid()||nextJob()?.item!==item)continue;
       b.zh=translated.join(' ').replace(/\s+([，。；？！、,.;:])/g,'$1').replace(/。 (?=\[[\d, –—-]+\]。)/g,' ')
        .replace(/([。！？])\s+(?=[\u3400-\u9fff])/g,'$1');
+      b.review=localTranslation.numbersDiffer(b.source||b.text,b.zh);
       b.engine=engineKind;
      }catch{
       if(!valid())continue;
@@ -305,6 +318,7 @@ const bilingualReader=(()=>{
    }finally{busy=false}
   }
   function clearMark(){
+   if(!focused)return;
    clearTimeout(highlightTimer);highlightTimer=null;
    s.stage.querySelectorAll('.dual-mark').forEach(n=>n.remove());
    s.stage.querySelectorAll('.dual-hit').forEach(n=>n.classList.remove('dual-hit'));
@@ -313,8 +327,13 @@ const bilingualReader=(()=>{
   function mark(page,index,jump=false){
    const b=pages.get(page)?.blocks[index],box=s.sheets?.[page-1];
    if(!b||!box||!mounted.has(page))return;
+   const node=sheets[page-1].children[index];
+   if(!node)return;
+   if(jump&&window.innerWidth<=850)original();
+   if(!jump&&focused===node&&box.querySelector('.dual-hit,.dual-mark'))return;
    clearMark();
-   focused=sheets[page-1].children[index];
+   focused=node;
+   focused.classList.add('active');
    const article=box.querySelector('.pdf-text');
    const para=article?.children[index];
    if(para)para.classList.add('dual-hit');
@@ -329,14 +348,50 @@ const bilingualReader=(()=>{
     box.append(layer);
    }
    if(jump){
-    if(window.innerWidth<=850)original();
     const y=para?para.getBoundingClientRect().top-box.getBoundingClientRect().top:b.rects[0].y*box.offsetHeight;
     const x=b.rects[0].x*box.offsetWidth;
     const limit=box.offsetHeight-Math.min(s.stage.clientHeight*.4,box.offsetHeight*.5)-2;
     moveSource(box.offsetTop+Math.max(0,Math.min(y-s.stage.clientHeight*.25,limit)));
     if(!article&&box.offsetWidth>s.stage.clientWidth)s.stage.scrollLeft=Math.max(0,x-32);
-    highlightTimer=setTimeout(clearMark,2600);
+    if(!pointer)highlightTimer=setTimeout(clearMark,2600);
    }
+  }
+
+  // Hit-test the same PDF line rectangles for hover and click. Text mode
+  // preserves the parsed paragraph order, including nested search matches.
+  function sourceIndex(box,target,x,y){
+   const para=target.closest('.pdf-text p');
+   if(para)return Array.from(para.parentNode.children).indexOf(para);
+   if(box.querySelector('.pdf-text'))return -1;
+   const item=pages.get(Number(box.dataset.page));
+   if(!item)return -1;
+   const {left,top,width,height}=box.getBoundingClientRect();
+   x=(x-left)/width;y=(y-top)/height;
+   return item.blocks.findIndex(b=>b.rects.some(r=>r.x<=x&&x<=r.x+r.w&&r.y-r.h*.09<=y&&y<=r.y+r.h*1.09));
+  }
+  function scheduleHover(){
+   if(!pointer||hoverFrame||!visible||dead)return;
+   hoverFrame=requestAnimationFrame(()=>{
+    hoverFrame=0;
+    if(!pointer||dead||!visible)return;
+    const {x,y}=pointer,target=document.elementFromPoint(x,y);
+    const block=target?.closest('.dual-sheet [data-block]');
+    const box=target?.closest('.pdf-sheet');
+    const page=block?pageFor(block):Number(box?.dataset.page);
+    if(!mounted.has(page))return clearMark();
+    const i=block?Number(block.dataset.block):sourceIndex(box,target,x,y);
+    if(i<0)return clearMark();
+    mark(page,i);
+   });
+  }
+  function hover(e){
+   if(!visible||e.pointerType==='touch'||e.buttons)return;
+   pointer={x:e.clientX,y:e.clientY};
+   scheduleHover();
+  }
+  function unhover(){
+   pointer=null;
+   if(!highlightTimer)clearMark();
   }
 
   // Both columns use native scrolling. Retain a measured space for each
@@ -382,6 +437,7 @@ const bilingualReader=(()=>{
    change();
    const target=node.isConnected?node.offsetTop+delta:sheet.offsetTop+adjust;
    if(Math.abs(target-top)>.5)moveRight(target);
+   scheduleHover();
   }
   function scheduleWindow(){
    if(!frame&&visible&&!dead)frame=requestAnimationFrame(()=>{
@@ -423,6 +479,7 @@ const bilingualReader=(()=>{
    for(const n of sources.keys())if(n<first-3||n>last+3)sources.delete(n);
    if(current>=first&&current<=last)ensure(current);
    for(let n=first;n<=last;n++)ensure(n);
+   scheduleHover();
    work();
   }
   function setCurrent(page){
@@ -473,6 +530,7 @@ const bilingualReader=(()=>{
   scroll.onscroll=onScroll;
   function update(anchor,force=false){
    if(!visible||!s.doc||!anchor||dead||!sheets.length)return;
+   scheduleHover();
    const top=s.stage.scrollTop;
    if(!force&&Math.abs(top-sourceTop)<.5)return;
    sourceTop=top;
@@ -483,6 +541,7 @@ const bilingualReader=(()=>{
   }
   function visibility(show){
    visible=show;
+   if(!show){pointer=null;clearMark()}
    if(dead||!show||!s.sheets)return;
    invisibleControls(false);
    if(!sheets.length)initSheets();
@@ -522,11 +581,10 @@ const bilingualReader=(()=>{
     refresh();work();
    }
   };
-  content.onmouseover=e=>{
-   const block=e.target.closest('[data-block]');
-   if(block&&block!==focused)mark(pageFor(block),+block.dataset.block);
-  };
-  content.onmouseleave=()=>{if(!highlightTimer)clearMark()};
+  for(const pane of [s.stage,content]){
+   pane.onpointerover=pane.onpointermove=hover;
+   pane.onpointerleave=pane.onpointercancel=unhover;
+  }
   content.onkeydown=e=>{
    if((e.key==='Enter'||e.key===' ')&&e.target.hasAttribute('data-block')){
     e.preventDefault();mark(pageFor(e.target),+e.target.dataset.block,true);
@@ -536,28 +594,26 @@ const bilingualReader=(()=>{
    const box=e.target.closest('.pdf-sheet');
    if(!visible||!box||window.getSelection()?.toString())return;
    const page=Number(box.dataset.page);
-   const bounds=box.getBoundingClientRect(),x=(e.clientX-bounds.left)/bounds.width,y=(e.clientY-bounds.top)/bounds.height;
-   const para=e.target.closest('.pdf-text p');
    if(!mounted.has(page)){
     jump(page);
     await ensure(page);
    }
    const item=pages.get(page);
    if(!item||!mounted.has(page)||dead)return;
-   const i=para?Array.from(para.parentNode.children).indexOf(para):
-    item.blocks.findIndex(b=>b.rects.some(r=>r.x<=x&&x<=r.x+r.w&&r.y<=y&&y<=r.y+r.h));
+   const i=sourceIndex(box,e.target,e.clientX,e.clientY);
    if(i<0||!sheets[page-1].children[i])return;
    setCurrent(page);
    mark(page,i);
-   focused.classList.add('active');
    moveRight(focused.offsetTop-Math.max(0,(scroll.clientHeight-focused.offsetHeight)/2));
    scheduleWindow();
-   highlightTimer=setTimeout(clearMark,2600);
+   if(!pointer)highlightTimer=setTimeout(clearMark,2600);
   };
   settings();invisibleControls(true);label('本地翻译');
   status('等待 PDF 载入…');hideNotice();
   return {update,visibility,unreadable,figures,destroy(){
    dead=true;cancelAnimationFrame(frame);clearMark();controller?.abort();pages.clear();sources.clear();
+   cancelAnimationFrame(hoverFrame);
+   for(const pane of [s.stage,content])pane.onpointermove=pane.onpointerover=pane.onpointerleave=pane.onpointercancel=null;
    root.onclick=null;s.stage.onclick=null;scroll.onscroll=null;
   }};
  }

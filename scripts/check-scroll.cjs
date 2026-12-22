@@ -16,10 +16,11 @@ async function check(){
   // Deterministic text reflow without a browser model download.
   await tab.addInitScript(()=>Object.defineProperty(window,'Translator',{value:{
    availability:async()=>'available',
-   create:async()=>({translate:async text=>text.replaceAll('Sample text for scrolling.','用于滚动测试的示例文本。')})
+   create:async()=>({translate:async text=>text.replaceAll('Sample text for scrolling.','用于滚动测试的示例文本。')
+    .replace('Cost decreased by 2.45%.','成本下降了 2.54%。')})
   }}));
   await tab.setContent(Array.from({length:39},(_,i)=>
-   `<section style="break-before:page"><h1>Page ${i+1}</h1><p>${'Sample text for scrolling. '.repeat(80)}</p></section>`).join(''));
+   `<section style="break-before:page"><h1>Page ${i+1}</h1><p>${'Sample text for scrolling. '.repeat(80)}</p>${i===3?'<p>Cost decreased by 2.45%.</p>':''}</section>`).join(''));
   const pdf=await tab.pdf({format:'Letter'});
   await tab.route('**/*',route=>{
    const url=new URL(route.request().url());
@@ -63,12 +64,38 @@ async function check(){
    document.querySelector('#dual-info').textContent.includes('本机机器翻译'),n);
   await translated(3);
   const para=right.locator('[data-dual-page="3"] .dual-block').filter({hasText:'滚动测试'}).first();
-  await para.hover();
-  const style=await para.evaluate(el=>{
+  const blank=()=>tab.locator('#dual-info').hover();
+  const idle=async()=>{
+   await blank();
+   await tab.waitForFunction(()=>!document.querySelector('.dual-mark,.dual-block.active,.dual-hit'));
+  };
+  const paired=async(text=false)=>{
+   await tab.waitForFunction(text=>document.querySelectorAll('.dual-block.active').length===1&&
+    document.querySelectorAll(text?'.pdf-text .dual-hit':'.dual-mark').length===1,text);
+   assert.equal(await right.locator('.dual-block.active>span').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(220, 238, 255)');
+  };
+  await idle();
+  const style=()=>para.evaluate(el=>{
    const s=getComputedStyle(el);
    return [s.backgroundColor,s.borderWidth,s.outlineStyle,s.boxShadow];
   });
-  assert.deepEqual(style,['rgba(0, 0, 0, 0)','0px','none','none']);
+  assert.deepEqual(await style(),['rgba(0, 0, 0, 0)','0px','none','none']);
+  await para.hover();
+  await paired();
+  const hit=await tab.locator('.dual-mark i').evaluateAll(rects=>{
+   const area=document.querySelector('#pdf-stage').getBoundingClientRect();
+   const r=rects.map(e=>e.getBoundingClientRect()).find(r=>r.top>area.top&&r.bottom<area.bottom);
+   return {x:r.left+r.width/2,y:r.top+r.height/2};
+  });
+  await idle();
+  const tops=()=>tab.evaluate(()=>['#dual-scroll','#pdf-stage'].map(q=>document.querySelector(q).scrollTop));
+  const initial=await tops();
+  await tab.mouse.move(hit.x,hit.y);
+  await paired();
+  assert(await para.evaluate(el=>el.classList.contains('active')));
+  assert.deepEqual(await tops(),initial,'Hover must not scroll either column');
+  await idle();
+  assert.equal((await style())[0],'rgba(0, 0, 0, 0)');
   const wheelTo=async n=>{
    await right.hover();
    const dy=await right.evaluate((el,n)=>el.querySelector('[data-dual-page="'+n+'"]').offsetTop-el.scrollTop,n);
@@ -77,6 +104,9 @@ async function check(){
   };
   await wheelTo(4);
   await at(4);
+  assert.equal(await right.locator('[data-dual-page="4"] .dual-review').count(),1);
+  assert.match(await tab.innerText('#dual-info'),/数字需核对/);
+  assert.equal(await right.locator('[data-dual-page="3"] .dual-review').count(),0);
   await wheelTo(3);
   await at(3);
   const toggle=tab.locator('[data-dual=sync]');
@@ -94,6 +124,15 @@ async function check(){
   await at(3);
   await click('text');
   await tab.waitForSelector('.pdf-sheet[data-page="3"] .pdf-text');
+  const original=tab.locator('.pdf-sheet[data-page="3"] .pdf-text p').filter({hasText:'Sample text'}).first();
+  await original.hover();
+  await paired(true);
+  assert.equal(await original.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 237, 167)');
+  await idle();
+  await para.hover();
+  await paired(true);
+  assert(await original.evaluate(el=>el.classList.contains('dual-hit')));
+  await idle();
   await stage.evaluate(el=>el.scrollTop=el.children[3].offsetTop);
   await at(4);
   await click('text');
@@ -105,7 +144,7 @@ async function check(){
   await click('exit');
   assert.equal(await tab.locator('#pdf-reader canvas').count(),0);
   assert.deepEqual(errors,[]);
-  console.log('Continuous PDF, text and translation scrolling, sync, page jumps, zoom, resume and cleanup passed.');
+  console.log('Two-way PDF and text highlights, numeric warnings, scrolling, sync, page jumps, zoom, resume and cleanup passed.');
  }finally{await browser.close()}
 }
 check().catch(error=>{console.error(error);process.exitCode=1});

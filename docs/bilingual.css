@@ -45,10 +45,17 @@
 .dual-block.literal canvas{display:block;max-width:100%;height:auto;margin:4px auto;background:white}
 .dual-block.pending,.dual-block.failed{font-family:Georgia,serif;color:var(--muted);line-height:1.67}
 .dual-block.failed:before{content:"未译 · ";color:var(--blue);font:13px system-ui}
-.dual-block:focus-visible,.dual-block.active{outline:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--blue)}
-.pdf-text .dual-hit{background:var(--tint);outline:1px solid var(--focus)}
+.dual-review{display:block;color:var(--blue);font-size:13px}
+.dual-block:focus-visible{outline:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--blue)}
+.dual-block.active{--highlight:#dceeff}
+.dual-block.active>span{background-color:var(--highlight);padding-block:2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dual-block.active.literal{background-color:var(--highlight);background-clip:content-box}
+.dual-block.active.literal canvas{opacity:.8}
+.pdf-text .dual-hit{background-color:#ffeda7}
+[data-theme=dark] .dual-block.active{--highlight:#21476a}
+[data-theme=dark] .pdf-text .dual-hit{background-color:#594916}
 .dual-mark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.dual-mark i{position:absolute;display:block;background:#fbcb3659;box-shadow:0 0 0 1px #eab82733;border-radius:2px}
+.dual-mark i{position:absolute;display:block;background:#ffce3661;border-radius:2px}
 .dual-foot{font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-block:5px max(5px,env(safe-area-inset-bottom))}
 .dual-foot>div{gap:6px}
 .dual-foot button{color:var(--body)}

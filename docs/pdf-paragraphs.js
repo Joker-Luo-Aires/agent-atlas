@@ -89,6 +89,7 @@ const pdfParagraphs=(()=>{
       /^(?:\d+,\s*otherwise[.,]?|[A-Z]{1,2})$/.test(text)||
       /^(https?:|arXiv:|[\w.-]+@)/i.test(text))return 'literal';
   if(text.length<130&&(h>typical*1.14||/^(?:abstract|references|acknowledg[e]?ments?|introduction|conclusion[s]?|related work)$/i.test(text)||
+    /^\d{1,2}(?:\.\d{1,2})+\.?\s+[A-Z][^.!?;]*[a-zA-Z)]$/.test(text)&&text.length<96||
     text.length<48&&/^(?:\d+(?:\.\d+)*\.?|[IVX]+\.)\s+[A-Z][^.!?,:-]+$/.test(text)))return 'heading';
   return 'body';
  }
@@ -103,9 +104,12 @@ const pdfParagraphs=(()=>{
     const {x,end,y,h,text}=l;
     if((y<height*.13||y>height*.9)&&/^\d{1,4}$/.test(text))continue;
     if((page>1&&y<height*.079&&h<=typical*1.01)||(y<height*.11&&/\s\d{1,3}$/.test(text)&&h<=typical))continue;
-    const kind=kindOf(l,typical);
+    // A reference can wrap onto its own line. Keep it with the sentence,
+    // and do not break after an author's "et al." or a figure abbreviation.
+    const citation=block?.kind==='body'&&/^\[[\d, –—-]+\][.,;]?$/.test(text)&&!/[.!?]$/.test(prev.text);
+    const kind=citation?'body':kindOf(l,typical);
     const rect={x:x/width,y:(y-h*.86)/height,w:(end-x)/width,h:h*1.12/height};
-    const stop=prev&&/[.?!:]["”)\]]?$/.test(prev.text);
+    const stop=prev&&/[.?!:]["”)\]]?$/.test(prev.text)&&!/\b(?:et al|e\.g|i\.e|figs?|eqs?|ref|sec|vs)\.$/i.test(prev.text);
     const title=page===1&&kind==='heading'&&y<height*.2&&h>typical*1.14;
     const join=prev&&y-prev.y<Math.max(prev.h,h)*(title?2.1:1.77)&&
      (block.kind===kind||block.kind==='caption'&&kind==='body'&&!stop)&&

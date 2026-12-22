@@ -66,6 +66,14 @@ function check(){
   assert.equal(prose.length,1);
   assert.equal(prose[0].kind,'body');
   assert(prose[0].text.includes('optimization algorithms, such as'));
+  const section=paragraph('2.1 Generative models for aerodynamic shape design',
+    'Generative models are used to generate airfoils','[26].','Joachim et al.',
+    'combined a VAE with gated recurrent units (GRUs).');
+  assert.equal(section.length,3);
+  assert.equal(section[0].kind,'heading');
+  assert.equal(section[1].text,'Generative models are used to generate airfoils [26].');
+  assert.equal(section[2].text,'Joachim et al. combined a VAE with gated recurrent units (GRUs).');
+  assert.equal(section[2].rects.length,2);
   for(const line of ['Algorithm 1: Selection.','Table II. Validation.','Figure 1. Results.','Fig. S2: Flow.']){
     const [caption,body]=paragraph(line,'The following paragraph summarizes the results.');
     assert.equal(caption.kind,'caption');
@@ -92,6 +100,26 @@ function check(){
   assert.equal(localTranslation.heading('ABSTRACT'),'摘要');
   assert.equal(localTranslation.heading('3.1 Related Work'),'3.1 相关工作');
   assert.equal(localTranslation.heading('An abstract model'),'');
+  assert.equal(localTranslation.heading('2.1 Generative models for aerodynamic shape design'),'2.1 用于气动外形设计的生成模型');
+  assert.equal(localTranslation.heading('2.2 LLMs and agentic AI in engineering design'),'2.2 工程设计中的大语言模型与智能体 AI');
+  assert.equal(localTranslation.heading('2.2 Some methods in engineering design'),'');
+  const terms=localTranslation.protect('Wang et al. used Airfoil-GAN with gated recurrent units (GRUs) for airfoil design.');
+  assert.equal(terms.restore(terms.input),'Wang 等人 used Airfoil-GAN with 门控循环单元（GRUs） for 翼型 design.');
+  assert.equal(terms.restore(terms.input.replace('XQ1','')),undefined);
+  assert.equal(terms.restore(terms.input+' XQ1'),undefined);
+  assert.equal(terms.restore(terms.input+' XQ99'),undefined);
+  assert.equal(localTranslation.protect('This is a legal LLM degree.'),undefined);
+  assert.equal(localTranslation.protect('An existing XQ1 and an LLM.'),undefined);
+  const names=localTranslation.protect('DiffAirfoil, Airfoil-DDPM and MechRAG');
+  assert.equal(names.restore(names.input),'DiffAirfoil, Airfoil-DDPM and MechRAG');
+  const cite=localTranslation.chunks('Report pressure [27] and temperature field prediction [29].');
+  assert.equal(cite[0].source,'Report pressure [27] and temperature field prediction');
+  assert.equal(cite[1].raw,'[29]。');
+  assert(!localTranslation.numbersDiffer('0.91 and 1.61% [30]','1.61 ％ 和 0.91 [30]'));
+  assert(localTranslation.numbersDiffer('0.91 and 1.61%','0.91 和 1.16%'));
+  assert(localTranslation.numbersDiffer('−0.91','0.91'));
+  assert(localTranslation.numbersDiffer('8% and 8%','8%'));
+  assert(!localTranslation.numbersDiffer('A VAE and an LLM.','变分自编码器与大语言模型。'));
   assert.equal(localTranslation.terminology('An agent','一个代理人'),'一个智能体');
   assert.equal(localTranslation.terminology('Surrogate models and genetic algorithms','代孕模型和基因算法'),'代理模型和遗传算法');
   assert.equal(localTranslation.terminology('A turbomachinery blade','涡轮机械刀片'),'叶轮机械叶片');
