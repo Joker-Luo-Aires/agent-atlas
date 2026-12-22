@@ -4934,6 +4934,151 @@
     "pages": "1-36"
   },
   {
+    "id": "automl-workflows",
+    "area": "science",
+    "type": "综述",
+    "tags": [
+      "工作流优化",
+      "自动优化",
+      "自主科研",
+      "人机协作"
+    ],
+    "zh": "自动化机器学习如何从模型优化走向 AI 工作流自动化",
+    "summary": "用搜索空间、搜索算法和评估策略梳理 AutoML，讨论如何把提示词、工具和智能体分工纳入科研流程优化。",
+    "title": "Automated Machine Learning: From Model-Centric Optimization to AI Workflow Automation",
+    "authors": [
+      "Zhenqian Shen",
+      "Yongqi Zhang",
+      "Lanning Wei",
+      "Huan Zhao",
+      "Quanming Yao"
+    ],
+    "date": "2026-12-17",
+    "venue": "ACM Computing Surveys",
+    "doi": "10.1145/3874850",
+    "notes": [
+      "把论文的框架用到自动建模时，可以先写出允许变化的环节。例如，固定训练数据与评测集，只允许更换特征处理工具、预测模型和复核方式。这样才能区分不同流程带来的收益。",
+      "建议与 AFlow 对读。先记录搜索过程本身花费的模型调用和人工时间，再用未参与搜索的任务比较最终流程。若只统计最后一次执行成本，会低估自动优化的代价。"
+    ],
+    "basis": "ACM 期刊题录与作者摘要（Crossref）",
+    "level": 2,
+    "kind": "journal",
+    "articleNumber": "3874850"
+  },
+  {
+    "id": "fmware-performance",
+    "area": "general",
+    "type": "方法",
+    "tags": [
+      "智能体架构",
+      "成本",
+      "多智能体",
+      "工作流优化"
+    ],
+    "zh": "基础模型驱动软件的性能工程",
+    "summary": "从系统架构、通信协议、性能调优和部署四个方面，分析基础模型应用从原型走向生产时的延迟与吞吐量问题。",
+    "title": "Software Performance Engineering for Foundation Model-Powered Software",
+    "authors": [
+      "Haoxiang Zhang",
+      "Shi Chang",
+      "Arthur Leung",
+      "Kishanthan Thangarajah",
+      "Boyuan Chen",
+      "Hanan Lutfiyya",
+      "Ahmed E. Hassan"
+    ],
+    "date": "2026-12-16",
+    "venue": "ACM Transactions on Software Engineering and Methodology",
+    "doi": "10.1145/3794844",
+    "notes": [
+      "可以把一次智能体任务分成排队、模型推理、工具执行和结果汇总四段，分别记录耗时。若大部分时间花在求解器排队，压缩提示词对总耗时的影响可能很小。",
+      "与 MiniMax Code 对读时，建议给每项通过验收的任务同时记录 token 用量、端到端耗时和人工干预次数。增加并发后，还要检查最慢一批请求的延迟是否恶化。"
+    ],
+    "basis": "ACM 期刊题录与作者摘要（Crossref）",
+    "level": 2,
+    "kind": "journal",
+    "volume": "36",
+    "issue": "1",
+    "pages": "1-26"
+  },
+  {
+    "id": "code-benchmark-review",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "代码智能体",
+      "评测",
+      "代码生成",
+      "软件工程"
+    ],
+    "zh": "代码智能领域的大语言模型评测基准综述",
+    "summary": "从 142 篇论文整理出 156 个基准，覆盖 32 种编程任务，分析数据来源、任务覆盖和评价指标对结论的影响。",
+    "title": "Surveying the Benchmarking Landscape of Large Language Models in Code Intelligence",
+    "authors": [
+      "Mohammad Abdollahi",
+      "Ruixin Zhang",
+      "Nima Shiri Harzevili",
+      "Jiho Shin",
+      "Song Wang",
+      "Hadi Hemmati"
+    ],
+    "date": "2026-12-16",
+    "venue": "ACM Transactions on Software Engineering and Methodology",
+    "doi": "10.1145/3800957",
+    "notes": [
+      "挑选基准时先写清验收目标。生成一个独立函数、修复跨文件缺陷、让修改后的项目通过回归测试，需要的上下文和检查方法各不相同。可以与库内 SWE-bench 对读。",
+      "评估仿真脚本生成时，建议将语法正确、程序可运行和数值结果合格分别计分。若工具链以 C++ 或 Fortran 为主，还应单列相应语言和构建环境中的测试结果。"
+    ],
+    "basis": "ACM 期刊题录与作者摘要（Crossref）",
+    "level": 2,
+    "kind": "journal",
+    "volume": "36",
+    "issue": "1",
+    "pages": "1-57"
+  },
+  {
+    "id": "agent-security-privacy",
+    "area": "general",
+    "type": "综述",
+    "tags": [
+      "工具调用",
+      "记忆",
+      "风险评估",
+      "软件工程"
+    ],
+    "zh": "大语言模型智能体的安全与隐私风险综述",
+    "summary": "从软件工程视角追踪工具调用、记忆管理和环境交互中的风险，结合四类应用案例讨论现有防护措施的边界。",
+    "title": "Navigating the Risks: A Survey of Security and Privacy Threats in LLM-Based Agents",
+    "authors": [
+      "Yuyou Gan",
+      "Yong Yang",
+      "Zhe Ma",
+      "Ping He",
+      "Rui Zeng",
+      "Yiming Wang",
+      "Qingming Li",
+      "Chunyi Zhou",
+      "Songze Li",
+      "Ting Wang",
+      "Yunjun Gao",
+      "Yingcai Wu",
+      "Shouling Ji"
+    ],
+    "date": "2026-12-16",
+    "venue": "ACM Transactions on Software Engineering and Methodology",
+    "doi": "10.1145/3807666",
+    "notes": [
+      "以工程设计助手为例，可以先列出它能读取哪些文档、哪些内容会写入长期记忆，以及哪些工具能够更改项目文件。逐项核对授权范围和记录方式，有助于发现组件连接处的遗漏。",
+      "部署评审时，可要求系统保留关键操作的来源、审批结果和版本记录，并验证撤销权限后旧会话是否仍能执行操作。这些是依据综述提出的工程检查建议，实际效果还需在目标系统中测试。"
+    ],
+    "basis": "ACM 期刊题录与作者摘要（Crossref）",
+    "level": 2,
+    "kind": "journal",
+    "volume": "36",
+    "issue": "1",
+    "pages": "1-45"
+  },
+  {
     "id": "llm4sr",
     "area": "science",
     "type": "综述",
