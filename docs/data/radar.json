@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24T20:40+08:00",
+  "checked": "2026-12-25T20:26+08:00",
   "completed": 10,
   "total": 10,
   "sources": [
@@ -38,6 +38,233 @@
         "Muhammad Abdullah"
       ],
       "kind": "journal",
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.41450",
+      "arxiv": "2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out tasks. Overall, RSIBench provides an empirical testbed for a concrete step toward RSI: whether a model can revise its own harness under an inherited loop and generalize those gains to unseen tasks. Code and data are available on the project page: https://rsigym.org/",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Yuxuan Zhang",
+        "Haoxiang Cao",
+        "Weicheng Gu",
+        "Weichu Xie",
+        "Hao Zhang",
+        "Yiwen Xie",
+        "Zhishang Xiang",
+        "Junwen Miao",
+        "Dingjie Song",
+        "Zining Huang",
+        "Liya Zhu",
+        "Jiarong Liang",
+        "Cong Wei",
+        "Rui-Jie Zhu",
+        "Ruoxi Ning",
+        "Haohang Huang",
+        "Xuan Lu",
+        "Wenlong Deng",
+        "Jingzhe Ding",
+        "Yifu Luo",
+        "Zehao Jin",
+        "Zelin Zhao",
+        "Hao Yu",
+        "Shukai Liu",
+        "Siwei Wu",
+        "Zhiheng Lyu",
+        "Jiajun Shi",
+        "Yu Wang",
+        "Yueyang Wang",
+        "Yuxuan Wu",
+        "Jingyuan Zhang",
+        "Han Zhou",
+        "Penghui Du",
+        "Xingwei Qu",
+        "Haodong Duan",
+        "Ziyang Wu",
+        "Cheng Luo",
+        "Jun Feng",
+        "Yuyu Zhang",
+        "Mohan Zhang",
+        "Xiaoyu Shen",
+        "Yaxin Du",
+        "Chengyi Yang",
+        "Zhiling Yan",
+        "Yuwen Li",
+        "Haotian Luo",
+        "Xian Wu",
+        "Jiajun Wu",
+        "Shaoyong Li",
+        "Yipeng Zhu",
+        "Zhengkang Guo",
+        "Tuney Zheng",
+        "Jian Yang",
+        "Yuhao Wu",
+        "Chenghua Lin",
+        "Ge Zhang",
+        "Dongfu Jiang",
+        "Ping Nie",
+        "Rui Meng",
+        "Wenhu Chen",
+        "Shen Yan",
+        "Kelsey R. Allen"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.41368",
+      "arxiv": "2612.41368",
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "abstract": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate $\\to$ Analyze $\\to$ Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at $h_0$ to 79.5% (+27.1 pp across $h_1$--$h_5$, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67$\\times$ (40 $\\to$ 24) and SFT length (155.9k $\\to$ 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Yingxin Li",
+        "Mingqiao Liu",
+        "Kaiyu Jiang",
+        "Yiyang Fan",
+        "Muxi Diao",
+        "Lele Yang",
+        "Chunyang Li",
+        "Xikai Liu",
+        "Xiaohui Chen",
+        "Bin Wen",
+        "Tingting Gao"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.41332",
+      "arxiv": "2612.41332",
+      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+      "abstract": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain coherence across long-horizon workflows and satisfy professional assembly and manufacturing requirements.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Yuchi Wang",
+        "Xinyu Fang",
+        "Rongyao Fang",
+        "Tiancheng Gu",
+        "Weihao Yu",
+        "Xilin Wei",
+        "Yizhou Wang",
+        "Dayiheng Liu",
+        "Hongsheng Li",
+        "Shuai Bai"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.41219",
+      "arxiv": "2612.41219",
+      "title": "MIF-Diag: LLM-based metric-log fusion for metrics-insufficient fault diagnosis in big-data platforms",
+      "abstract": "Fault diagnosis is important for timely recovery in big-data platforms. Existing multimodal methods combine metrics and logs for fault diagnosis. However, metrics collected within a monitoring window can provide limited information for distinguishing fault types. Existing studies mainly examine the effect of removing metrics and provide limited evidence about fault diagnosis under this condition. We define such cases as metrics-insufficient faults (MIFs) and construct HadoopMIF to evaluate fault diagnosis under this condition. HadoopMIF pairs metrics and logs from the same monitoring window and records collection groups for evaluation. We propose MIF-Diag to combine diagnostic information from logs with complementary information from metrics. We extract features from both sources and use feature tokenization to convert them into a fixed-length sequence of embeddings for a pretrained large language model. We train DoRA adapters for fault detection and transfer the learned parameters to initialize fault classification. In group cross-validation on HadoopMIF, metrics alone yield a mean Cause Macro-F1 of 41.89%. Joint inputs achieve 89.72%, an improvement of 11.49 percentage points over logs alone. With fault detection decisions fixed, adapter transfer improves Cause Macro-F1 by 1.30 percentage points over direct fault classification training. After separate training on public Spark data, the fault detection model achieves 87.77% mean binary Macro-F1.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Xuewei Chen",
+        "Gou Tan",
+        "Pengfei Chen"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.40423",
+      "arxiv": "2612.40423",
+      "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+      "abstract": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide. To measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen. Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own. What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Shaocong Dong",
+        "Xiangjun Gao",
+        "Lihe Ding",
+        "Ping Yin",
+        "Dan Xu"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.40126",
+      "arxiv": "2612.40126",
+      "title": "Agentic System for Auditable Geometry Repair, Defeaturing, and Mesh Generation for Finite Element Analysis",
+      "abstract": "Geometric models created in computer-aided design (CAD) programs or reconstructed from scans often have to be repaired or simplified before they can be reused for other purposes, such as editing in CAD, rendering or printing in computer graphics, or meshing for finite element analysis. This preprocessing is often manual and time-consuming, and automating it requires understanding the geometry and choosing each operation according to the intended use of the model. We present Geo2FEA, an agentic framework, driven by a single general-purpose language model, that repairs, defeatures, and meshes CAD models, polygon meshes, and multi-file assemblies according to a natural-language request. Geo2FEA combines three distinctive characteristics: (1) No case-specific thresholds, coordinates, or face identifiers are hard-coded in the framework, (2) No geometry operation is accepted without passing deterministic validation gates, and (3) No run is delivered without a record of what was removed, preserved, and repaired. In the repair of faulty surfaces, the framework delivers watertight, edge-manifold surfaces that preserve the input object for 35 of 41 models from a published repair study. It repairs and meshes 84 of 100 models from the Thingi10K dataset that Gmsh cannot mesh without repair, and the resulting tetrahedral meshes contain no inverted elements. In targeted defeaturing and assembly, it removes the features specified in the request, namely, engraved letters from a CAD model and implant hardware from a scanned spine, and builds one cerebrospinal-fluid domain from three anatomical surfaces that touch and overlap. The meshes requested in these cases contain no inverted elements, and every element satisfies the quality requirement stated in the request. Geo2FEA is an automated and auditable preprocessing framework that delivers, with every run, the record needed to review and reproduce it.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Nicolas Useche Castillo",
+        "Mahmoud Golestanian",
+        "Hector Gomez"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.41016",
+      "arxiv": "2612.41016",
+      "title": "EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?",
+      "abstract": "Users working with deep research agents may revise their requirements as research progresses, yet most existing benchmarks evaluate single-turn tasks with fixed requirements, leaving adaptation to these changes insufficiently assessed. We introduce EvolvingResearch, a multi-turn benchmark that supports fair, turn-by-turn comparisons of deep research agents' ability to adapt to evolving user requirements across 4 scenarios motivated by real-world research needs. Building on DRACO tasks and their original rubrics, we structure task requirements and apply predefined update rules to construct 150 multi-turn research tasks spanning 543 annotated turns, covering (1) deepening, (2) requirement withdrawal, (3) direction switching, and (4) mixed scenarios. Each task pairs a predefined user-query sequence shared across agents with turn-specific criteria for evaluating each complete report along 3 dimensions: (1) continuing requirement satisfaction, (2) newly applicable requirement satisfaction, and (3) scope compliance. Experiments with 5 frontier models in a shared ReAct harness reveal incomplete and uneven adaptation. Model strengths vary across scenarios and evaluation dimensions, while scope compliance is a shared weakness, particularly in direction switching. Turn-level analyses further show that satisfaction of continuing requirements can decline as tasks change, and previously satisfied requirements may go unmet when users return to them. We make EvolvingResearch and its evaluation code available at https://github.com/zjukg/EvolvingResearch to support systematic analysis of adaptation failures that single-turn evaluation alone does not readily reveal.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Xiangjin Hu",
+        "Shaoxiong Yang",
+        "Yibo Fan",
+        "Jun Xu",
+        "Mengshu Sun",
+        "Xingyu Lu",
+        "Wen Zhang",
+        "Huajun Chen",
+        "Jun Zhou"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.40791",
+      "arxiv": "2612.40791",
+      "title": "A fully autonomous ellipsometry AI scientist capable of scientific decision-making",
+      "abstract": "One of the hardest inverse problems in experimental science arises in spectroscopic ellipsometry, where analysis relies on time-consuming nonlinear regression guided by expert experience. Here we report a fully autonomous, closed-loop AI scientist that solves this inverse problem using an experience database to optimize measurement conditions, optical models and inversion tools, guided by a four-dimensional oracle in digital-twin space. The oracle evaluates every option against ground truth, rarely available experimentally. A 186-dimensional vector derived from sample analysis retrieves analogous twins, from which a large language model (LLM) makes scientific decisions. Powered by one million twins with over 100 million oracle verdicts and a state-of-the-art LLM, the AI scientist achieved expert-level pass rates on 118 real samples without prior information, halving analysis time and outperforming less experienced human analysts. The ability to solve a forward problem can thus be transformed, through large-scale experience, into the ability to solve its inverse.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Ren Iwayama",
+        "Yuki Ikarashi",
+        "Naoki Kurokawa",
+        "James N. Hilfiker",
+        "Takuya Matsui",
+        "Hitoshi Sai",
+        "Takumi Oka",
+        "Takashi Koida",
+        "Manuela Schiek",
+        "Akihiro Baba",
+        "Sota Kikuchi",
+        "Kosei Kushida",
+        "Issei Watanabe",
+        "Shunsuke Banno",
+        "Tomoya Ohashi",
+        "Jiro Nishinaga",
+        "Jyunya Takashima",
+        "Takuji Maekawa",
+        "Hitoshi Tampo",
+        "Takayuki Nagai",
+        "Kota Hanzawa",
+        "Hidenori Hiramatsu",
+        "Hideo Hosono",
+        "Hiroyuki Fujiwara"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.40465",
+      "arxiv": "2612.40465",
+      "title": "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory",
+      "abstract": "Memory benchmarks for LLM agents test whether an assistant can remember what a user said, but rarely whether it may, and for how long. This authorization is personal and changes over time: users stop categories, delete facts and narrow consent, and time-limited memories expire. We introduce Auth2State (60 synthetic personas, 491 facts, 72 lifecycle events), which derives for every fact and day the memory state each user's evolving authorization permits, and audits the model's decisions, the memory store and later answers against it. To locate where authorization is lost, we hold the model fixed and vary the write path: explicit decisions, the same decisions replayed through a memory system's API, or the system's default ingestion. Across nine models, three findings emerge. Models follow authorizations they are given but struggle to infer and sustain them, and make divergent default choices without user-specific evidence. Correct decisions do not guarantee compliant states: replay reproduces the explicit decisions almost exactly, yet default ingestion leaves Mem0 stores 37-57 points less privacy-compliant for every model, whatever its adherence, and the gap persists when the simulated-default facts are excluded (27-63 points); privacy instructions and deletion capability narrow it, at a cost in authorized retention. Lifecycle failures cascade: expired memories escape later deletion requests while remaining readable by id. Auth2State extends memory evaluation from what agents can remember to what they are allowed to keep.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Haotian Chen"
+      ],
       "area": "general"
     },
     {
@@ -166,6 +393,20 @@
       "authors": [
         "Xiaolong Sun",
         "Liang Chen"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.40035",
+      "arxiv": "2612.40035",
+      "title": "Robust Calibration of Interactive Verification Systems for LLM Agents",
+      "abstract": "Large language model (LLM) agents often generate their responses based on external content, such as retrieved passages and tool outputs, which an attacker can poison. We study an interactive protocol in which an uncertified verifier, such as an LLM judge, interrogates the agent over several rounds to reach a conclusion about the validity of the response. We focus on the problem of calibrating the verifier's decision to ensure that the verification error stays below a target level with high probability, even when the content channel is attacked. Modelling the attack as any content channel within an $f$-divergence ball around the nominal channel, we first show via convex duality that the worst-case risk is bounded by the nominal expectation of a robustified loss. Based on this observation, we introduce robust Learn-then-Test (RLTT), a calibration procedure that uses only clean calibration data; the attack affects only test data. In experiments on GSM8K, SST-2, and ProofWriter, with LLM and symbolic verifiers, the baseline Learn-then-Test (LTT) violates its guarantee under KL attack budgets as small as $0.01$, whereas RLTT meets it whenever its design radius covers the attack.",
+      "date": "2026-12-23",
+      "venue": "arXiv",
+      "authors": [
+        "Tom Kuipers",
+        "Amirmohammad Farzaneh",
+        "Osvaldo Simeone"
       ],
       "area": "general"
     },
@@ -3441,126 +3682,6 @@
       "authors": [
         "Ye Hu",
         "Jiawei Wang"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.02484",
-      "arxiv": "2612.02484",
-      "title": "Search-Based Context Engineering for AI Agents: Optimizing Token Usage and Task Performance",
-      "abstract": "LLM-based agents rely on tools to retrieve the information needed to solve complex tasks. However, every retrieved token enlarges the context, increasing cost and energy consumption. Context engineering addresses this trade-off, yet its design space is too large to explore manually, and existing search-based approaches optimize only isolated aspects of an agent rather than its entire context. To fill this gap, we approach context engineering as a multi-objective search problem and use NSGA-II with accuracy and token usage as objectives to simultaneously optimize an agent's system prompt, its tool-call budget, and the parameters controlling how much content its tools return. We evaluate our approach with two open-weight LLMs on fact verification and question-answering benchmarks against the baseline configuration. On fact verification, NSGA-II finds configurations that reduce token usage by 8%-27% without any significant loss in accuracy. On question answering, token usage is reduced by up to 23%, and in most cases NSGA-II again finds configurations that reduce token usage without sacrificing accuracy. These results show that search-based optimization is an effective approach to design agents that are both accurate and efficient.",
-      "date": "2026-11-25",
-      "venue": "arXiv",
-      "authors": [
-        "Alina Geiger",
-        "Lukas Twist",
-        "Giusy Annunziata",
-        "Ruizhen Gu",
-        "Franz Rothlauf",
-        "Dominik Sobania"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.34147",
-      "arxiv": "2611.34147",
-      "title": "Letting Models Manage Their Own Context: Where We Stand",
-      "abstract": "Agent harnesses today manage context on the model's behalf: when the window fills, the harness triggers a compaction that summarizes the history. We study the alternative, \\emph{model-driven} context management, in which the model itself decides when and what to compact through a context API. We gave models control over their own context in \\nooa, NVIDIA's open source agent harness, and compared the two strategies on document research and machine learning engineering across context budgets from 8K to 512K tokens. Models that use the context API effectively reach higher accuracy, often with fewer input tokens, especially at tight budgets: \\textbf{GPT 6.1 nearly triples its score at a 32K budget} on OfficeQA Pro v2 (21\\%~$\\rightarrow$~56\\%), and \\textbf{Kimi gains with up to 41\\% fewer input tokens}. Models differ widely, however, in how often they use the API, how aggressively they compact, and when they start compacting, and prompt changes shift that timing. Finally, we show that \\textbf{inference engines can make model-driven edits cheaper}: by reusing the KV cache of the unchanged suffix after an edit, \\textbf{we cut prefill compute by up to 15\\% per request with no measurable change in accuracy}. Together, these results point to a new co-design frontier: models trained to manage their own context, served by inference engines that support KV cache editing.",
-      "date": "2026-11-25",
-      "venue": "arXiv",
-      "authors": [
-        "Alessio Devoto",
-        "Avinash Vem",
-        "Tara Safavi",
-        "Sanjay Kariyappa",
-        "Yu-Hsuan Tseng",
-        "Paul Furgale",
-        "Ricardo Silveira Cabral"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.34852",
-      "arxiv": "2611.34852",
-      "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-      "abstract": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia and uses sampled subgraphs to generate research queries and evidence-grounded rubrics. Each rubric corresponds to a relation in the tree, preserving the structure of the knowledge being evaluated. Agents receive only the research query. This structure allows us to measure breadth across major research directions and depth along related knowledge chains, with their geometric mean giving overall coverage. The benchmark includes 144 cases across 24 domains and 44,102 rubrics. Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage. Rubric judgments agree closely with human annotations, and agent rankings remain stable across the tested metric configurations.",
-      "date": "2026-11-25",
-      "venue": "arXiv",
-      "authors": [
-        "Han Huang",
-        "Yuchen Yan",
-        "Xingyu Wu",
-        "Yijun Li",
-        "Chao Deng",
-        "Jie Liu",
-        "Jin Ma",
-        "Yongliang Shen"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2611.34646",
-      "arxiv": "2611.34646",
-      "title": "REE: A Scientific Research Entrance Exam for AI Agents",
-      "abstract": "Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Evaluating this ability requires benchmarks that pose open-ended research problems and measure improvements over established scientific methods. We introduce REE (Research Entrance Exam), a benchmark that tests AI agents on scientific research. It consists of 100 open-ended research problems spanning five broad scientific areas and 23 domains. To ensure high quality, every problem is drawn from active research in its field and individually reviewed by domain experts. Each problem is posed as a task of iterative improvement: an agent has up to 12 hours to improve a working starter solution, and REE scores the result on a common scale against an established expert solution evaluated under comparable conditions. By this measure, two of the four frontier agents we evaluate, Claude Opus 5.5 and GPT-6.1 Sol, outperform the expert solutions on 86% and 81% of problems, across all five scientific areas. Their runs also show how they do so: both agents surpass the expert solutions within the first two hours on average, and their best solutions mostly tailor or combine established methods of the field. REE thus provides a unified framework for evaluating autonomous scientific research, capturing both improvements over established methods and the research processes behind them.",
-      "date": "2026-11-25",
-      "venue": "arXiv",
-      "authors": [
-        "Zeqi Zhou",
-        "Minghao Liu",
-        "Jiarui Liu",
-        "Qingcheng Zeng",
-        "Rui Yang",
-        "Tianyu Liu",
-        "Zetao Yang",
-        "Wenqiang Zu",
-        "Enduo Zhao",
-        "Heng-Jui Chang",
-        "Lun-Hsin Kuo",
-        "Meng-Fu Chen",
-        "Haokai Zhao",
-        "Weijia Zhang",
-        "Jen-Tse Huang",
-        "Stephen Huang",
-        "Eli Cheung",
-        "Zhijing Jin",
-        "Mona Diab",
-        "Weihao Xuan"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2611.35212",
-      "arxiv": "2611.35212",
-      "title": "Ambar: Memory Management for Agentic AI Sandboxes at Scale",
-      "abstract": "Agentic AI creates growing demand for datacenter CPUs to execute tools inside sandboxes. Our characterization of open-source agentic AI benchmarks and our sandbox workloads shows that memory capacity prevents servers from fully utilizing these CPUs. The cause is a mismatch between CPU and memory demand: sandboxes execute tools in short bursts, then wait for LLM responses or user input while their memory remains stranded. Servers can use these idle periods to colocate more agents and improve datacenter efficiency, but server memory capacity limits the number of agents each can support. To increase effective memory capacity, idle sandboxes can be compressed or moved to slower memory tiers, e.g., CXL or SSDs. However, these operations and later memory restoration consume cycles and delay tool execution. Hence, memory management must increase effective memory capacity while preserving cycles for new agents and avoiding delays when idle agents resume execution. We propose Ambar, an agent-aware memory manager that jointly manages memory tiering and compression to support more concurrent agents per server while limiting execution overhead. Under memory pressure, Ambar decides which sandboxes to move to a slower memory tier, compress, or both. It predicts sandbox idle time and weighs the local memory it frees against the time needed to reclaim and restore its memory before tool execution resumes. To make reclamation practical, Ambar introduces three optimizations: (i) efficient snapshotting with (ii) hot-page tracking to reduce state-preservation work and eagerly restore only the memory that the next tool needs, and (iii) it offloads data movement and compression to hardware accelerators. Compared to conventional frameworks, Ambar increases the number of agents per server by 5.9x and CPU utilization by 5.0x, while limiting agent P99 latency increases by up to 6.3%.",
-      "date": "2026-11-25",
-      "venue": "arXiv",
-      "authors": [
-        "Yigit Kemal Can",
-        "Pratyush Patel",
-        "Neha Gholkar",
-        "Hasan Maruf",
-        "Apostolos Kokolis",
-        "Jovan Stojkovic"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.04375",
-      "arxiv": "2612.04375",
-      "title": "IC-Atlas: Benchmarking AI Agents for Chip Design from Specifications to Physical Layout",
-      "abstract": "AI agents are extending integrated circuit (IC) design automation from RTL generation and circuit sizing to complete specification-to-layout workflows. Evaluation must establish whether their physical implementations satisfy coupled functional, electrical, and physical constraints and measure how efficiently agents improve their designs. We introduce IC-Atlas, a benchmark with 24 digital and 9 analog tasks. Agents construct physical implementations from specifications by exploring digital microarchitectures, analog topologies and device sizes, and implementation flows. Independent evaluators apply functional tests and physical checks to submitted artifacts, with post-layout timing and power analysis for digital circuits and simulation with extracted parasitics for analog circuits. IC-Atlas reports baseline-relative delivered design quality and introduces Optimization Trajectory Quality (OTQ) to measure optimization efficiency. OTQ integrates the best verified quality over normalized cumulative CPU work, then discounts it by the historical checkpoint pass rate. It rewards earlier improvements and consistently valid designs. Across 396 runs of six agents, 25.0\\% of digital and 35.2\\% of analog final submissions qualify. Successful runs achieve substantial gains through architectural and physical refinement. Failures reveal difficulty accounting for interactions across design stages, retaining feasible candidates and optimization gains, and repairing diagnosed faults. Maintaining design validity throughout optimization remains a central challenge for autonomous chip design.",
-      "date": "2026-11-25",
-      "venue": "arXiv",
-      "authors": [
-        "Qingyao Yang",
-        "Tianrun Gou",
-        "Wendong Xu",
-        "Chenchen Ding",
-        "Liang Chen",
-        "Kuan Li",
-        "Ngai Wong"
       ],
       "area": "general"
     }
