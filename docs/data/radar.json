@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T19:49+08:00",
+  "checked": "2026-12-27T19:56+08:00",
   "completed": 10,
   "total": 10,
   "sources": [
@@ -9,6 +9,20 @@
     "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.25077/aijans.v7.i2.52-68.2026",
+      "title": "Evidence-Grounded Agentic Scientific Discovery for Agricultural and Natural Sciences",
+      "venue": "Andalasian International Journal of Agriculture and Natural Sciences (AIJANS)",
+      "abstract": "An agricultural decision system may predict yield accurately without establishing why a management intervention should work, whether its evidence is transportable, or who is authorised to act upon it. Agentic artificial intelligence (AI) makes this distinction more consequential because software agents can assemble evidence, select tools, propose experiments, and initiate decisions across connected workflows. This critical conceptual review develops an evidence-grounded agentic scientific discovery (EGA-SD) framework for agricultural and natural sciences. It combines established cross-disciplinary sources with eight recent records reconciled against a 105-record Scopus export; the export is used as a discovery inventory, not as evidence of an exhaustive systematic search. The argument draws on autonomous scientific laboratories, agricultural AI agents, scientific data stewardship, epistemic risks, and social–ecological systems. Six constructs are distinguished: agentic AI capability, evidence grounding, scientific validation, human–AI epistemic oversight, scientific knowledge validity, and responsible scientific and agricultural outcomes. The framework proposes a conditional sequence in which agentic capability provides an opportunity for evidence-linked inquiry, while independent validation and accountable oversight determine whether particular claims deserve acceptance. Ecological compatibility constrains the transfer from warranted knowledge to field decisions. Seven propositions and contrasting scenarios make the account open to criticism and future empirical testing. The contribution is not a claim that autonomous agents already produce reliable agricultural knowledge at scale. It is an explicit account of where epistemic safeguards must operate, why plausible outputs can fail as scientific claims, and how subsequent studies could evaluate these distinctions in context.",
+      "date": "2026-12-26",
+      "doi": "10.25077/aijans.v7.i2.52-68.2026",
+      "authors": [
+        "Ikhwan Arief",
+        "Adhie Tio Sanjaya"
+      ],
+      "kind": "journal",
+      "area": "science"
+    },
     {
       "id": "doi-10.1142/s2301385028500811",
       "title": "A Physics-Informed Surrogate Safety Gate for Agentic AI Control of SMT Reflow Soldering in Unmanned-System Electronics Manufacturing: A Simulation-based Study",
@@ -3466,32 +3480,6 @@
         "Yuanchun Zhou"
       ],
       "area": "science"
-    },
-    {
-      "id": "ax-2611.36988",
-      "arxiv": "2611.36988",
-      "title": "Towards Hyper Agents for Long-Horizon Computer Use: Harness Mechanisms in openJiuwen",
-      "abstract": "Computer-use agents operate real desktop applications through the screen, and a single task can take dozens of steps across several applications. Over such long horizons, three challenges recur: state and context drift, as screenshots crowd out the instruction and the progress that matters most never appears on screen; a knowledge gap, as the agent starts from a wrong picture of the installed software, the named resources and whether the task can be done at all; and error accumulation, as GUI outcomes are only partly observable and an uncaught error becomes the starting state of every later step. We propose a set of harness mechanisms that address these challenges around one fixed general model, with no training and no extra model calls in the main loop. State and Context Management keeps task-wide facts in fixed positions, bounds the screenshots in view and tracks for the model the budget, unsaved work and repeated failures it cannot see. Probing Before Acting checks the task against the machine in a read-only pass before the first action and ends a task as infeasible only with evidence. Verifying After Acting makes every desktop action report what it actually did, with an explicit mark and a fresh capture of its window. Implemented on openJiuwen's agent-core and evaluated on OSWorld-Verified, the harness achieves 93.5%, 3.3 percentage points above the strongest leaderboard entry and 10.1 percentage points above Anthropic's own agent for the same model, and removing any one mechanism lowers accuracy or raises cost.",
-      "date": "2026-11-27",
-      "venue": "arXiv",
-      "authors": [
-        "Tao Yu",
-        "Xinyu Zhang",
-        "Kwangyang Chia",
-        "Zhiwen Huang",
-        "Xiaoneng Xiang",
-        "Yangkai Ding",
-        "Ruifeng Shi",
-        "Zheng Wang",
-        "Bingzheng Gan",
-        "Lan Hu",
-        "Tuo Xu",
-        "Hongbo Wang",
-        "Qi Ye",
-        "Xuefeng Jin",
-        "Zhangchun Zhao"
-      ],
-      "area": "general"
     }
   ]
 }
