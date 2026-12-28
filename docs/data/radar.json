@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27T19:56+08:00",
+  "checked": "2026-12-28T22:38+08:00",
   "completed": 10,
   "total": 10,
   "sources": [
@@ -582,6 +582,19 @@
       "authors": [
         "Liang Zhao",
         "Qimu Su"
+      ],
+      "kind": "journal",
+      "area": "industry"
+    },
+    {
+      "id": "doi-10.37965/jdmd.2026.1850",
+      "title": "Knowledge-Enhanced Large Language Model for Fault Diagnosis and Maintenance Decision Optimization in Unmanned Equipment Operations",
+      "venue": "Journal of Dynamics, Monitoring and Diagnostics",
+      "abstract": "Unmanned equipment faces the dual challenges of fault diagnosis and maintenance decision-making under complex and time-varying operating conditions. Existing data-driven methods lack explicit domain-knowledge constraints, and diagnostic outputs rarely form a closed semantic loop with maintenance strategies. This paper proposes a knowledge-enhanced large language model (LLM) framework that couples uncertainty-aware physical–semantic mapping, structure-aware knowledge injection, and diagnosis-driven decision optimization. A confidence-calibrated mapping projects robust time–frequency and nonlinear dynamic features onto the observation-entity space of an equipment fault-domain knowledge graph containing 1,860 entities and 23 relation types. Retrieved subgraphs are encoded by a graph attention network and injected into the hidden layers of a Qwen2.5-7B-Instruct backbone through a gated fusion mechanism, while the diagnostic semantic output corrects the belief state of a partially observable Markov decision process with a provable error bound, and a proximal policy optimization agent generates maintenance actions. Experiments on a unit-wise separated dataset of 12 unmanned ground vehicles and 8 unmanned aerial systems show that the proposed method attains a macro-averaged F1 score of 0.900 ± 0.007, outperforming the strongest reproduced baseline by 3.1 percentage points (p = 8.6 × 10⁻⁶, Cohen’s d = 2.81), reduces the expert-adjudicated hallucination rate from 11.9% to 4.2%, and raises mission availability to 0.902 under a calibrated simulation environment. Measured latency on an edge device confirms deployment feasibility. Conflict of Interest Statement The authors declare no conflicts of interest.",
+      "date": "2026-12-21",
+      "doi": "10.37965/jdmd.2026.1850",
+      "authors": [
+        "Xu Han"
       ],
       "kind": "journal",
       "area": "industry"
@@ -3360,124 +3373,6 @@
         "Hadi Jamali-Rad",
         "Yilun Du",
         "Ju Li"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2611.38998",
-      "arxiv": "2611.38998",
-      "title": "Multi-Agent Harness Optimization Across Node, Edge, and Graph",
-      "abstract": "Multi-agent systems (MAS) show strong potential for complex task solving, but realizing this potential requires effective agent harnesses, which impose infrastructural constraints on execution and collaboration. Existing approaches rely on either manual design, which is labor-intensive and task-dependent, or automatic generation, which can overlook inter-agent and group-level failures, while emphasizing the individual agent harness. Effective MAS harnesses must therefore cover individual execution (i.e., node), inter-agent collaboration (i.e., edge), and group coordination (i.e., graph). However, directly extending the automatic optimization loop of failure diagnosis and constraint generation across these levels introduces two challenges: failure diagnosis duplication, where one underlying failure is repeatedly diagnosed through its propagated symptoms, and constraint candidate explosion, where numerous proposed repairs incur excessive execution costs. We propose MASH, a framework for efficient MAS harness optimization across all three levels. MASH performs structured failure diagnosis by tracing observed symptoms to shared gaps between the information a decision requires and receives, reducing redundant diagnoses and repeated repairs. It then generates coordinated cross-level constraints grounded in each diagnosed failure and applies progressively more expensive quality checks to filter weak candidates before they enter the next optimization round. Experiments across four benchmarks and four MAS topologies demonstrate that MASH consistently outperforms the evaluated baselines, supporting the effectiveness of harness optimization tailored to multi-agent execution. The code is available at https://github.com/GeniusNew/MASH_code_public.",
-      "date": "2026-11-28",
-      "venue": "arXiv",
-      "authors": [
-        "Xinyu Lin",
-        "Yufan Liu",
-        "Chen Xu",
-        "Denghong Luan",
-        "Yongqi Li",
-        "Fuli Feng",
-        "Wenjie Wang"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.38972",
-      "arxiv": "2611.38972",
-      "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark",
-      "abstract": "An agent auditing an expense claim can inspect several receipts together or repeatedly alternate between reading evidence and performing calculations. Both approaches may reach the correct decision while revealing different ways of organizing external work. Understanding tool agents requires relating these behaviors to what their interactions accomplish. We introduce TAE-Bench, a multimodal benchmark with 191 tasks for evaluating final correctness alongside evidence acquisition in long-horizon tasks. Models operate through a shared base harness and tool environment, controlling variation across agent frameworks. Each task has an evidence graph linking facts, intermediate results, and required states, with executable predicates recognizing evidence across alternative tool sequences. Our evaluation of 27 frontier models separates capability, family-associated tool preferences, and execution organization. Models from the same company use more similar tool combinations on jointly solved tasks, while variants within a family can organize calls very differently. Higher-performing variants usually reduce calls and unmatched intermediate work without adopting a universal batching strategy. TAE-Bench reveals how models acquire evidence and sustain external action beyond final success, supporting further study of tool choice, operation scope, and feedback organization. Constructing TAE-Bench cost approximately USD 12,000, covering task design, evidence-graph annotation, and evaluation. The benchmark tasks and execution environment are publicly available. Code: https://github.com/SeerRay-Lab/TAE-Bench",
-      "date": "2026-11-28",
-      "venue": "arXiv",
-      "authors": [
-        "Yu Liu",
-        "Yuedong Tan",
-        "Zhilin Liu",
-        "Zhiwei Yang",
-        "Zheyuan Deng",
-        "Hanqi Feng",
-        "Wenxiao Zhang",
-        "Kunyu Peng",
-        "Radu Timofte",
-        "Youxing LI",
-        "Zixiang Peng",
-        "Di Wen",
-        "Junwei Zheng",
-        "Ruiping Liu",
-        "Yufan Chen",
-        "Guobin Zhao",
-        "Minheng Wu",
-        "Wenhao Guo",
-        "Zhiyuan Ma",
-        "Weitong Kong",
-        "Ruodi Zhang",
-        "Haiwen Sun",
-        "Jiazhen Meng",
-        "Qingshuo Lyu",
-        "Yanjing Li",
-        "Tingli Qian",
-        "Xuan Qi",
-        "Chenhao Zhang",
-        "Xiuwen Xi",
-        "Shaojie Zhang",
-        "Pei Fu",
-        "Jin B. Hong",
-        "Yanbing Liu",
-        "Jian Luan",
-        "Barnabas Poczos",
-        "Li Erran Li"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.38444",
-      "arxiv": "2611.38444",
-      "title": "Mining and Simulating Engineer Workflows for Agentic CAD Modeling",
-      "abstract": "Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most Agentic CAD systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one. The former struggles to generate complex CAD models in a single pass, whereas the latter creates excessively long-horizon tasks in which errors accumulate. To overcome these limitations, we present Workflow-CAD, a closed-loop agentic CAD modeling system whose action space consists of engineer-level workflows extracted from massive feature trees and assembly relations. We also introduce Workflow-CAD-Bench, a holistic Agentic CAD Modeling benchmark spanning text-to-part generation, CAD reconstruction from three-view drawings, and generation of complex, physically plausible and kinematically valid assemblies. Experiments show that Workflow-CAD outperforms existing agentic CAD modeling systems by a large margin. Especially on motion-aware assembly, Workflow-CAD improves pass@1 over CADDesigner by 22 percentage points. Beyond comparing Agentic CAD Modeling systems, Workflow-CAD-Bench also evaluates the underlying LLMs' ability to use tools and perform autonomous spatial modeling. Code and benchmark data are released at https://github.com/workflowcad/Workflow-CAD.",
-      "date": "2026-11-28",
-      "venue": "arXiv",
-      "authors": [
-        "Sunqi Fan",
-        "Runqi Yin",
-        "Lingshan Chen",
-        "Zhiguang Liu",
-        "Yongming Rao",
-        "Qunce Xu",
-        "Shi-Min Hu"
-      ],
-      "area": "sim"
-    },
-    {
-      "id": "ax-2611.38579",
-      "arxiv": "2611.38579",
-      "title": "LaunderBench: A Controlled Diagnostic of Provenance Use and Handoffs in LLM Research Agents",
-      "abstract": "Retrieved pages can echo one claim in different words while ultimately depending on a single weak origin. We isolate the retrieved-answering step of LLM research agents and test whether it treats such echoes as corroboration, a failure we call source-dependence citation laundering. To measure it, we introduce LaunderBench: 100 weak-origin scenarios on fictional entities across 20 domains, and 96 matched controls with independent primary records. On twelve models: (a) When every page is written in the same neutral way and only the citation edges vary, GPT-5.5, o3, and Claude Opus alone treat one shared origin sharply differently from two independent ones, while Claude Haiku and Sonnet launder most of the shared-origin cases. (b) On the 100 weak-origin scenarios, laundering spans 29-96% across seven OpenAI, Google, and open-weight models, but 0-5% for GPT-5.5, o3, Opus, Haiku, and Sonnet. These five near-zero models accept 79-100% of the controls, so their restraint reflects discrimination, not blanket caution. As (a) shows, the near-zero rates of Haiku and Sonnet only track how the origin is written, not the edges. (c) Identifying provenance does not mean using it when answering: handing the heaviest launderer the citation graph still leaves 22 of 30 scenarios laundered, while handing it the provenance verdict leaves none. (d) We therefore propose an explicit handoff: an upstream model identifies the provenance once, and the answering model needs only a briefing and that verdict, not the pages. With a correct verdict carried as a JSON field or a templated sentence, the four OpenAI launderers launder none of 400 weak-origin claims and accept all 384 controls. We release the scenarios, generators, diagnostics, and handoff protocol.",
-      "date": "2026-11-28",
-      "venue": "arXiv",
-      "authors": [
-        "Jiajun Jiao",
-        "Bowen Liao",
-        "Mingqian Sun"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2611.38498",
-      "arxiv": "2611.38498",
-      "title": "An Evidence-Constrained Reliable Agentic AI System for Scientific Dataset Analysis",
-      "abstract": "The fast-evolving field of Artificial Intelligence for Science (AI4S) has shown the critical role of scientific data in driving breakthroughs. This trend has led to various data-sharing services. As these platforms accumulate datasets, their role is moving beyond hosting and distribution. Researchers need platform-level analysis services to inspect files, understand basic file structure, and compute statistics. Existing data-sharing services and data-asking LLM agents usually treat files as flat inputs, making it hard to identify experimental-supported evidence, and thus produce unreliable results. This paper introduces CREST, an evidence-constrained agentic AI system for scientific dataset analysis. CREST builds an experiment-organized evidence graph that captures file roles and relationships, and then selects query-specific evidence. A role-aware analytical executor derives the evidence execution constraints for reliable analytical steps. CREST is deployed online, covering 10 million real-world datasets and 1 PB of source files. Offline and online evaluations show that CREST improves answer accuracy, evidence grounding, and hallucination control with production-level effectiveness.",
-      "date": "2026-11-28",
-      "venue": "arXiv",
-      "authors": [
-        "Qingqing Long",
-        "Chenyang Zhao",
-        "Xiaxun Xie",
-        "Haotian Chen",
-        "Xiaolei Du",
-        "Siyu Pu",
-        "Xiaojie Zhu",
-        "Xuezhi Wang",
-        "Hengshu Zhu",
-        "Yuanchun Zhou"
       ],
       "area": "science"
     }
