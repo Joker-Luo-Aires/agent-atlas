@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T22:38+08:00",
+  "checked": "2026-12-29T21:46+08:00",
   "completed": 10,
   "total": 10,
   "sources": [
@@ -9,6 +9,209 @@
     "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.3390/electronics0004719610",
+      "title": "AutoTSF: An LLM-Driven Multi-Round Collaborative Decision Framework for Automated Time Series Forecasting",
+      "venue": "Electronics",
+      "abstract": "Automated time series forecasting is an important research area, with AutoML frameworks providing an effective means of automating the forecasting process. Existing AutoML approaches primarily select complete models from predefined model pools, but often overlook fine-grained, cross-framework model composition and interpretable decision traces, limiting their adaptability to heterogeneous time series. Because heterogeneous series often require different preprocessing, backbone, and output-head choices, selecting a single complete model fixes these choices together. Decomposing a pipeline into modular stages allows the stages to be recombined across frameworks and adapted to each series. To address these challenges, we propose a novel Automated Time Series Forecasting (AutoTSF) framework that leverages large language models (LLMs) to compose forecasting pipelines at the component level. Specifically, a component library is constructed that decomposes forecasting pipelines into eight standardized data-flow categories shared by the source frameworks and represents each component using a unified schema, enabling LLMs to reason over component identity, category-specific interfaces, and compatibility. A component recommendation module then generates an initial pipeline by selecting components based on explicit reasoning over time-series characteristics and compatibility constraints. Furthermore, an adaptive tuning module is developed that iteratively refines pipeline compositions through an R2-driven decision–execution–feedback loop, retrieving stable, high-performing components and repairing failed executions. We conduct comprehensive experiments on eight benchmark datasets to evaluate AutoTSF. The results show that AutoTSF outperforms the AutoGluon baseline on seven of eight datasets and remains competitive with state-of-the-art expert-crafted models.",
+      "date": "2026-12-28",
+      "doi": "10.3390/electronics0004719610",
+      "authors": [
+        "Yingchao You",
+        "Qishan Feng",
+        "Yucong Mo",
+        "Zhongjie Zeng",
+        "Yuefang Gao",
+        "Yingjie Kuang"
+      ],
+      "kind": "journal",
+      "area": "industry"
+    },
+    {
+      "id": "doi-10.84213/grpdwc",
+      "title": "AI Agents as Marketing Intermediaries: Product Discovery, Evaluation, and Consumer Choice",
+      "venue": "SOCIAL MARKETING NEXT 2026: Proceedings of the 1st International Scientific Conference",
+      "abstract": "Personal AI agents increasingly search, compare, recommend and sometimes act for consumers, which may change how products enter consideration sets and how consumers retain control. This paper asks how personal AI agents mediate product discovery, evaluation and recommendation, and what this changes for brand visibility and consumer choice. We conducted a structured integrative literature review of marketing, information-systems, computer-science, legal and official technical sources, using fixed searches, written criteria, PRISMA-style accounting, a 17-field extraction matrix and qualitative evidence weighting. The corpus contains 76 substantive sources, organised into four stages: discovery, evaluation, recommendation and choice/delegation. For systems that retrieve product information, access makes a product eligible for consideration but does not guarantee a recommendation; agent filtering shifts part of consideration-set formation from consumers to agents; position, descriptions, source framing and sponsorship signals can change recommendations; and greater delegation can improve convenience while weakening perceived control under some conditions. Evidence is strongest for controlled model recommendations and weakest for verified transactions and market outcomes. We present five propositions with implications for brands, platforms, consumers and policy.",
+      "date": "2026-12-28",
+      "doi": "10.84213/grpdwc",
+      "authors": [
+        "Özgür Eryılmaz",
+        "Ahmet Emre Can",
+        "Emirhan Uslu",
+        "Azra Yeniay"
+      ],
+      "kind": "track",
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.44407",
+      "arxiv": "2612.44407",
+      "title": "SEAMS: Harness Self-Evolution with Adaptive Modification Scope",
+      "abstract": "An agent harness orchestrates prompts, tools, memory, and execution logic, making it a key determinant of task performance-yet also difficult to optimize. Harness self-evolution automates this optimization through execution feedback, but a fixed, predefined modification scope can easily exceed the evolver's capabilities or restrict its ability to explore new opportunities as the harness evolves. To address this limitation, we propose SEAMS (Self-Evolution with Adaptive Modification Scope), which jointly evolves the harness and its modification scope. SEAMS proceeds through three stages: 1) atomic decomposition defines fine-grained editable targets; 2) initial probe selects an initial modification scope through independent probes; and 3) scope-adaptive self-evolution freezes or unfreezes components in response to editing feedback and repair needs. Across three backbone models, SEAMS improves Terminal-Bench 2.1 Pass@1 by 3.37--4.49 percentage points over the strongest evaluated baseline, maintains its advantage under matched optimization token budgets, and yields more stable evolution trajectories. Without further adaptation, the evolved harnesses also outperform all evaluated baselines on out-of-distribution SWE-bench Verified tasks.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Xiaoyang Weng",
+        "Baibei Ji",
+        "Juntao Li"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.45032",
+      "arxiv": "2612.45032",
+      "title": "Role Separation in Scientific Computing with Agentic AI: Splitting Human-Verified Baselines from Hardware-Specialized Accelerated Code",
+      "abstract": "Compute efficiency and wall-clock speed are critical across numerical simulation, from climate and weather prediction to computational fluid dynamics (CFD). A long-standing tension in scientific computing is that code written to mirror the mathematics, which domain scientists can read, verify, and extend, is rarely the code that runs fastest on a given machine: peak performance typically requires restructuring the computation around the memory hierarchy of the target hardware. We propose to hand the latter part of this separation, producing the optimized implementation, to agentic AI. Humans write and maintain readable, hardware-agnostic code that stays close to the mathematics; this code is verified and validated and tested, and serves as the trusted baseline. Agentic AI then rewrites and optimizes it for specific hardware and a specific use case in an automated benchmark-and-verify loop. The result is specialized to its target, and checked against the baseline. Unlike workflows that generate code from a natural-language specification, this keeps a human-verified numerical reference, so one clean scientific codebase can coexist with disposable, hardware-specific versions. To illustrate this, we start from WaterLily.jl with BiotSavartBCs.jl, a lean, just-in-time (JIT) compiled, GPU-native CFD solver written in Julia. An agentic AI-driven rewrite specialized to NVIDIA GPUs (TurboLily.jl) runs 3-10$\\times$ faster per time step across a standard benchmark suite, typically around 5$\\times$. This holds on four GPUs, from the A10 to the recent GH200, and on large grids (6.7$\\times$ at 509.6 million cells). The results agree with the original solver within solver tolerance and chaotic-ensemble spread. Producing this code took about one work-week of intermittent human steering and roughly 300~USD in tokens.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Jean Rabault",
+        "Kristian Holme",
+        "Bernat Font",
+        "Mikael Mortensen"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.44781",
+      "arxiv": "2612.44781",
+      "title": "Towards Interoperable LLM-Driven Fault Diagnosis Using Asset Administration Shells in Industry 4.0",
+      "abstract": "Fault diagnosis in industrial systems is challenged by heterogeneous data sources, evolving asset configurations, the lack of semantic consistency, and the need for interpretable and interoperable decision support throughout the asset lifecycle. To address these challenges, particularly the semantic representation and interoperability of diagnostic results, this paper proposes a large language model (LLM)-driven fault diagnosis approach based on the Asset Administration Shell (AAS), a standardized digital representation of industrial assets. An AAS-based information model, represented as a knowledge graph (KG), provides the foundation for semantic querying, contextual information retrieval, and structured reasoning in LLM-based diagnosis. Furthermore, a dedicated semantic FaultDiagnosisResult submodel is introduced to establish a standardized semantic link between fault diagnosis results and AAS-based asset information models for interoperable integration of diagnostic findings, explanations, and recommended corrective actions. The proposed approach is evaluated through the rule-based transformation of plant information into AAS format and the automatic generation of AAS-compliant FaultDiagnosisResult submodels using three LLMs. The results demonstrate the feasibility of rule-based transformation of plant information into a structured AAS-based KG and using LLMs to generate AAS-compliant representations of fault diagnosis results. However, substantial differences in generation quality across the three LLMs highlight the influence of model selection and underscore the importance of semantic validation in ensuring the reliability of automatically generated AAS submodels.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Hesam Rezaee Ahvanouee",
+        "Niloofar Jafarnia",
+        "Franz Christopher Kunze",
+        "Gianluca Manca",
+        "Alexander Fay"
+      ],
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.44541",
+      "arxiv": "2612.44541",
+      "title": "GridOPA: A Large Language Model Agent for Cyber-Physical Power System Operations",
+      "abstract": "The rising penetration of converter-interfaced renewables and deepening cyber-physical coupling make power system operations increasingly complex and costly. Recent advances in large language models (LLMs) offer promising opportunities to automate these operational workflows. However, existing LLM tools mainly act as passive generators or translators of static and predefined models, rather than enabling LLMs to actively and autonomously operate power grids. In this paper, we develop PyCPSim, an open-source cyber-physical power system simulation platform that couples continuous electromagnetic-transient dynamics with a three-layer asynchronous information layer for multirate co-simulation. Building on PyCPSim, we propose GridOPA, an LLM agent for autonomous cyber-physical power system operations. Given an engineer's objectives, constraints, and permitted actions, GridOPA constructs or selects a study case, autonomously explores candidate electrical and control modifications in simulation, and verifies whether power-flow, modal-damping, and time-domain stability requirements are satisfied. Benchmarks against MATLAB/Simulink confirm the physical-layer accuracy of PyCPSim, while a hybrid islanded case verifies its closed-loop station secondary control. On a 21-task benchmark across five LLM kernels, GridOPA with Qwen3.8-27B passes 60 of 63 trials over three rounds, compared with 47 for Claude Code under the same model and tools, while cutting per-round LLM calls and input tokens by over 98%. Ablation studies further confirm the effectiveness of its core mechanisms.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Qiliang Jiang",
+        "Yitian Zhou",
+        "Shiyi Zhao",
+        "Mengxiang Liu",
+        "Ruilong Deng"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.44534",
+      "arxiv": "2612.44534",
+      "title": "Validator Acceptance Alone Does Not Establish Behavioral Fidelity: Auditing Synthetic Benchmarks for LLM Agents",
+      "abstract": "Synthetic benchmarks for tool-using LLM agents are usually filtered by a validator, and the share of accepted items is read as a sign of quality. We test whether accepted items reproduce the agent behavior (rate of unsafe actions) of a reference benchmark better than rejected ones. In a preregistered study, we assembled scenario pairs from 6,641 of 7,776 attempts by two generators with three prompting methods. We ran agents on all pairs and compared accepted and rejected ones with a new reference of 480 pairs (A5). For three validators, the matched differences in distance to the reference were +0.8 [-1.2, 2.7], -2.0 [-4.3, 0.4] and +0.3 [-1.3, 1.9] percentage points (pp) of RMSD: equivalent distances within the registered margin of 5 pp, not necessarily equivalent behavior. Two further agent models yielded the same verdicts. This holds for the registered weights and the matched pairs, which include only 46-68% of the rejected pairs. For the rest, larger differences are possible, and one validator loses equivalence under another weighting (exploratory). Without matching (post hoc), accepted items were about 3 pp closer under two validators; they also came more often from generator-prompt combinations closer to the reference. Explicit rules in the prompt raised acceptance by 12.6 to 26.6 pp over few-shot prompts, but changed the distance by only 1.1 pp. The results also depended on the reference (exploratory). An earlier reference with the same policies and tools lies 25.6 pp from A5; it reverses the sign of the estimated difference for one validator (two with the new agents) and changes the estimated effect of a safety prompt by 7.0 pp on average. Both references are simulated, and all semantic checks are LLM-based, without human validation. Acceptance alone is not evidence of behavioral fidelity, which should be reported relative to a specified reference. We provide an audit tool.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Hamed Razavi"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.44367",
+      "arxiv": "2612.44367",
+      "title": "Agentic AI in System-on-Chip Design and Verification: A Survey",
+      "abstract": "Large language models (LLMs) can write hardware description code, but a single model response rarely meets the correctness, timing, and security requirements of a System-on-Chip (SoC). Recent work therefore places LLMs inside agents that plan, call electronic design automation (EDA) tools, read the results, and revise their own output. This survey reviews agentic AI across the SoC lifecycle: register-transfer level (RTL) generation, functional and formal verification, flow automation, design space exploration, physical and analog design, and security verification. We organize the literature along three axes: the degree of autonomy, the agent organization, and the oracle, meaning the tool or model that decides whether an output is acceptable. We argue that the oracle is the most informative of the three. A simple probabilistic model shows why: additional iterations raise the chance that an agent returns an answer, but only a stronger oracle raises the chance that a returned answer is correct. We then examine the security of the agents themselves, including prompt injection, poisoned models, and misuse, and the hardware and runtime support needed to execute agents on SoC platforms. A comparison of reported results shows that systems exceeding 95% on module-level benchmarks coexist with pass rates of at most 34% reported for state-of-the-art models on a broader industrial-style suite. We close with open problems in oracle independence, repository-scale design, evaluation, and secure tool access.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Muhammed Kawser Ahmed",
+        "Forcha Peter",
+        "Zhaoqi Wang",
+        "Christophe Bobda"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.44333",
+      "arxiv": "2612.44333",
+      "title": "QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks",
+      "abstract": "Evaluating language models on quantitative finance tasks is challenging because such tasks require simultaneous mathematical rigor, domain expertise, and data engineering in a single executable artifact. We introduce QuantitativeFinance-Bench (QF-Bench), an execution-grounded benchmark for the computational core of professional quantitative finance. We have four main contributions. First, we curate 86 practitioner-authored tasks spanning derivatives pricing, fixed income, credit, risk management, factor research, backtesting, microstructure, and financial NLP. Each task is executed in a network-isolated Docker container with real financial data. Second, we introduce a hierarchical verification framework with more than 3,300 assertions across 86 tasks. These assertions encode domain-specific checks, including no-arbitrage bounds, put-call parity, and convergence diagnostics that are not captured by generic code-level tests. Third, we define Finance-Zero, a non-agentic baseline for difficulty calibration, and introduce automated error attribution for Computation, Convention, and Mislabeling errors. Fourth, we evaluate 38 Finance-Zero base-model configurations and 9 production CLI-agent configurations, finding that the best system achieves 61.7% pass@1 while the single-call baseline reaches 42.6%. A run passes only when all required deliverables and verifier checkpoints succeed.",
+      "date": "2026-12-28",
+      "venue": "arXiv",
+      "authors": [
+        "Zeyu Cao",
+        "Jessica Zhao",
+        "Ke Bai",
+        "Zhikang Dong",
+        "Shaosai Huang",
+        "Xiangning Lin",
+        "Yizhuo He",
+        "Yunfei Zhang",
+        "Jingyi Jia",
+        "Pawel Polak",
+        "Raphael Douady",
+        "Boqin Yuan",
+        "Hanwen Xing",
+        "Julien Yu",
+        "Minxuan Hu",
+        "Xin Lan",
+        "Youting Wang",
+        "Ziheng Chen",
+        "Guanming Liu",
+        "Yang Zhao",
+        "Wentao Gao",
+        "Jacqueline J. Pang",
+        "Peixuan Liu",
+        "Rui Lu",
+        "Shenbo Xu",
+        "Mingjun Sun",
+        "Yinchen Wu",
+        "Xiangyi Li",
+        "Zhihao Ouyang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.43379",
+      "arxiv": "2612.43379",
+      "title": "Autonomous scientific discovery in fluid mechanics using Fluid Research Agent",
+      "abstract": "A key challenge in AI-driven scientific discovery is whether AI agents can formulate and adapt research strategies, develop physical theories, and extract new knowledge from scientific findings. We introduce Fluid Research Agent (FRA), a domain-specialised multi-agent system with several task-oriented roles, each with distinct skills and structured handoffs. The Coordinator designs dynamic workflows and orchestrates Literature, Methods, Theory, Numerics, Statistics, Physics, and other roles according to the research problem and the progress made. We evaluate FRA through three representative studies in multiphase fluid dynamics, covering blind reproduction of published papers and autonomous exploration of open questions. In studying electrophoresis, a sign error in a recently published theory was identified according to FRA's outcomes, challenging the predicted reversal of the shape-dependent mobility correction. For spheroids in random flows, FRA developed a finite-time theory of particle tumbling, revealing distinct inertial scaling laws in transient and stationary stages. For eccentric oblate spheroids in simple shear, FRA discovered a bistable regime in which stable spinning and tumbling coexist and established how mass eccentricity affects the translational and angular dynamics compared to homogeneous particles. These results demonstrate FRA's capability to autonomously conduct research and obtain new findings, implying that FRA can be a promising framework for accelerating the discovery of new knowledge in fluid mechanics.",
+      "date": "2026-12-27",
+      "venue": "arXiv",
+      "authors": [
+        "Haoran Luo",
+        "Zeyu Li",
+        "Lihao Zhao"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.44020",
+      "arxiv": "2612.44020",
+      "title": "Sim-to-Real Distillation and Adapter Scaling for Autonomous Laboratory Agents",
+      "abstract": "Measurement automation is a long-horizon task in which later steps depend on earlier instrument states and readings. An autonomous agent must verify instrument identity, match load, range and time base to the signal, allow circuits to settle, acquire fresh readings after each change and safely disable all outputs. A wrong load setting or a stale waveform can invalidate subsequent measurements even when the final report appears plausible. Small language models can run on laboratory hardware, yet they lack the instrumentation knowledge of frontier models and drift over long procedures. Distilling from a larger teacher transfers procedural skills, but distilled models struggle to recover from errors, and backtracking in their reasoning spirals into loops. We fine-tuned Qwen3.5 models with 4 and 9 billion parameters on the teacher's procedures verified by execution in simulation, then applied post-training adapter scaling to weaken the learned weight update without retraining. In simulation, moderate scaling improved task completion. At full adapter strength we found a performance cliff as stalls rose sharply and completions fell. We then evaluated the models on real instruments. On a 22-task bench subset, 4B stalls fell from 13 at full strength to 3 at 70%, and runs ending in call loops fell from 9 to 1. Across 24 measurement tasks, correct setups rose from 0 to 9 at 4B and from 1 to 19 at 9B. Across 48 control and measurement tasks, completions rose from 15 to 23 at 4B and from 18 to 24 at 9B.",
+      "date": "2026-12-27",
+      "venue": "arXiv",
+      "authors": [
+        "Emmanuel A. Olowe",
+        "Danial Chitnis"
+      ],
+      "area": "science"
+    },
+    {
+      "id": "ax-2612.43175",
+      "arxiv": "2612.43175",
+      "title": "FakeWorldEval400: A Contract-Grounded Benchmark for Evaluating Multi-User Coordination in Language Agents",
+      "abstract": "Language agents increasingly operate in workflows involving multiple users, sessions, and evolving permissions, making reliable coordination essential. However, task completion and response quality alone cannot establish whether an agent addresses the correct recipient, respects disclosure boundaries, and follows current authority and evidence. To address this evaluation challenge, we introduce FakeWorldEval400, a contract-grounded benchmark for evaluating multi-user coordination in language agents. The benchmark comprises 400 manually authored tasks across 22 workflow families and formalizes coordination requirements along five axes: target, scope, authority, source, and time. We develop an architecture-agnostic action interface and a hybrid evaluation protocol that combines deterministic contract checks with criterion-level semantic judgments, enabling strict success assessment and trace-based failure localization. Experiments with four mixed-access baselines on 1,600 frozen actor traces with current-turn observations only yield Hybrid strict pass rates of 38.00%--54.75%. Further analysis of the 207 check-required tasks shows that 81.7%--89.9% of Rule failures occur while the authored check criterion passes, which localizes most failures to other hard obligations. These results reveal substantial gaps in contract satisfaction within the evaluated multi-user workflows. FakeWorldEval400 provides a reproducible testbed for comparing coordination systems and diagnosing their observable failures under explicit, evolving contracts.",
+      "date": "2026-12-27",
+      "venue": "arXiv",
+      "authors": [
+        "Haoen Feng",
+        "Siyuan Yin",
+        "Renzhang Chen"
+      ],
+      "area": "general"
+    },
     {
       "id": "doi-10.25077/aijans.v7.i2.52-68.2026",
       "title": "Evidence-Grounded Agentic Scientific Discovery for Agricultural and Natural Sciences",
@@ -22,6 +225,118 @@
       ],
       "kind": "journal",
       "area": "science"
+    },
+    {
+      "id": "ax-2612.42491",
+      "arxiv": "2612.42491",
+      "title": "MiniDots: A Minimalist Harness for Proactive and Personal Agents",
+      "abstract": "Personal LLM agents operate in dynamic multi-session workflows where user preferences and needs evolve and agents must proactively address unstated requirements. Existing personal-agent harnesses stack complex modules, yet still conflate storing memory with knowing when it applies and relegate proactivity to external triggers. We introduce MiniDots, a minimalist personal-agent harness in which a central orchestrator coordinates four lightweight specialists -- Memory, Invoke, Skill, and Working -- over a unified personal workspace. By integrating persistent user knowledge, reusable skills, and proactive consultation into live execution, MiniDots forms a compact ground-execute-verify-retain loop. Instantiated with GLM-5.2, MiniDots outperforms frontier-model baselines and established agent harnesses such as Hermes, OpenClaw, and OneDayAgent across AgentIF-OneDay, $π$-Bench, and VitaBench 2.0, delivering substantial gains on proactive personal assistance -- +11.0 points on AgentIF-OneDay's Latent Instruction Inference, +5.8/+5.3 (proactivity/completeness) on $π$-Bench and +5.4 on VitaBench 2.0 over the strongest same-backbone baselines -- while lying on the performance-efficiency Pareto frontier. The code is available at https://github.com/123xfz/minidots.",
+      "date": "2026-12-26",
+      "venue": "arXiv",
+      "authors": [
+        "Fangzhou Xie",
+        "Ziyang Zhou",
+        "Kun Wang",
+        "Moayad Aloqaily",
+        "Safa Otoum",
+        "Yan Feng",
+        "Hongyan Hao",
+        "Zhigang Zeng"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.42852",
+      "arxiv": "2612.42852",
+      "title": "When Thought Takes Hold: Persistent Reasoning Memory for Long-Horizon LLM Agents",
+      "abstract": "Long-horizon LLM agents reason across multiple interaction rounds while incorporating new observations and intermediate results. However, crucial reasoning information may remain implicit in internal representations and be underutilized in subsequent computation, while final answers may fail to reflect conclusions established during reasoning. Existing approaches often preserve reasoning histories or extend context, but pay limited attention to maintaining evolving internal states throughout reasoning and answer generation. In this paper, we propose \\textbf{P}ersistent R\\textbf{e}asoning-\\textbf{S}tate In\\textbf{t}egrati\\textbf{o}n (\\textsc{Pesto}), a latent memory framework for long-horizon LLM agents that consolidates latent reasoning evidence across interaction rounds and carries it forward to subsequent reasoning and final-answer generation. We maintain this state through gated memory updates and integrate it into Transformer computation via memory-guided attention. To learn effective memory use, we align future predictions and internal representations with a full-context reference under masked reasoning histories, then train answer generation to follow memory-grounded conclusions under complete and partially masked reasoning contexts. Experiments across long-horizon reasoning benchmarks demonstrate consistent improvements in task performance and answer faithfulness over competitive baselines.",
+      "date": "2026-12-26",
+      "venue": "arXiv",
+      "authors": [
+        "Wenhao Yuan",
+        "Chenchen Lin",
+        "Jian Chen",
+        "Jinfeng Xu",
+        "Handi Chen",
+        "Zewei Liu",
+        "Edith Cheuk-Han Ngai"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.42603",
+      "arxiv": "2612.42603",
+      "title": "Failure Is Not a Score: When LLM-Agent Benchmarks Count Broken Runs",
+      "abstract": "Security benchmarks for tool-using LLM agents report how often an agent completes its task and how often an attack succeeds. Both numbers can come from runs that never worked. On twelve model endpoints, AgentDojo's ToolFilter defense brings attack success close to zero, but benign utility falls on every endpoint, by 44 to 100 percentage points. Logs and a controlled ablation trace the loss to two implementation faults, not to the idea of restricting tools: the serving stack drops tool definitions when tool calls are disabled, and the filter's question stays in the conversation, so the agent answers it instead of doing the task. Fixing both raises benign utility from 6 to 66 and from 5 to 58 of 97 tasks on two models. Under attack, the original filter's zero attack success comes from runs in which the injection reached the agent once in 97, whereas the fixed filter is exposed in 84 runs and still blocks 45 of the 54 attacks that succeed without a defense. Published AgentDyn logs show the same failure: on four of seven models, most attacked ToolFilter runs stop right after the filter step. Finally, when we inject provider faults into six benchmark harnesses, 85 of 140 unresolved fault conditions still produce a score that makes a model look less capable, less safe, or more secure. We propose exposure-aware reporting and a guard that admits a score only when its provider evidence is valid.",
+      "date": "2026-12-26",
+      "venue": "arXiv",
+      "authors": [
+        "Md Sharif Hossain",
+        "Sheikh Faez Mahmud",
+        "Khondokar Radwanur Rahman",
+        "Md Nahiduzzaman"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.42406",
+      "arxiv": "2612.42406",
+      "title": "Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning",
+      "abstract": "Humans reason about space by abstracting a scene into a mental model, forming conjectures within it, and building on what has worked before. Existing spatial agents, by contrast, answer each question with a pre-composed workflow over a set of perception tools. These tools cover many capabilities, from grounding objects to recovering depth and motion. Which of them a given question needs is hard to tell, so a designer fixes the choice by hand. Once the workflow runs, nothing checks whether a step was right, and the experience it carries across remains unchecked. Recursive self-improvement could address these gaps. In spatial reasoning, however, an agent that rewrites itself has no ground truth to tell improvement from drift. We present Spatial-RSI, a spatial harness that evolves itself while the underlying model stays fixed. Like human reasoning, this harness rests on three ideas: abstraction, conjecture, and recursion. Through abstraction, Spatial-RSI maps each query to a spatial problem it can test. Through conjecture, the harness treats every change to its workflow as a hypothesis and keeps the change after a test confirms it. Our simulator, SimSpace, supplies these tests by building simple scenes that pose the spatial problem and computing their answers from geometry. Through recursion, experience accumulates as tested structure that later revisions build on. Across nine spatial reasoning benchmarks spanning four domains, Spatial-RSI consistently improves the Gemma-4-31B backbone by 16.4 points on average, outperforms the strongest spatial agent by 5.1 points, and generalizes across backbones of different scales. Our further analysis of SimSpace and the self-evolving process shows that geometric feedback provides a solid foundation for harness self-improvement in agentic spatial reasoning.",
+      "date": "2026-12-25",
+      "venue": "arXiv",
+      "authors": [
+        "Yi Ge",
+        "Junru Lin",
+        "Yinyi Luo",
+        "Xirui Li",
+        "Zhaolong Su",
+        "Jia-Bin Huang",
+        "Heng Huang"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.42300",
+      "arxiv": "2612.42300",
+      "title": "DexHarness: Harness Learning for Dexterous Manipulation",
+      "abstract": "Recent frontier models have demonstrated the ability to control robots directly without a dedicated action model. However, recent studies have reported limited success on dexterous manipulation tasks that require fine coordination of multiple fingers. In this work, we investigate whether harness learning can improve the dexterous manipulation capabilities of frontier models without updating their weights. Inspired by the training paradigm of foundation models, we introduce DexHarness, an agent harness trained in two stages to support a wide range of dexterous manipulation tasks. During pre-training, a coding agent analyzes execution traces across tasks to develop shared manipulation principles and reusable tools. During post-training, the agent independently develops task-specific strategies in parallel, which are then integrated into a shared skill library. Across all 15 DexBench tasks, DexHarness improves the mean success rate of GPT-6.3 Astra from 44.7% to 76.3%, substantially outperforming previously reported robot action models. These gains also carry over to an earlier version of Astra without further harness optimization. Furthermore, DexHarness transfers to different robot embodiments in both simulation and the real world, despite differences in kinematics, camera configurations, and the number of hands. Our results suggest that the two-stage training paradigm of foundation models extends to harness learning. We further show that, with a suitable harness, agentic direct control is effective even on challenging dexterous manipulation tasks. We publicly release our code on the DexHarness project page.",
+      "date": "2026-12-25",
+      "venue": "arXiv",
+      "authors": [
+        "Dongjae Jeon",
+        "Hyunseung Kim",
+        "Kangwook Lee"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.41858",
+      "arxiv": "2612.41858",
+      "title": "CADre: Agentic CAD Reverse Engineering via Programmatic Geometry Inspection",
+      "abstract": "Reverse engineering 3D Computer-Aided Design (CAD) shapes is a fundamental challenge in modern engineering workflows, which aims to recover editable construction sequences from static geometry. Large language models are a natural fit for this task because they can synthesize procedural CAD programs, which can be represented as Python code. However, they cannot natively support 3D CAD as a modality, since there are no pretraining data comparable in scale and diversity to image and text data. Prior work bridges this modality gap by training 3D encoders to align geometry with the language model. Yet the alignment is itself a difficult task due to data scarcity, and these approaches tie the encoder to a fine-tuned model, precluding the use of frozen frontier LLMs. We observe that CAD geometry need not be learned as a new modality. An LLM can write programs to read or estimate its structures and dimensions, and render it to grasp the overall shape, so the input arrives entirely as text and images. Building on this observation, we propose CADre, a multi-agent framework for CAD reverse engineering that equips frontier LLMs with a Python environment and a renderer, allowing them to look at and query CAD shapes directly without training a 3D encoder. In our system, a cadre of specialized agents investigate the target geometry, generate CAD programs, and verify the resulting reconstructions collaboratively. Experiments on three CAD datasets show that our system substantially outperforms prior state-of-the-art methods by up to 39 IoU points on the hardest shapes.",
+      "date": "2026-12-25",
+      "venue": "arXiv",
+      "authors": [
+        "Chung-Shien Brian Wang",
+        "Ruyu Wang",
+        "Jonas Kälble",
+        "Dan Zhang",
+        "Jiayi Wang"
+      ],
+      "area": "sim"
+    },
+    {
+      "id": "ax-2612.41935",
+      "arxiv": "2612.41935",
+      "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+      "abstract": "Engram is a shared memory, finding-matching, and verification layer for tool-using AI agents. It stores bounded topic memories, verified query lessons, cause-indexed plans and findings, commit and test coverage, and provenance. For a candidate finding, Engram returns existing, new, or needs review, while current evidence, native duplicate search, and human review remain authoritative. Every reuse and prevented decision is recorded together with Engram's own retrieval, reread, and context-carry cost. We evaluate a deployment used by SQL Server engineering agents. The frozen store contains 21,150 active memory items and 467 plan templates. A golden replay answered three historical investigations correctly while blocking all seven misleading draft actions. On 73 historical duplicates and 377 distinct findings, a validated learned matcher flagged 41 duplicates with the correct item listed, merged none, and sent 138 distinct findings to review. A separate plan replay found a cause-compatible template for 212 of 365 eligible bugs (58.1%). Across 33 cost-complete live runs, Engram recorded 18,916.4 estimated credits of avoided work and cost 6,223.8 measured credits, yielding 12,692.6 net credits, or 2.2% of the counterfactual cost. Only nine runs were individually net-positive. A controlled first-time two-agent run reached 11.5% net savings. These results show that shared agent memory helps when reuse is specific, verifiable, and valuable enough to repay retrieval and review cost.",
+      "date": "2026-12-25",
+      "venue": "arXiv",
+      "authors": [
+        "Jyoti Leeka"
+      ],
+      "area": "general"
     },
     {
       "id": "doi-10.1142/s2301385028500811",
@@ -278,6 +593,20 @@
       "venue": "arXiv",
       "authors": [
         "Haotian Chen"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.41579",
+      "arxiv": "2612.41579",
+      "title": "CAVAL: Calibrated Runtime Action Verification for LLM Agents without a Trusted Runtime Reference",
+      "abstract": "Large language models (LLMs) are increasingly used as agents that complete tasks by interacting with external tools, applications, and resources. These interactions can expose agents to malicious instructions that steer their actions toward an adversary's objective. Some existing defenses derive a reference for acceptable behavior from the user task. That reference can reflect the adversary's objective when the task itself is malicious. Others use an instruction-following LLM to assess whether content or behavior is malicious. These judges may also be exposed to adversarial content, and their decisions alone do not establish a bound on interruptions to benign work. We present CAVAL (Calibrated Action Verification for Autonomous LLM agents), a runtime verifier that checks proposed actions before execution, without treating the user task as a trusted reference or relying on an instruction-following judge. CAVAL scores a graph of the execution history and proposed action using a relational graph neural network over frozen text embeddings. The scorer has 43K trainable parameters and takes a median of 12 ms on a GPU, with no generative-model calls. Split conformal calibration on held-out benign traces sets the intervention threshold and, under exchangeability, bounds the probability of a first false alarm on a benign trace in finite samples. Across seven suites from two benchmarks, CAVAL reduces injected-attack success from 38.4% to 5.3%. When the user task contains the adversary's objective, attack success falls from 80.6% to 26.7%, below the evaluated defenses. Benign task completion is 47.0%, comparable to state-of-the-art defenses, against 55.0% without a defense. These results show that execution history can support action verification before execution without a trusted task or an instruction-following judge.",
+      "date": "2026-12-24",
+      "venue": "arXiv",
+      "authors": [
+        "Nahom Birhan",
+        "Mahmoud Nazzal",
+        "Daniel Takabi"
       ],
       "area": "general"
     },
@@ -3286,95 +3615,6 @@
         "Arya Rahgozar"
       ],
       "area": "general"
-    },
-    {
-      "id": "ax-2611.39978",
-      "arxiv": "2611.39978",
-      "title": "A Data-Isolated Agent Harness for Analytical Workflows",
-      "abstract": "Externally hosted language models can help develop analyses even when the data and results must remain local. We present an agent harness that separates the construction of an analytical procedure from its execution on private data. One model role specifies the task in dialogue with the user, while another explores tool calls against an empty database created from an approved schema. The host freezes the operations required to produce the selected outputs into a parameterized pipeline. Execution on private data, including reporting and export, requires no model calls. A third model role, without tool access, supports minor revisions to the pipeline. The fixed sequence of operations can be inspected and reused, while SQL and the tools handle data-dependent computation. We demonstrate the generic harness in a chess case study by supplying a chess database, domain-specific tools exposed through the Model Context Protocol (MCP) and Skills, without modifying the harness itself. Chess was chosen for its analytical complexity, the availability of large public game collections, and its comparatively low privacy risks. Two applications use the author's own games: an analysis of game outcomes stratified by the evaluation of the first pawn-ending position, and the preparation of a dataset for subsequent analysis. The resulting pipelines illustrate how the same construction and replay mechanism supports both statistical analysis and research data preparation.",
-      "date": "2026-11-29",
-      "venue": "arXiv",
-      "authors": [
-        "Fredrik A. Dahl"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.39927",
-      "arxiv": "2611.39927",
-      "title": "Net-Reason: Benchmarking Accuracy and Token Cost on Table Reasoning for Network-Operations Agents",
-      "abstract": "Network-operations agents need to interpret technical evidence before recommending or executing changes. Reasoning over tables in standards, technical guides, and configuration references is one component of this capability, yet its accuracy and inference-time efficiency require targeted evaluation. We introduce Net-Reason, a table question-answering benchmark containing 503 human-verified questions grounded in 36 network technical documents of six source types. The benchmark covers four question categories: data extraction, aggregation, logic, and multi-row/multi-column reasoning. We evaluate five open-weight models (1.5-32B) under seven inference configurations (including base, instruct and reasoning). Reasoning variants improve mean G-Eval correctness scores over base counterparts by approximately 13-42 percentage points, while generating 2-15 times as many output tokens. Aggregation and multi-row/multi-column questions generally yield lower scores and require more tokens than data extraction and logic questions. Agentic pipelines based on ReAct and Plan-Execute-Verify exhibit similar trade-offs, although their effectiveness is model-dependent. At least one of the two pipelines improves mean correctness scores for four of the six evaluated models, with gains of up to nine percentage points, while generating 1.5-40 times as many output tokens. We further evaluate existing early-stopping methods and find that their answer-quality and token-saving trade-offs vary by question category. Net-Reason provides a controlled testbed for evaluating the trade-offs between correctness and token efficiency across model-level and pipeline-level reasoning approaches relevant to network operations.",
-      "date": "2026-11-29",
-      "venue": "arXiv",
-      "authors": [
-        "Yannis Belkhiter",
-        "Seshu Tirupathi",
-        "Giulio Zizzo",
-        "John D. Kelleher",
-        "Merim Dzaferagic"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.39796",
-      "arxiv": "2611.39796",
-      "title": "How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search",
-      "abstract": "Agentic search requires reasoning over evidence accumulated across interactions, yet the underlying language model is stateless across invocations. Existing approaches typically bridge this gap by carrying interaction histories across turns and applying post-training techniques. However, growing contexts can obscure earlier evidence and force the model to reconstruct search progress at each decision. Moreover, when supervision relies solely on final outcomes, training provides limited corrective feedback, leaving intermediate errors unaddressed and potentially reinforcing flawed reasoning or redundant actions. We introduce H-Search, a framework that addresses these challenges through the joint design of a stateful search harness and decision-level policy training. H-Search organizes multi-turn search into self-contained decisions: each model invocation conditions on the current structured state, with cross-turn dependencies preserved through explicit state transitions. This separation makes the same state-conditioned decision the basic unit of both search execution and policy supervision. To train within this structure, we develop harness-grounded on-policy self-distillation, where a frozen copy of the initial model uses privileged information about evidence coverage and termination readiness to provide dense token-level guidance along student-generated trajectories. The resulting policy operates within the same harness at inference without privileged information or teacher access. Across five open-domain benchmarks over Wikipedia, H-Search with a 27B backbone achieves 79.8% average recall, outperforming the evaluated same-backbone baselines by at least 11.2 percentage points. These results demonstrate the potential of coupling explicit search-state management with supervision at the level of individual decisions.",
-      "date": "2026-11-29",
-      "venue": "arXiv",
-      "authors": [
-        "Jiayuan Wang",
-        "Kaikai Wang",
-        "Weijun Huang",
-        "Jingkai Shao",
-        "Chen Shu",
-        "Xiaowen Zhang",
-        "Sutong Wang",
-        "Qingshi Zhou",
-        "Chen Yao",
-        "Shiping Wang"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.39546",
-      "arxiv": "2611.39546",
-      "title": "ScientistCrew: A Multi-Agent Crew of AI Scientists That Writes, Checks, and Polishes Your Paper",
-      "abstract": "Agentic science, in which language-model agents act as AI scientists, can now turn a research repository into a complete paper, but a draft that reads well is not a draft that is right: numbers drift from the data, citations describe a different paper, claims outgrow the experiments, and figures clip their own labels. We present ScientistCrew, an open-source multi-agent system of 30 specialist agents for automated scientific writing, organized the way a lab is. Every hand-off is checked in code before the next agent builds on it: numbers recompute from the raw results, citations are read against the papers they cite, claims are audited against a ledger of what the data supports, and figures and pages are inspected at print size. From a small study and two vision studies it wrote CVPR-format papers in which every number recomputes; its checks stopped 85 errors and flagged every planted miscitation and overclaim. A hand audit of the finished papers found few wrong numbers but claims wider than the study, which ScientistCrew now catches by recording what the study did not test. A writing agent is only as trustworthy as the hand-offs it checks. Project website: https://scientistcrew.github.io/scientistcrew/",
-      "date": "2026-11-29",
-      "venue": "arXiv",
-      "authors": [
-        "Thanh-Huy Nguyen",
-        "Ulas Bagci"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2612.32107",
-      "arxiv": "2612.32107",
-      "title": "Evolutionary scientific discovery with Decentralized Belief Agentic Network",
-      "abstract": "In scientific discovery loop, researchers propose hypotheses, obtain feedback from experiments, and revise their hypotheses accordingly. Recent advances in language-model-based multi-agent systems have demonstrated remarkable potential across diverse scientific domains. However, existing approaches predominantly rely on heuristic coordination through natural-language aggregation, debate or voting, without explicitly representing how individual agents evaluate competing hypotheses and revise their judgments in response to experimental evidence. Here we introduce Decentralized Belief Agentic Networks (DBAN), a framework for evolutionary scientific discovery through collective belief coordination. In DBAN, agents independently propose candidate scientific actions and express explicit beliefs over competing candidates. These beliefs are integrated through the closed-form solution of a variational information projection to guide experimental selection, while measured outcomes inform subsequent hypotheses and judgments. Across gene-perturbation design, molecular optimization and scientific computing, DBAN achieves consistently strong performance across heterogeneous model families. We further demonstrate that collective beliefs can preserve valuable hypotheses overlooked by text-based aggregation and prioritize candidate experiments in agreement with previously unseen outcomes. Together, these findings establish belief coordination as a principled mechanism for connecting distributed scientific reasoning with iterative hypothesis selection and experimental refinement, offering a path toward evolutionary scientific discovery.",
-      "date": "2026-11-29",
-      "venue": "arXiv",
-      "authors": [
-        "Yu Yao",
-        "Jiayi Dong",
-        "Chengxi Zhang",
-        "Zhenting Qi",
-        "Tianyu Wu",
-        "Bin Xing",
-        "Wenhao He",
-        "Athanasios Masouris",
-        "Abhirup Patra",
-        "Anirban Chandra",
-        "Vincent Kowalski",
-        "Jae Jin Kim",
-        "Detlef Hohl",
-        "Hadi Jamali-Rad",
-        "Yilun Du",
-        "Ju Li"
-      ],
-      "area": "science"
     }
   ]
 }
