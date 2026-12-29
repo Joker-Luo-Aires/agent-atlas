@@ -691,3 +691,21 @@ dialog::backdrop{background:#11182760;backdrop-filter:var(--frost);-webkit-backd
  .node-grid path,.branch-body>svg{stroke:CanvasText}
  :is(button,a,select,input,textarea,summary):focus-visible{outline:3px dashed Highlight;outline-offset:0}
 }
+
+/* Local research topics */
+#paper .progress:has([data-topic-paper]){flex-wrap:wrap;gap:8px}
+#paper [data-topic-paper]{margin-left:auto}
+:is([data-topic-editor],[data-topic-list]) form.actions{margin:0 0 16px}
+:is([data-topic-editor],[data-topic-list]) .spot-input{flex:1;min-width:110px;width:auto;margin:0}
+[data-topic-editor] label,[data-topic-list] summary{cursor:pointer}
+[data-topic-editor] label:hover,[data-topic-list] summary:hover{color:var(--blue)}
+[data-topic-editor] label span{flex:1;min-width:0}
+[data-topic-editor] label small{color:var(--muted)}
+[data-topic-editor] input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--active)}
+[data-topic-list] summary::marker{color:var(--muted)}
+[data-topic-list] details>section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+[data-topic-list] details>section:last-child .quick-row{border-bottom:0}
+@media(max-width:420px){
+ #paper [data-topic-paper]{padding-inline:10px}
+ [data-topic-list] .quick-row .ranks{display:none}
+}

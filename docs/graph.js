@@ -98,22 +98,25 @@ function subjectMap(){
  const route=routes.find(r=>r[0]===s.node);
  const size=5,pages=Math.ceil(matches.length/size);
  const page=Math.min(s.p,pages)||1;
+ const scopeLabel=s.node||s.networkTag||s.rank?'匹配的':'全部';
  return `<div class="atlas-layout">
  <section class="atlas-box">
- <div class="graph-tools">
+ <div class="graph-tools" tabindex="-1">
  ${select('graph-tag','选择技术标签',[['','全部技术标签'],...byUse.map(t=>[t,t+' · '+counts.get(t)])],'',s.networkTag)}
  ${select('graph-rank','中科院分区与 CCF 等级',ranksInScope,'',s.rank)}${graphReset()}</div>
+ ${matches.length?`<button class="graph-skip graph-matches" data-act="graph-skip" data-target="graph-results" aria-controls="graph-results">查看${scopeLabel} ${matches.length} 篇论文 ${ic('chevron-down',16)}</button>`:
+ `<button class="graph-skip graph-matches" data-act="graph-clear">暂无匹配论文，重置筛选 ${ic('rotate-ccw',15)}</button>`}
  <div class="network">
  <div class="node-head"><b>研究方向</b><span>共同收录</span><b>${s.node?'相关技术':'代表技术'}</b></div>
  <div class="node-grid">
  <div class="area-nodes">${nodes}</div>
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="线条越粗，该方向含有此标签的论文越多">${lines.join('')}</svg>
  <div class="tech-nodes">${tagList}</div></div></div>
- <div class="graph-note">${ic('info',15)}<span>选择方向和标签查看交集。连线越粗，匹配的论文越多。每篇可有多个标签。</span>
- <button class="graph-skip" data-act="graph-skip" data-target="graph-results">查看 ${matches.length} 篇 ${ic('chevron-down',14)}</button></div>
+ <div class="graph-note">${ic('info',15)}<span>选择方向和标签查看交集。连线越粗，匹配的论文越多。每篇可有多个标签。</span></div>
  </section>
- <section class="atlas-box graph-results" aria-label="关联论文" tabindex="-1">
- <div class="graph-title"><h2>${esc(title)}</h2><span role="status">${matches.length} 篇</span></div>
+ <section class="atlas-box graph-results" id="graph-results" aria-label="关联论文" tabindex="-1">
+ <div class="graph-title"><h2>${esc(title)}</h2><span role="status">${matches.length} 篇</span>
+ <button class="graph-skip" data-act="graph-skip" data-target="graph-tools">调整筛选 ${ic('arrow-up',14)}</button></div>
  ${route?`<a class="route-call" href="#paths?route=${s.node}">${ic('route',16)}${route[1]}${ic('chevron-right',15)}</a>`:''}
  <div class="map-entries">${matches.slice(size*(page-1),size*page).map(p=>`<div><a data-open ${withId(p.id)} href="${esc(link({id:p.id}))}" title="${esc(p.title)}">${esc(p.zh)}</a>
  <div class="map-source"><span title="${esc(p.venue)}">${esc(p.venue)}</span><time>${p.date.slice(0,4)}</time>${ranks(p)}</div></div>`).join('')||'<p>当前组合没有收录论文，请更换标签或分区。</p>'}</div>

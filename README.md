@@ -16,6 +16,8 @@
 
 搜索框左侧可选「综合」「题名」「作者」「摘要」或「来源」。在「作者」中输入 `Yue Li` 会匹配同一作者，查合著请用 `作者:Yue 作者:Li`。带字段的条件优先于下拉选择。摘要检索会显示命中片段，点片段可定位到详情中对应语言的摘要。
 
+综合检索包括中英文摘要，优先展示题录、标签与导读已经满足条件的论文。搜索 CFD 会扩展到 OpenFOAM，搜索 OpenFOAM 则保留该软件名。完整姓名有歧义时可以写 `作者:"Shunyu Yao"`。在论文库中点击详情的方向或技术标签会沿用已有筛选。摘要或 PDF 索引加载失败时，页面会显示提示，点「重试」可保留当前条件重新查询。雷达单独加载。
+
 列表上方可以切换列表、精简和网格视图。手机上点顶部的「…」切换精简列表。向下翻阅后，顶部会显示「回到检索」和「筛选」。在「阅读资料」里可以分别查找[能在站内阅读的 PDF](https://joker-luo-aires.github.io/agent-atlas/#library?resource=pdf)、[双语摘要](https://joker-luo-aires.github.io/agent-atlas/#library?resource=dual)、[带实验图表的导读](https://joker-luo-aires.github.io/agent-atlas/#library?resource=evidence)或[依据全文整理的导读](https://joker-luo-aires.github.io/agent-atlas/#library?resource=full)。图表筛选只统计本站导读里整理的实验表或图。
 
 | 想做什么 | 操作示例 |
@@ -32,6 +34,10 @@
 打开 [SR-Scientist](https://joker-luo-aires.github.io/agent-atlas/#library?id=srscientist) 可以先看问题、方法、关键发现和结论边界，再在「中文译文」和「英文原文」之间切换。实验表附原文页码。作者姓名旁可展开完整题录、分区依据与其他版本。
 
 ### 阅读原文
+
+桌面首次打开站内阅读器时会显示导读，已设置的阅读方式优先。手机点「文本」可以改成单栏阅读，选择会保留在这台设备。浏览器后退可从 PDF 回到原详情或列表，阅读相关论文后也可返回上一篇的位置。
+
+在带文字层的 PDF.js 原文或文本模式中，选中同一页的文字，点「摘录到笔记」。也可从「笔记」插入页码。摘录带有版本与页码，点笔记下方的页码可返回对应的在线 PDF。在支持高亮的浏览器，同页能唯一定位的原句会重新标亮。删除笔记中的对应摘录即可取消标亮。浏览器原生 PDF 查看器不支持这些操作，本机 PDF 的标记只记录文字和页码，需自行重新选取文件。
 
 列表的「原文」打开来源网页，「PDF」直接进入站内阅读器。阅读器优先打开允许嵌入的正式版，其次为可用的 arXiv 版本。核对数据时请留意版本和页码。论文详情左上角的「论文目录」可以跳转到题录、摘要、实验、笔记和引用关系等现有章节。详情的「复制链接」只分享单篇论文，保留整套检索条件时请复制列表页地址。
 
@@ -90,6 +96,14 @@
 
 ## 书架与跨设备同步
 
+打开书架可以继续上次阅读。在正式库论文详情的「论文目录」选择「阅读状态与专题」，可以把论文加入多个本机专题。通过「我的专题」按研究问题浏览。专题独立于书架，不随书架公开。
+
+对读有实验图表的论文时，可逐篇查看原始指标、实验条件和来源，Markdown 按当前显示的论文导出。不同任务和数据集的指标应分别理解。
+
+「我的笔记」支持导出便于阅读的 Markdown，或备份可恢复的 JSON。先处理未保存的冲突草稿，再备份。在另一设备打开「我的笔记 → 恢复备份」，选择文件、核对数量并确认。恢复只补空白笔记，跳过已有内容、草稿和未收录的论文。JSON 仅含本库已保存的笔记和必要标识，不包含专题、书架或阅读历史。恢复需要支持 Web Locks 的新版浏览器和 HTTPS 或本地预览环境。
+
+多个标签页同时修改同一篇笔记时，遇到冲突会保留两版供合并。存储不足时，请先导出 Markdown，避免关页丢失尚未保存的内容。
+
 最近阅读、本地笔记、关注词、对读选择、自评与保存的检索仅存于当前浏览器。清理站点数据前可在「我的笔记」导出 Markdown 备份。笔记不会随书架上传，也不包含在普通题录导出中。
 
 打开[我的书架](https://joker-luo-aires.github.io/agent-atlas/#shelf)即可查看已发布的论文与进度。无需登录、勾选、生成令牌或导入。网站优先使用同仓库 [bookshelf 分支](https://github.com/Joker-Luo-Aires/agent-atlas/blob/bookshelf/shelf.json)的公开记录，同时读取随 Pages 发布的同站快照和浏览器缓存。每篇以更新时间较新的状态为准，保留移除记录，避免旧副本恢复已删除的收藏。
@@ -144,6 +158,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 | `node scripts/check-exports.cjs` | 全库与候选的 BibTeX、RIS、Markdown 导出以及笔记隔离 |
 | `node scripts/check-library.cjs` | 日夜切换、对读选中状态与收藏独立性、桌面和手机宽度下的筛选、书架、阅读、对读及图谱跳转，需要 Playwright 和 Chrome |
 | `node scripts/check-scroll.cjs` | 用临时生成的 39 页文档和模拟译文检查连续滚动、双向跟随、缩放、跳页和续读，需要 Playwright 和 Chrome |
+| `node scripts/check-reading.cjs` | 弱网重试、筛选、浏览器返回、摘录标记与续读，需要 Playwright 和 Chrome |
+| `node scripts/check-workspace.cjs` | 多标签冲突、输入法、实验数据和对读导出一致性，需要 Playwright 和 Chrome |
+| `node scripts/check-topics.cjs` | 本机专题添加、移除、返回和公开书架隔离，需要 Playwright 和 Chrome |
+| `node scripts/check-notebook.cjs` | 笔记备份、恢复预览、并发与配额，需要 Playwright 和 Chrome |
 
 图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。站点标识使用原创 SVG 图形。
 

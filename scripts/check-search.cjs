@@ -42,11 +42,26 @@ function checkSearch(){
   assert(find('作者:Kuttler').some(p=>p.id==='rag'));
   assert.deepEqual(find('Li','author'),lib.filter(p=>p.authors.some(a=>/\bLi\b/i.test(a))));
   assert.deepEqual(find('作者:Yao'),lib.filter(p=>p.authors.some(a=>/\bYao\b/i.test(a))));
+  for(const name of ['Yue Li','Shunyu Yao','Heinrich Küttler']){
+    assert.deepEqual(find('作者:'+name),find(name,'author'),name);
+  }
+  first('作者:Shunyu Yao ReAct','react');
+  first('作者:Shunyu Yao 2023','react');
+  first('author:Shunyu Yao author:Jeffrey Zhao title:ReAct','react');
+  first('作者:Shunyu Yao "ReAct"','react');
+  assert.deepEqual(find('作者:Yao code'),find('作者:Yao "code"'));
+  assert.deepEqual(find('作者:MiniMax Code'),find('MiniMax Code','author'));
+  assert(!find('作者:Shunyu Yao -作者:Jeffrey Zhao').some(p=>p.id==='react'));
   assert.equal(find('ReAct 作者:Yao','title')[0].id,'react');
   assert.deepEqual(find('ICML 年份:2026','venue'),find('来源:ICML 年份:2026'));
   assert(find('rank:SCIE').every(p=>grades(p).index==='SCIE'));
   assert(find('CAD -综述').some(p=>p.id==='cadtests'));
   assert(find(articles.turboagent.problem).some(p=>p.id==='turboagent'));
+  assert.deepEqual(find('OpenFOAM'),find('"OpenFOAM"'));
+  const foam=find('OpenFOAM 多智能体');
+  assert(foam.some(p=>p.id==='chatcfd'));
+  assert(foam.every(p=>Object.values(p.keys).some(v=>typeof v==='string'&&v.includes('openfoam'))));
+  assert.equal(matchedAbstract(index.get('chatcfd'),'OpenFOAM 多智能体').match,'OpenFOAM');
   assert(!find('摘要:RAG').some(p=>p.id==='copilot'));
   const sr=index.get('srscientist');
   const snippet=matchedAbstract(sr,'abstract:"scientific equation discovery"');
@@ -60,20 +75,50 @@ function checkSearch(){
 
   const candidate={id:'sample',title:'Planning',authors:['Yue Zhang','Ana Li'],area:'design',
     date:'2025',abstract:'Leveraging a new test. A RAG-enabled workflow for heat transfer.'};
-  const paper={...candidate,id:'sample-library',level:1};
-  for(const p of [candidate,paper])p.keys=corpus(p);
+  const paper={...candidate,id:'sample-library',level:1,translation:'研究热传导与散热。'};
+  const sameName={...candidate,id:'sample-author',authors:['Yue Li']};
+  const metadata={...paper,id:'metadata',title:'Model',summary:'Planning for heat transfer',abstract:''};
+  const specific={...paper,id:'specific',abstract:'Solving the problem in OpenFOAM.'};
+  const acronyms={...paper,id:'acronyms',abstract:'CADBench, ChatCFD, LLMs and CoT.'};
+  const general={...paper,id:'general',title:'CFD',authors:['Ling Yue'],abstract:'Organizing answers while leveraging rapid learning.'};
+  for(const p of [candidate,paper,sameName,metadata,specific,acronyms,general])p.keys=corpus(p);
   const pair=[paper,candidate];
-  assert(!searchRows(pair,'Yue Li','author').length);
+  const people=[...pair,sameName];
+  assert.deepEqual(searchRows(people,'Yue Li','author'),[sameName]);
+  assert.deepEqual(searchRows(people,'作者:Yue Li'),[sameName]);
+  assert.deepEqual(searchRows(people,'author:"Yue Li"'),[sameName]);
+  assert.deepEqual(searchRows(people,'作者:Yue Li Planning'),[sameName]);
+  assert.deepEqual(searchRows(people,'Planning -作者:Yue Li'),pair);
   assert.equal(searchRows(pair,'作者:Yue 作者:Li').length,2);
-  assert.deepEqual(searchRows(pair,'"heat transfer"'),[candidate]);
+  assert.deepEqual(searchRows(pair,'"heat transfer"'),pair);
   assert.deepEqual(searchRows(pair,'"heat transfer"','abstract'),pair);
+  assert.deepEqual(searchRows(pair,'热传导'),[paper]);
+  assert.deepEqual(searchRows(pair,'Planning -热传导'),[candidate]);
+  assert.deepEqual(searchRows([...pair,metadata],'Planning "heat transfer"'),[metadata,...pair]);
+  assert.equal(matchedAbstract(metadata,'Planning "heat transfer"'),null);
+  assert.equal(matchedAbstract(paper,'热传导').lang,'zh-CN');
+  const hit=matchedAbstract(paper,'Planning "heat transfer"');
+  assert.equal(hit.lang,'en');
+  assert.equal(paper.abstract.slice(hit.from,hit.to),'heat transfer');
+  assert.deepEqual(searchRows([specific,general],'OpenFOAM'),[specific]);
+  assert.deepEqual(searchRows([specific,general],'CFD'),[general,specific]);
+  assert.deepEqual(searchRows([specific,general],'"CFD"'),[general]);
+  assert.equal(matchedAbstract(specific,'CFD').match,'OpenFOAM');
+  for(const word of ['GAN','SWE','RAG','API','Li']){
+    assert(!searchRows([general],word).length,word);
+    assert.equal(matchedAbstract(general,word),null);
+  }
+  for(const word of ['CAD','CFD','LLM','CoT']){
+    assert.deepEqual(searchRows([acronyms],word),[acronyms]);
+    assert.equal(matchedAbstract(acronyms,word).match,word);
+  }
   assert.equal(matchedAbstract(candidate,'RAG').match,'RAG');
   assert.equal(matchedAbstract(candidate,'Planning -摘要:air'),null);
   assert.equal(watched(candidate,['"heat transfer"','作者:Liu']).length,1);
   assert.equal(searchRows([candidate],'L3').length,0);
-  s.q='heat transfer';s.scope='abstract';
-  assert.deepEqual(results(pair),pair);
-  assert.deepEqual(searchRows(pair,s.q),[candidate]); // Quick find ignores the library dropdown.
+  s.q='heat transfer';s.scope='title';
+  assert.deepEqual(results(pair),[]);
+  assert.deepEqual(searchRows(pair,s.q),pair); // Quick find ignores the library dropdown.
   s.q='';s.scope='';
   const dates=['2025','2025-06','2025-01-02','2024','2025-06-03','2025-06-01'].map(date=>({...paper,date}));
   s.sort='old';
@@ -85,7 +130,10 @@ function checkSearch(){
   for(const p of all){
     // Duplicate titles and shared proceedings pages may legitimately retrieve multiple papers.
     assert(searchRows([p],p.title,'title').includes(p),p.title);
-    for(const author of p.authors)assert(searchRows([p],author,'author').includes(p),author);
+    for(const author of p.authors){
+      assert(searchRows([p],author,'author').includes(p),author);
+      assert(searchRows([p],'作者:'+author).includes(p),author);
+    }
     const links=[p.doi,p.edition,articles[p.id]?.url,...pdfVersions(p).map(v=>v.url)].filter(Boolean);
     for(const url of links){
       assert(searchRows(all,url).includes(p),p.id+' '+url);

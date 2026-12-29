@@ -16,7 +16,7 @@ function readerMenu(p){
  if(articles[p.id]?.evidence)sections.push(['experiment','实验表格']);
  if(p.detail||p.notes)sections.push(['reading:not(.experiment)',levels[p.level]]);
  if(p.detail?.chart)sections.push(['study','实验图表']);
- if(p.level)sections.push(['progress','阅读状态'],['notes','阅读笔记'],['map-jump','引用关系']);
+ if(p.level)sections.push(['progress','阅读状态与专题'],['notes','阅读笔记'],['map-jump','引用关系']);
  sections.push(['related','相关论文']);
  return select('section','跳转到论文段落',sections,ic(p.level?'book-open':'radar',17),'');
 }

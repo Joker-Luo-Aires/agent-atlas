@@ -149,24 +149,134 @@ function readerTools(p){
  return `${iconBtn('smaller','minus','减小字号',16)}<span>Aa</span>${iconBtn('larger','plus','增大字号',16)}
  ${iconBtn('write','notebook-text','跳到本机笔记',18)}${compareButton(p)}`;
 }
-function notesBox(p){
+function notesBox(){
  return `<div class="notes"><label for="my-note"><b>${ic('notebook-text',17)}阅读笔记</b><small>仅存此浏览器</small></label>
- <textarea id="my-note" rows="4" maxlength="16000" placeholder="研究问题、关键证据、值得尝试的实验…" spellcheck="false">${esc(read('note-'+p.id))}</textarea>
- <div><small role="status" id="note-status">输入时自动保存</small><button data-act="note-export" class="soft-link">${ic('download',14)}导出 Markdown</button></div></div>`;
+ <textarea id="my-note" rows="4" maxlength="16000" placeholder="研究问题、关键证据、值得尝试的实验…" spellcheck="false"></textarea>
+ ${noteTools('note-status')}</div>`;
 }
-function writeNote(p,text){
+function noteTools(status){
+ return `<div class="note-links" hidden></div><div class="note-tools"><small role="status" id="${status}"></small><button data-act="note-export" class="soft-link">${ic('download',14)}导出 Markdown</button></div>
+ <div class="note-recovery" hidden>
+ <small></small><textarea readonly rows="3" aria-label="本机已保存版本" placeholder="本机版本为空"></textarea>
+ <div class="actions"><button class="soft-link" data-note="merge">合并保存</button><button class="soft-link" data-note="retry">重试保存</button><button class="soft-link" data-note="discard">放弃草稿</button></div></div>`;
+}
+// Keep unresolved drafts per tab, independent of both dialogs and the shared saved copy.
+const noteDrafts=new Map(),draftKey='atlas-note-drafts-v1';
+try{
+ for(const [id,d] of JSON.parse(sessionStorage.getItem(draftKey)||'[]')){
+  if(typeof d?.text==='string'&&typeof d.base==='string')noteDrafts.set(id,d);
+ }
+}catch{/* Browser storage can be unavailable. In-memory drafts still survive navigation. */}
+function warnDrafts(e){
+ if(noteDrafts.size){e.preventDefault();e.returnValue=true}
+}
+if(noteDrafts.size)window.addEventListener('beforeunload',warnDrafts);
+function keepDraft(id,draft){
+ if(draft)noteDrafts.set(id,draft);else noteDrafts.delete(id);
+ if(noteDrafts.size)window.addEventListener('beforeunload',warnDrafts);
+ else window.removeEventListener('beforeunload',warnDrafts);
  try{
-  localStorage.setItem('atlas-note-'+p.id,text);
-  return '已保存到本机';
- }catch{return '保存失败，请先复制笔记'}
+  if(noteDrafts.size)sessionStorage.setItem(draftKey,JSON.stringify([...noteDrafts]));
+  else sessionStorage.removeItem(draftKey);
+ }catch{/* The open tab still has the draft and can export it. */}
 }
-function bindNote(p){
- const editor=$('#my-note');
+function storedNote(id){
+ try{return localStorage.getItem('atlas-note-'+id)??''}
+ catch{return null}
+}
+const savedNote=id=>storedNote(id)??noteDrafts.get(id)?.base??'';
+const noteEditors=id=>[...document.querySelectorAll('[data-note-id]')].filter(el=>el.dataset.noteId===id);
+function paintNote(id,message,remote=false){
+ const stored=storedNote(id),saved=stored??noteDrafts.get(id)?.base??'';
+ if(noteDrafts.get(id)?.text===stored)keepDraft(id,null);
+ const draft=noteDrafts.get(id),conflict=draft&&draft.base!==saved;
+ const text=draft?.text??saved;
+ for(const editor of noteEditors(id)){
+  const box=editor.parentElement,recovery=box.querySelector('.note-recovery');
+  const status=box.querySelector('[role=status]');
+  // Never replace a live selection, cursor or input-method composition.
+  if(editor.composing||remote&&!draft&&document.activeElement===editor&&document.hasFocus()&&editor.value!==text){
+   editor.deferred=true;
+   status.textContent='其他标签页有更新，继续输入将保留两版';
+   continue;
+  }
+  editor.deferred=false;
+  if(editor.value!==text)editor.value=text;
+  pdfReader.noteLinks(editor);
+  editor.noteBase=draft?.base??saved;
+  status.textContent=draft?(conflict?'有两个版本，尚未合并':'未保存，请重试或导出'):message||(editor.id==='my-note'?'输入时自动保存':'仅存此浏览器');
+  recovery.hidden=!draft;
+  if(!draft)continue;
+  const other=recovery.querySelector('textarea'),merge=recovery.querySelector('[data-note=merge]');
+  other.hidden=!conflict;
+  other.value=saved;
+  merge.hidden=!conflict||!saved||!text;
+  merge.disabled=(saved+'\n\n'+text).length>editor.maxLength;
+  recovery.querySelector('[data-note=retry]').textContent=conflict?'只保存草稿版':'重试保存';
+  recovery.querySelector('small').textContent=conflict?
+   '上方是本页草稿，下方是本机版本。'+(merge.disabled?'合并超过字数限制，请先导出。':'导出将保留两版。'):
+   '草稿暂留此页，关闭标签页前请导出。';
+ }
+ refreshNotebook(id);
+}
+function saveNote(id,text,base){
+ const draft={text,base};
+ keepDraft(id,draft);
+ // Serialize the read/check/write across tabs when Web Locks are available.
+ // Skip superseded keystrokes, but never silently replace a newer saved note.
+ function commit(){
+  if(noteDrafts.get(id)!==draft)return;
+  try{
+   const key='atlas-note-'+id,current=localStorage.getItem(key)??'';
+   if(current!==text&&current===base)localStorage.setItem(key,text);
+  }catch{/* Retain both versions and offer retry/export below. */}
+  paintNote(id,'已保存到本机');
+ }
+ if(navigator.locks)navigator.locks.request('atlas-note-'+id,commit).catch(commit);
+ else commit();
+}
+function bindNote(p,editor=$('#my-note')){
  if(!editor)return;
- editor.oninput=()=>{
-  $('#note-status').textContent=writeNote(p,editor.value);
+ const id=p.id,box=editor.parentElement;
+ editor.dataset.noteId=id;
+ paintNote(id);
+ editor.onblur=()=>{
+  if(editor.deferred&&!editor.composing&&!noteDrafts.has(id))paintNote(id,'已同步其他标签页的修改');
+ };
+ editor.addEventListener('compositionstart',()=>{editor.composing=true});
+ editor.addEventListener('compositionend',()=>{
+  editor.composing=false;
+  saveNote(id,editor.value,editor.noteBase);
+ });
+ editor.oninput=e=>{
+  if(e.isComposing||editor.composing){
+   keepDraft(id,{text:editor.value,base:editor.noteBase});
+   return;
+  }
+  saveNote(id,editor.value,editor.noteBase);
+ };
+ // The PDF dialog handles clicks locally, without document-level delegation.
+ box.querySelector('[data-act=note-export]').onclick=e=>{
+  e.stopPropagation();exportRows([p],'notes');
+ };
+ box.querySelector('.note-recovery').onclick=e=>{
+  const action=e.target.closest('[data-note]')?.dataset.note;
+  if(!action)return;
+  if(action==='discard'){
+   keepDraft(id,null);paintNote(id,'已放弃本页草稿');return;
+  }
+  const other=box.querySelector('.note-recovery textarea').value;
+  saveNote(id,action==='merge'?other+'\n\n'+editor.value:editor.value,other);
  };
 }
+globalThis.addEventListener?.('storage',e=>{
+ if(!index.size)return;
+ if(e.key===null||e.key==='atlas-compare')updateComparison();
+ if(e.key===null){
+  for(const el of document.querySelectorAll('[data-note-id]'))paintNote(el.dataset.noteId,'',true);
+  refreshNotebook();
+ }else if(e.key.startsWith('atlas-note-'))paintNote(e.key.slice('atlas-note-'.length),'已同步其他标签页的修改',true);
+});
 function quickRow(p,excerpt=''){
  return `<a class="quick-row" href="${esc(link({id:p.id}))}" data-open ${withId(p.id)}>
  <span><b>${esc(p.zh)}</b><small>${esc(excerpt||p.title)}</small></span>${ranks(p)}</a>`;
@@ -183,10 +293,21 @@ function rememberPaper(p){
  save('recent',JSON.stringify([p.id,...ids.slice(0,39)]));
 }
 const recent=()=>localArray('recent').map(id=>index.get(id)).filter(p=>p?.level);
-const annotated=()=>lib.filter(p=>read('note-'+p.id).trim());
+const annotated=()=>lib.filter(p=>noteDrafts.has(p.id)||savedNote(p.id).trim());
+function refreshNotebook(id){
+ const count=$('#note-count');
+ if(count){
+  if(!count.ids||!id)count.ids=new Set(annotated().map(p=>p.id));
+  else if(index.get(id)?.level&&(noteDrafts.has(id)||savedNote(id).trim()))count.ids.add(id);
+  else count.ids.delete(id);
+  count.textContent=count.ids.size;
+ }
+ if(panel.open&&panel.querySelector('.notebook'))notePanel();
+}
 function notebookLink(){
  return `<div class="shelf-extra"><button class="soft-link" data-act="history">${ic('history',16)}最近阅读</button>
- <button class="soft-link" data-act="notes">${ic('notebook-text',16)}我的笔记 · ${annotated().length}</button></div>`;
+ <button class="soft-link" data-act="topics">${ic('folder-open',16)}我的专题</button>
+ <button class="soft-link" data-act="notes">${ic('notebook-text',16)}我的笔记 · <span id="note-count">${annotated().length}</span></button></div>`;
 }
 function historyPanel(){
  const rows=recent();
@@ -196,15 +317,20 @@ function historyPanel(){
 }
 function notePanel(){
  const rows=annotated();
- popup('我的笔记',`<p>仅保存在此浏览器。导出的 Markdown 含论文信息、链接与笔记。</p>
- ${rows.length?`<button class="btn primary" data-act="all-notes">${ic('download',15)}导出全部 ${rows.length} 篇笔记</button>
+ const label=`${ic('download',15)}导出 Markdown · ${rows.length} 篇`;
+ const open=panel.open&&panel.querySelector('.notebook');
+ const button=open&&panel.querySelector('[data-act=all-notes]');
+ if(button&&rows.length)button.innerHTML=label;
+ else popup('我的笔记',`<p class="notebook">仅保存在此浏览器。导出的 Markdown 含论文信息、链接与笔记。</p>
+ ${typeof notebookActions==='function'?notebookActions():''}
+ ${rows.length?`<button class="btn primary" data-act="all-notes">${label}</button>
  <input type="search" class="spot-input" placeholder="搜索笔记或论文题名" aria-label="搜索笔记"><div class="note-list"></div>`:'<p>在论文详情中点笔记图标即可开始记录，无需先收藏。</p>'}`);
  if(!rows.length)return;
- const input=$('.spot-input');
+ const input=panel.querySelector('.spot-input');
  input.oninput=()=>{
   const q=normalize(input.value);
-  $('.note-list').innerHTML=rows.filter(p=>normalize(read('note-'+p.id)+' '+p.title+' '+p.zh).includes(q))
-   .map(p=>quickRow(p,read('note-'+p.id))).join('')||'<p>没有匹配的笔记。</p>';
+  $('.note-list').innerHTML=rows.filter(p=>normalize([noteDrafts.get(p.id)?.text,savedNote(p.id),p.title,p.zh].join(' ')).includes(q))
+   .map(p=>quickRow(p,noteDrafts.has(p.id)?'本页草稿 · '+noteDrafts.get(p.id).text:savedNote(p.id))).join('')||'<p>没有匹配的笔记。</p>';
  };
  input.oninput();
 }
@@ -242,7 +368,11 @@ function toMarkdown(p,note){
  const d=p.detail,a=p.level&&articles[p.id];
  const lines=['## '+(p.zh||p.title),p.zh?p.title:'',p.authors.join(', ')+' · '+p.venue+' · '+p.date+imprint(p),sourceLinks(p)];
  if(!p.level)lines.push('雷达候选，发表版本与研究内容尚待核实。');
- if(note)lines.push(p.summary,'### 我的笔记',$('#my-note')&&p.id===s.id?$('#my-note').value:read('note-'+p.id));
+ if(note){
+  const draft=noteDrafts.get(p.id),saved=savedNote(p.id);
+  lines.push(p.summary,'### 我的笔记',draft?.text??saved);
+  if(draft&&draft.text!==saved&&(saved||draft.base!==saved))lines.push('### 本机已保存版本',saved||'（空）');
+ }
  else if(a){
   const basis=a.basis==='全文'?'公开全文':a.en?'摘要':'题录';
   const survey=p.type==='综述';
@@ -289,7 +419,14 @@ function updateComparison(){
  const rows=chosenPapers();
  box.hidden=!rows.length;
  box.innerHTML=`<button data-act="compare" title="打开论文对读" aria-label="打开论文对读，已选 ${rows.length} 篇">${ic('scale',17)}<span>对读</span> ${rows.length}/3</button>${iconBtn('clear-compare','x','清空对读',15)}`;
+ const changed=panel.open&&panel.querySelector('.compare-changed');
+ if(changed){
+  const picks=[...panel.querySelectorAll('.picked [data-id]')];
+  changed.hidden=picks.length===rows.length&&picks.every((el,i)=>el.dataset.id===rows[i].id);
+  for(const pick of picks)pick.disabled=!changed.hidden;
+ }
  document.querySelectorAll('[data-act="compare-toggle"]').forEach(btn=>{
+  if(btn.closest('.picked'))return;
   const active=rows.some(p=>p.id===btn.dataset.id);
   if(btn.classList.contains('compare-entry')&&btn.getAttribute('aria-pressed')!==String(active)){
    btn.innerHTML=compareLabel(active);
@@ -304,31 +441,63 @@ function toggleCompare(id){
  const add=!ids.includes(id);
  if(add&&ids.length>=3){notify('最多同时对读 3 篇，请先移除一篇');return}
  ids=add?[...ids,id]:ids.filter(k=>k!==id);
- save('compare',JSON.stringify(ids));updateComparison();
+ if(save('compare',JSON.stringify(ids))===false)return notify('对读选择未更改，请检查本机存储权限或可用空间');
+ updateComparison();
  if(panel.open&&panel.classList.contains('compare'))return compare();
  if(paper.open)notify(add?'已加入对读 · '+ids.length+' / 3':'已移出对读');
 }
-function comparisonData(p){
+// Only the existing chart schema is in percent. Evidence tables contain
+// mixed units, so keep their labels, numeric strings, scope and row order.
+function comparisonExperiment(p){
+ const chart=p.detail?.chart;
+ if(chart)return {
+  title:chart.title,setup:chart.caption,rows:chart.rows.map(([label,n])=>[label,n+'%']),
+  links:[['定位原文',evidenceUrl(p)]]
+ };
+ return articles[p.id]?.evidence;
+}
+function comparisonCell(value,markdown=false){
+ if(typeof value==='string')return markdown?value:esc(value);
+ const {title,setup,columns,rows,analysis,caution,links}=value;
+ const table=columns?[columns,...rows]:rows;
+ if(markdown)return [title,setup,...table.map(row=>row.join(' · ')),analysis,caution,
+  links.map(([label,url])=>'['+label+'](<'+url+'>)').join(' · ')].filter(Boolean).join('<br>');
+ const body=table.map((row,i)=>{
+  const header=columns&&i===0;
+  return `<div role="row"${header?' class="measure-head"':''}>${row.map((v,j)=>`<span role="${header?'columnheader':j?'cell':'rowheader'}">${esc(v)}</span>`).join(' ')}</div>`;
+ }).join('');
+ return `<strong>${esc(title)}</strong><div class="refs">${esc(setup)}</div>
+ <div class="compare-measures" role="table" aria-label="${esc(title)}" data-cols="${table[0].length}">${body}</div>
+ ${analysis||caution?`<details><summary class="soft-link">统计口径与限制 ${ic('chevron-down',14)}</summary><div>${esc(analysis)}</div><div>${esc(caution)}</div></details>`:''}
+ <div class="refs">${links.map(([label,url])=>ext(url,esc(label),'soft-link')).join(' · ')}</div>`;
+}
+function comparisonData(p,withResults){
  const d=p.detail,a=articles[p.id];
  const section={specialist:2,scientist:2,'auto-manuf':2,airfoil:3,tss:2,scientist2:3,harness:2,datainter:2,caragents:2}[p.id]??1;
  return [
   ['研究问题',d?.question||a?.problem||p.zh],
   ['方法与任务',d?p.summary+' '+d.steps.join(' → '):a?.method||p.summary],
+  ...(withResults?[['实验数据 · 作者报告',comparisonExperiment(p)||'本站尚未整理这篇论文的实验数值，请核对原文。']]:[]),
   ['证据与解读',d?.sections[section][1]||p.notes?.[0]||a?.finding||'仅核对题录，实验设置与结论请查原文。'],
   ['复核要点',d?.sections.at(-1)[1]||p.notes?.[1]||a?.limit||a?.check||'检查样本来源、预算、基线和失败案例。'],
   ['查阅范围',d?.source||p.basis||(a?.basis?'据'+a.basis+'整理 · '+a.source:'仅核对题录')]
  ];
 }
+function comparisonMatrix(rows){
+ const withResults=rows.some(p=>p.detail?.chart||articles[p.id]?.evidence);
+ return rows.map(p=>comparisonData(p,withResults));
+}
 function compare(area=''){
  const g=guides[area];
  const rows=g?g.pair.map(k=>index.get(k)):chosenPapers();
- const data=rows.map(comparisonData);
+ const data=comparisonMatrix(rows);
  const intro=g?`<div class="comparison-intro"><b>${g.prompt}</b><p>${g.takeaway}</p></div>`:'';
  const table=rows.length<2?'':`<div class="table-wrap" tabindex="0"><table class="comparison" aria-label="论文对读">
  <thead><tr>${rows.map(p=>`<th scope="col"><a data-open ${withId(p.id)} href="${esc(link({id:p.id}))}">${esc(p.zh)} ${ic('arrow-up-right',14)}</a><small>${esc(p.venue)} · ${p.date.slice(0,4)}</small>${ranks(p)}</th>`).join('')}</tr></thead>
- <tbody>${data[0].map(([key],i)=>`<tr>${data.map((row,j)=>`<td><b>${key}</b><span class="compare-label">${esc(rows[j].zh)}</span>${esc(row[i][1])}</td>`).join('')}</tr>`).join('')}
+ <tbody>${data[0].map(([key],i)=>`<tr>${data.map((row,j)=>`<td><b>${key}</b><span class="compare-label">${esc(rows[j].zh)}</span>${comparisonCell(row[i][1])}</td>`).join('')}</tr>`).join('')}
  <tr>${rows.map(p=>`<td><span class="compare-label">${esc(p.zh)}</span>${ext(src(p),'核对原文','soft-link')}</td>`).join('')}</tr></tbody></table></div>`;
- const picks=g?'':`<div class="picked">${rows.map(p=>`<button data-act="compare-toggle" ${withId(p.id)} aria-label="移出对读 ${esc(p.zh)}">${esc(p.zh)} ${ic('x',14)}</button>`).join('')}</div>`;
+ const picks=g?'':`<div class="compare-changed" role="status" hidden>其他标签页已更改选择。${rows.length>=2?'导出仍按当前表格。':''}<button class="soft-link" data-act="compare">查看最新选择</button></div>
+ <div class="picked">${rows.map(p=>`<button data-act="compare-toggle" ${withId(p.id)} aria-label="移出对读 ${esc(p.zh)}">${esc(p.zh)} ${ic('x',14)}</button>`).join('')}</div>`;
  const topics=`<h3>专题对读</h3><div class="pair-grid">${Object.entries(guides).map(([area,g])=>`<button data-act="pair" data-area="${area}"><small>${areas[area][0]}</small>${g.prompt}</button>`).join('')}</div>`;
  popup('论文对读'+(g?' · '+areas[area][0]:''),`${intro}${picks}${table}
  ${rows.length<2?'<p>点论文卡片上的天平图标，挑选 2–3 篇论文。也可以从下方的专题开始。</p>'+topics:`<div class="actions"><button class="btn" data-act="compare-export" data-area="${area}">${ic('download',15)}导出对读 Markdown</button>
@@ -347,9 +516,12 @@ function comparisonReturn(){
  };
 }
 function exportComparison(area){
- const g=guides[area],rows=g?g.pair.map(k=>index.get(k)):chosenPapers();
- const data=rows.map(comparisonData);
- const dimensions=data[0].map(([key],i)=>[key,...data.map(row=>row[i][1])]);
+ // Export exactly the papers shown, even if another tab changed the shared selection.
+ const g=guides[area],ids=g?g.pair:[...panel.querySelectorAll('.comparison th [data-open]')].map(a=>a.dataset.id);
+ const rows=ids.map(k=>index.get(k));
+ if(rows.length<2||rows.some(p=>!p))return notify('请先选择至少两篇论文');
+ const data=comparisonMatrix(rows);
+ const dimensions=data[0].map(([key],i)=>[key,...data.map(row=>comparisonCell(row[i][1],true))]);
  const out=['# '+(g?g.prompt:'论文对读'),g?.takeaway||'','',markdownTable(['维度',...rows.map(p=>p.zh)],
   [...dimensions,['原文',...rows.map(p=>'<'+src(p)+'>')]]),'','实验条件不同，请勿直接按数值排名。','',
   ...rows.map(p=>'- '+p.title+' · '+p.venue+' · '+p.date+imprint(p)+' · '+sourceLinks(p)+(p.detail?' · [定位原文](<'+evidenceUrl(p)+'>)':''))];
@@ -366,7 +538,6 @@ function handleLearning(action,el,id){
   case 'notes':notePanel();break;
   case 'history':historyPanel();break;
   case 'clear-recent':save('recent','[]');historyPanel();break;
-  case 'note-export':exportRows([index.get(id)],'notes');break;
   case 'all-notes':exportRows(annotated(),'notes');break;
   case 'export':exportPanel();break;
   case 'download':exportRows(results(),el.dataset.type);break;

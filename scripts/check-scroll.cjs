@@ -40,6 +40,8 @@ async function check(){
   const offset=()=>stage.evaluate(el=>el.scrollTop);
   await tab.goto(origin+'/#library?id=cadreview');
   await tab.click('#paper .main-actions [data-act=read-pdf]');
+  await tab.waitForSelector('#pdf-intro');
+  await click('translate');
   await at(1);
   assert.equal(await tab.locator('.pdf-sheet').count(),39);
   await tab.fill('#pdf-jump input','3');

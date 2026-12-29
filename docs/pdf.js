@@ -46,17 +46,89 @@ const pdfReader=(()=>{
  const control=(name,icon,label)=>`<button type="button" data-pdf="${name}" title="${label}" aria-label="${label}">${ic(icon,18)}</button>`;
  const ctl=name=>get(`[data-pdf="${name}"]`);
  let session,observer,resizeTimer;
+ // Anchors are plain text, so editing, backup and Markdown export agree.
+ const markers=text=>[...text.matchAll(/【(正式版|arXiv 版|本机 PDF) · 第 (\d{1,5}) 页】(?:「([^」\n]+)」)?/g)];
+ function noteLinks(editor){
+  const list=editor.parentElement.querySelector('.note-links');
+  if(!list)return;
+  const links=new Set();
+  for(const [,label,n] of markers(editor.value)){
+   if(!+n)continue;
+   const kind=label==='正式版'?'published':label==='arXiv 版'?'arxiv':'local';
+   const p=index.get(editor.dataset.noteId);
+   if(kind==='local'||!p||!pdfVersions(p).some(v=>v.kind===kind&&v.mode==='js'&&(!v.pages||v.pages>=+n)))continue;
+   links.add(`<button type="button" class="soft-link" data-act="read-pdf" data-version="${kind}" data-page="${n}">${ic('book-open',14)}${label} · 第 ${n} 页</button>`);
+  }
+  const body=[...links].join('');
+  if(list.lastLinks!==body){list.innerHTML=body;list.lastLinks=body}
+  list.hidden=!body;
+  if(editor.id==='pdf-note'&&session?.sheets)highlightQuotes(session);
+ }
+ // Highlight only exact, single-page quotations that can still be located.
+ function highlightQuotes(s){
+  if(s!==session||!globalThis.CSS?.highlights||!globalThis.Highlight)return;
+  const ranges=[],quotes=markers(get('#pdf-note')?.value||'');
+  for(const [,label,n,quote] of quotes){
+   if(!quote||label!==pdfLabel(s.v)||s.v.kind==='local')continue;
+   const layer=s.sheets[n-1]?.querySelector('.textLayer,.pdf-text');
+   if(!layer)continue;
+   const walker=document.createTreeWalker(layer,NodeFilter.SHOW_TEXT);
+   const offsets=[];let text='';
+   for(let node;node=walker.nextNode();){
+    offsets.push({node,at:text.length});
+    text+=node.data.replace(/\s/g,'');
+   }
+   const key=quote.replace(/\s/g,''),start=text.indexOf(key),end=start+key.length-1;
+   if(start<0||key.length<2||text.indexOf(key,start+1)>=0)continue;
+   const locate=i=>{
+    const part=offsets.findLast(part=>part.at<=i);
+    let pos=i-part.at;
+    for(let j=0;j<part.node.length;j++)if(!/\s/.test(part.node.data[j])&&pos--===0)return [part.node,j];
+   };
+   const a=locate(start),b=locate(end);
+   if(!a||!b)continue;
+   const range=new Range();
+   range.setStart(...a);range.setEnd(b[0],b[1]+1);
+   ranges.push(range);
+  }
+  CSS.highlights.set('paper-quotes',new Highlight(...ranges));
+ }
+ function addAnchor(s,selection){
+  const editor=get('#pdf-note');
+  if(!editor||!s?.sheets)return;
+  const anchor='【'+pdfLabel(s.v)+' · 第 '+(selection?.page||s.page)+' 页】';
+  const entry=(editor.value.trim()?'\n\n':'')+anchor+(selection?'「'+selection.text+'」\n':' ');
+  showPane('notes');
+  if(editor.value.length+entry.length>editor.maxLength){
+   get('#pdf-saved').textContent='超出笔记字数限制，未插入。请缩短摘录。';
+   return;
+  }
+  editor.value+=entry;
+  editor.dispatchEvent(new Event('input'));
+  editor.focus();editor.scrollTop=editor.scrollHeight;
+ }
+ document.addEventListener('selectionchange',()=>{
+  if(!session?.sheets||!get('#pdf-note'))return;
+  const sel=window.getSelection();
+  const range=sel?.rangeCount&&!sel.isCollapsed?sel.getRangeAt(0):null;
+  const sheet=range?.startContainer.parentElement?.closest('#pdf-stage .pdf-sheet');
+  const text=sheet&&sheet.contains(range.endContainer)?sel.toString().replace(/\s+/g,' ').trim():'';
+  session.selection=text?{text,page:Number(sheet.dataset.page)}:null;
+  ctl('quote').hidden=!text;
+ });
  function release(){
   const prev=session;
   session=null;
   clearTimeout(resizeTimer);
   if(!prev)return;
+  globalThis.CSS?.highlights?.delete('paper-quotes');
   prev.dual?.destroy();
   prev.stage.onscroll=null;
   cancelAnimationFrame(prev.frameRequest);
   clearTimeout(prev.rememberTimer);
   if(prev.sheets){
    remember(prev);
+   if(prev.v.url)save('pdf-last-'+prev.p.id,prev.v.kind);
    for(const job of prev.active.values())discard(prev,job);
   }
   prev.load?.destroy().catch(()=>{});
@@ -68,18 +140,23 @@ const pdfReader=(()=>{
   observer?.disconnect();
   dialog.close();
   dialog.replaceChildren();
+  if(isShelf()&&!paper.open)renderContent();
  }
- dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ function exitReader(){
+  if(history.state?.reader)history.back();
+  else close();
+ }
+ dialog.addEventListener('cancel',e=>{e.preventDefault();exitReader()});
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&session?.sheets)remember(session);
  });
- function guide(p,detailNote){
+ function guide(p){
   return `<aside class="pdf-side" id="pdf-intro" aria-label="论文导读">
    <div class="pdf-by">${ranks(p)} ${esc(p.venue)} · ${esc(p.date.slice(0,4))}</div>
    <h3>${esc(p.zh||p.title)}</h3>${p.zh?`<p lang="en">${esc(p.title)}</p>`:''}
    ${readerGuide(p)}
    </aside>
-   ${p.level?`<aside class="pdf-side" id="pdf-notes" hidden><label for="pdf-note">阅读笔记</label><textarea id="pdf-note" rows="12" maxlength="16000" placeholder="记下关键证据和疑问…">${esc(detailNote?.value??read('note-'+p.id))}</textarea><small id="pdf-saved">仅存此浏览器</small></aside>`:''}`;
+   ${p.level?`<aside class="pdf-side" id="pdf-notes" hidden ${withId(p.id)}><div class="note-head"><label for="pdf-note">阅读笔记</label><button class="soft-link" data-pdf="anchor" hidden>插入页码</button></div><textarea id="pdf-note" rows="12" maxlength="16000" placeholder="记下关键证据和疑问…"></textarea>${noteTools('pdf-saved')}</aside>`:''}`;
  }
  function showPane(name,rememberChoice=false){
   const narrow=window.innerWidth<=850;
@@ -92,15 +169,16 @@ const pdfReader=(()=>{
   if(rememberChoice&&!narrow)save('pdf-pane',name);
   session?.dual?.visibility(name==='translate');
  }
- function open(p,page){
+ function open(p,page,fromHistory=false,kind){
   if(!p)return;
+  if(!fromHistory)history.pushState({reader:{id:p.id,page,kind}},'');
   const fromDetail=paper.open&&s.id===p.id;
-  const detailNote=fromDetail?$('#my-note'):null;
   if(!fromDetail&&p.level)rememberPaper(p);
   const all=pdfVersions(p),allowed=all.filter(v=>v.mode!=='external');
-  const version=(page&&allowed.find(v=>v.kind==='arxiv'))||allowed[0];
+  const version=((page||kind)&&allowed.find(v=>v.kind===(kind||'arxiv')))||allowed[0];
   const external=all.find(v=>v.mode==='external');
-  const pane=window.innerWidth<=850?'original':read('pdf-pane',read('pdf-guide')==='no'?'original':'translate');
+  const initialPane=read('pdf-guide')==='no'?'original':read('pdf-translator')?'translate':'guide';
+  const pane=window.innerWidth<=850?'original':read('pdf-pane',initialPane);
   dialog.className='';
   dialog.innerHTML=`<header class="pdf-top">
    <button data-pdf="exit" autofocus>${ic('chevron-left',19)}${fromDetail?'详情':'返回'}</button>
@@ -132,21 +210,15 @@ const pdfReader=(()=>{
     ${control('up','chevron-left','上一处匹配页')}${control('down','chevron-right','下一处匹配页')}${control('hide','x','关闭搜索')}
    </form>
    <div id="pdf-stage" tabindex="0" aria-label="原文阅读区"></div>
+   <button class="btn primary" data-pdf="quote" hidden>${ic('notebook-text',16)}摘录到笔记</button>
    <div class="pdf-info"><span id="pdf-status" role="status"></span>
    <a hidden id="pdf-full" target="_blank" rel="noopener noreferrer" title="打开适合用浏览器整页翻译的英文文本">英文全文 ${ic('arrow-up-right',14)}</a></div>
   </div><div id="pdf-split" role="separator" aria-orientation="vertical" aria-label="调整原文宽度" tabindex="0"></div>
-  <div id="pdf-guide"><aside id="pdf-translation" aria-label="中文翻译" hidden></aside>${guide(p,detailNote)}</div></div>`;
+  <div id="pdf-guide"><aside id="pdf-translation" aria-label="中文翻译" hidden></aside>${guide(p)}</div></div>`;
   bilingualReader.resize(dialog);
+  ctl('quote').onmousedown=e=>e.preventDefault();
   showPane(['guide','original','translate',...(p.level?['notes']:[])].includes(pane)?pane:'translate');
-  const editor=get('#pdf-note');
-  if(editor)editor.oninput=()=>{
-   const other=fromDetail?$('#my-note'):null;
-   if(other){
-    other.value=editor.value;
-    other.dispatchEvent(new Event('input'));
-    get('#pdf-saved').textContent=$('#note-status').textContent;
-   }else get('#pdf-saved').textContent=writeNote(p,editor.value);
-  };
+  if(p.level)bindNote(p,get('#pdf-note'));
   const select=get('#pdf-version');
   for(const [i,v] of allowed.entries())select.add(new Option(pdfLabel(v),String(i)));
   select.onchange=()=>load(p,allowed[select.value]);
@@ -180,7 +252,7 @@ const pdfReader=(()=>{
   observer.observe(get('#pdf-stage'));
   if(version)select.value=String(allowed.indexOf(version));
   load(p,version,Number(page));
-  if(!version)pick.click();
+  if(!version&&!fromHistory)pick.click();
  }
  function status(message){get('#pdf-status').textContent=message}
  function message(text,link,retry=false){
@@ -192,7 +264,10 @@ const pdfReader=(()=>{
  async function load(p,v,page,canRetry=true){
   release();
   const stage=get('#pdf-stage');
-  const s=session={p,v,stage,zoom:1,text:false,find:0,active:new Map()};
+  ctl('quote').hidden=true;
+  if(ctl('anchor'))ctl('anchor').hidden=true;
+  const preferText=window.innerWidth<=850&&!page&&v?.mode==='js'&&read('mobile-pdf-view')==='text';
+  const s=session={p,v,stage,zoom:1,text:preferText,find:0,active:new Map()};
   s.dual=bilingualReader.attach(dialog,s,n=>turn(s,n),()=>showPane('original'));
   const link=get('#pdf-link');
   stage.replaceChildren();
@@ -259,6 +334,7 @@ const pdfReader=(()=>{
    stage.replaceChildren(...s.sheets);
    stage.onscroll=()=>schedule(s);
    get('.pdf-commands').hidden=false;
+   if(ctl('anchor'))ctl('anchor').hidden=false;
    get('#pdf-jump span').textContent='/ '+s.doc.numPages;
    const offset=page?0:Number(read(s.key+'-offset','0'));
    layout(s,{page:s.page,offset:Number.isFinite(offset)?Math.max(-1,Math.min(1,offset)):0});
@@ -347,6 +423,7 @@ const pdfReader=(()=>{
   if(force||page!==s.page){
    s.page=page;
    get('#pdf-jump input').value=page;
+   if(ctl('anchor'))ctl('anchor').textContent='插入第 '+page+' 页';
    ctl('prev').disabled=page===1;
    ctl('next').disabled=page===s.sheets.length;
    const hint=s.text?'可尝试浏览器翻译，公式和分栏请对照原版':'进度仅记在此浏览器';
@@ -441,12 +518,13 @@ const pdfReader=(()=>{
     await job.paint.promise;
     if(stale())return;
     job.layer=new s.api.TextLayer({textContentSource:pdfPage.streamTextContent(),container:layer,viewport});
-    job.layer.render().catch(()=>{if(!stale())layer.remove()});
+    job.layer.render().then(()=>{if(!stale())highlightQuotes(s)}).catch(()=>{if(!stale())layer.remove()});
    }
    // Landscape inserts and extracted text can differ from the initial estimate.
    // Keep the line being read fixed when a sheet above it changes height.
    const anchor=position(s);
    box.replaceChildren(view);
+   if(s.text)highlightQuotes(s);
    s.dual.figures(page);
    const height=s.text?view.offsetHeight:parseFloat(view.style.height);
    if(!height)s.needsLayout=true;
@@ -512,11 +590,25 @@ const pdfReader=(()=>{
  }
  dialog.addEventListener('click',e=>{
   e.stopPropagation();
+  const link=e.target.closest('.note-links [data-version]');
+  if(link){
+   const target=pdfVersions(session.p).find(v=>v.kind===link.dataset.version&&v.mode==='js');
+   if(!target)return;
+   const page=Number(link.dataset.page);
+   showPane('original');
+   if(target===session.v&&session.sheets)turn(session,page);
+   else{
+    get('#pdf-version').value=String(pdfVersions(session.p).filter(v=>v.mode!=='external').indexOf(target));
+    load(session.p,target,page);
+   }
+   return;
+  }
   const btn=e.target.closest('[data-pdf]');
   if(!btn)return;
   const action=btn.dataset.pdf;
   const s=session;
-  if(action==='exit')return close();
+  if(action==='exit')return exitReader();
+  if(action==='anchor'||action==='quote')return addAnchor(s,action==='quote'?s?.selection:null);
   if(action==='file')return get('#pdf-file').click();
   if(btn.closest('.pdf-panes'))return showPane(action===dialog.dataset.pane?'original':action,true);
   if(action==='other-pdf'){
@@ -534,7 +626,10 @@ const pdfReader=(()=>{
   if(action==='prev'||action==='next')return turn(s,s.page+(action==='prev'?-1:1));
   if(action==='search'||action==='hide')return find(action==='search'&&get('#pdf-search').hidden);
   if(action==='up'||action==='down')return match(s,s.hit+(action==='up'?-1:1));
-  if(action==='text')s.text=!s.text;
+  if(action==='text'){
+   s.text=!s.text;
+   if(window.innerWidth<=850)save('mobile-pdf-view',s.text?'text':'page');
+  }
   else if(action==='fit')s.zoom=1;
   else if(action==='minus'||action==='plus')s.zoom=Math.min(3,Math.max(.65,Math.round(s.zoom*(action==='minus'?.8:1.25)*100)/100));
   else return;
@@ -549,5 +644,5 @@ const pdfReader=(()=>{
    e.preventDefault();turn(session,session.page+(e.key==='ArrowLeft'?-1:1));
   }
  });
- return {open,close};
+ return {open,close,noteLinks};
 })();

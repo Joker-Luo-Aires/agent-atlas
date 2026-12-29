@@ -107,7 +107,11 @@
  .pdf-commands{padding:6px 2px;gap:6px;flex-wrap:wrap}
  .pdf-commands>div{gap:0}
  .pdf-commands>div+div:before{margin-right:5px}
- #pdf-reader .pdf-commands button{font-size:12px;min-width:29px;min-height:32px}
+ #pdf-reader .pdf-commands button{font-size:13px;min-width:clamp(32px,10.6vw,44px);min-height:44px}
+ #pdf-reader .pdf-commands [data-pdf=text]{color:var(--accent);font-weight:600}
+ #pdf-jump input{min-height:34px}
+ .pdf-commands{padding-block:1px;gap:2px}
+ .pdf-commands>div+div:before{margin-right:2px}
  #pdf-reader .pdf-commands button:is([data-pdf=fit],[data-pdf=text]){padding-inline:5px}
  #pdf-jump input{width:2.4em}
  #pdf-status{font-size:11px}
@@ -115,7 +119,10 @@
 }
 @media(max-width:370px){
  .pdf-source svg{display:none}
- #pdf-reader .pdf-commands button{min-width:25px}
+ #pdf-reader .pdf-commands button{min-width:clamp(30px,10vw,37px)}
+ #pdf-reader .pdf-commands button:is([data-pdf=fit],[data-pdf=text]){padding-inline:3px}
+ .pdf-commands>div+div:before{display:none}
+ #pdf-jump{gap:2px}
  .pdf-commands{gap:3px}
 }
 /* Selection overlay using PDF.js text layer variables (Mozilla, Apache-2.0).

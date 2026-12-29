@@ -1,9 +1,25 @@
 'use strict';
 const foldSearch=str=>String(str).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const normalize=str=>foldSearch(str).replace(/[^\p{L}\p{N}]/gu,'');
-// Match abbreviations inside CADBench or ChatCFD but not "RAG" in "leveraging".
-const termsAsWords=new Set(['rag','fea','fem','mcp','rul','rl','ai','ml','mpc','acl','cad','cfd','cae','scie','esci']);
-const technicalWords=str=>str.matchAll(/[A-Z]{2,}(?=[A-Z][a-z]|[^a-zA-Z]|$)|[A-Z]?[a-z]+|[A-Z]+/g);
+// Short terms need boundaries. Keep CoT intact and recognise CADBench, ChatCFD and LLMs.
+const shortWord=word=>/^(?:[a-z]{1,3}|scie|esci)$/.test(word);
+function* technicalWords(str){
+ for(const m of str.matchAll(/[A-Za-z]+/g)){
+  const text=m[0],word=text.toLowerCase();
+  if(shortWord(word))yield [word,m.index];
+  if(!/[A-Z]/.test(text)||!/[a-z]/.test(text))continue;
+  for(const part of text.matchAll(/[A-Z]{2,}(?=[A-Z][a-z]|s$|$)|[A-Z]?[a-z]+|[A-Z]+/g)){
+   const term=part[0].toLowerCase();
+   if(term.length>1&&term!==word&&shortWord(term))yield [term,m.index+part.index];
+  }
+ }
+}
+const authorParts=new Map(),titleWords=new Set();
+function continuesName(name,word){
+ const companions=authorParts.get(word);
+ // A word like "code" may be a topic or part of the byline "MiniMax Code".
+ return companions&&(!titleWords.has(word)||name.every(w=>companions.has(w)));
+}
 const abstractSources=p=>[['zh-CN',articles[p.id]?.zh||p.translation],['en',articles[p.id]?.en||p.abstract]];
 function sourceKey(url){
  const [path,query]=url.split('#')[0].split('?');
@@ -29,18 +45,21 @@ function corpus(p){
   const parts=values.flat(Infinity).filter(Boolean);
   keys[key]=parts.map(normalize).join('|');
   const words=keys.words[key]=new Set();
-  for(const [token] of technicalWords(parts.join(' '))){
-   const word=token.toLowerCase();
-   if(termsAsWords.has(word))words.add(word);
-  }
+  for(const [word] of technicalWords(parts.join(' ')))words.add(word);
  }
  // A name token or a full name must match one author, not part of another name.
  keys.names=p.authors.map(name=>[normalize(name),...name.split(/\s+/).map(normalize),...foldSearch(name).split(/[^\p{L}]+/u)]);
+ for(const parts of keys.names)for(const word of new Set(parts)){
+  if(!authorParts.has(word))authorParts.set(word,new Set());
+  const companions=authorParts.get(word);
+  for(const token of parts)companions.add(token);
+ }
+ for(const word of foldSearch(p.title).split(/[^a-z]+/))titleWords.add(word);
  return keys;
 }
 const aliases=[
  ['多智能体','multi-agent','多代理','多人协作智能体'],['规划','planning'],['故障检测','fault detection'],['仿真','simulation'],['工程设计','engineering design'],['工具调用','tool use','tool calling'],
- ['计算流体力学','CFD','流体仿真','OpenFOAM','computational fluid dynamics'],['有限元','FEA','FEM','finite element'],['检索增强','RAG','retrieval augmented','Self-RAG'],
+ ['计算流体力学','CFD','流体仿真','computational fluid dynamics'],['有限元','FEA','FEM','finite element'],['检索增强','RAG','retrieval augmented','Self-RAG'],
  ['时间序列','时序','time series'],['压气机','compressor'],['记忆','memory'],['综述','survey','review'],
  ['智能体','agent'],['大语言模型','LLM','large language model'],['自主科研','自动科研','科学智能体','AI Scientist'],
  ['深度精读','核心精读','L3'],['重要解读','L2'],['普通收录','L1'],['强化学习','reinforcement learning','RL'],
@@ -49,9 +68,17 @@ const aliases=[
  ['贝叶斯优化','bayesian optimization'],['数字孪生','digital twin'],['模型预测控制','MPC'],
  ['代理模型','surrogate'],['剩余寿命','RUL','remaining useful life'],['基准','benchmark'],['设计','design']
 ].map(row=>row.map(normalize));
+// A broad CFD query can find software-specific papers. OpenFOAM itself is a narrower query.
+const expansions=new Map();
+for(const row of aliases){
+ const variants=row.includes('cfd')?[...row,'openfoam']:row;
+ for(const word of row)expansions.set(word,variants);
+}
 const fields={题名:'title',标题:'title',作者:'author',年份:'year',来源:'venue',标签:'tag',等级:'rank',doi:'doi',arxiv:'arxiv',摘要:'abstract',abstract:'abstract'};
 const weights={id:30,title:19,tag:15,author:12,venue:11,year:10,rank:10,summary:6,text:3};
-const mainFields=Object.keys(weights),radarFields=[...mainFields,'abstract'];
+const mainFields=Object.keys(weights),searchFields=[...mainFields,'abstract'];
+// Limit colon prefixes to supported fields so titles like "Agent S: An Open ..." stay searchable.
+const queryPattern=new RegExp('(-?)(?:('+[...Object.keys(fields),...mainFields].join('|')+'):\\s*)?("[^"]*"?|\\S+)','giu');
 function identifier(raw,field){
  if(field&&!['id','doi','arxiv'].includes(field))return;
  try{raw=decodeURIComponent(raw)}catch{}
@@ -68,29 +95,34 @@ function tokens(value,scope=''){
  const query=value.normalize('NFKC').replace(/[“”]/g,'"')
   .replace(/\b(doi|arxiv)\s+(?=10\.\d{4,9}\/|\d{4}\.\d{4,5})/gi,'$1:')
   .replace(/\bccf\s+([abc])\b/gi,'ccf$1').replace(/中科院\s*([1-4一二三四])\s*区/g,'中科院$1区');
- for(const hit of query.matchAll(/(-?)(?:(\p{L}+):\s*)?("[^"]*"?|\S+)/gu)){
+ for(const hit of query.matchAll(queryPattern)){
   const key=hit[2]?.toLowerCase();
-  const explicit=Object.hasOwn(fields,key)?fields[key]:Object.hasOwn(weights,key)?key:'';
-  const raw=key&&!explicit?key+':'+hit[3]:hit[3];
+  const explicit=fields[key]||key||'',raw=hit[3];
   const [field,word]=identifier(raw.replace(/^"|"$/g,''),explicit||scope)||[explicit||scope,normalize(raw)];
   if(!word)continue;
-  // In the author dropdown "Yue Li" must refer to one author. Repeated author: fields allow coauthors.
-  if(field==='author'&&!explicit&&!hit[1]){
-   const prev=terms.at(-1);
-   if(prev?.name){prev.name.push(word);continue}
-   terms.push({field,word,variants:[word],name:[word]});
+  // Join known name components in 作者:Yue Li. A new author: field starts a coauthor,
+  // and an unrelated keyword or quoted phrase (作者:Yao "ReAct") stays independent.
+  const prev=terms.at(-1),quoted=raw.startsWith('"');
+  if(prev?.name&&!explicit&&!hit[1]&&((scope==='author'&&!prev.exclude)||(!quoted&&continuesName(prev.name,word)))){
+   prev.name.push(word);
    continue;
   }
-  const variants=!raw.startsWith('"')&&!field&&aliases.find(row=>row.includes(word));
+  if(field==='author'&&!quoted){
+   terms.push({exclude:!!hit[1],field,word,variants:[word],name:[word]});
+   continue;
+  }
+  const variants=!quoted&&!field&&expansions.get(word);
   terms.push({exclude:!!hit[1],field,word,variants:variants||[word]});
  }
  return terms;
 }
-function relevance(p,terms,defaults=p.level?mainFields:radarFields){
- let score=0;
+function relevance(p,terms,defaults=searchFields){
+ let score=0,byAbstract=false;
  for(const {exclude,field,word,variants,name} of terms){
   let best=0;
   for(const key of field?[field]:defaults){
+   // Abstracts supplement missing terms without changing the scores of existing hits.
+   if(key==='abstract'&&best)break;
    const value=p.keys[key];
    if(!value)continue;
    const contains=v=>{
@@ -102,28 +134,30 @@ function relevance(p,terms,defaults=p.level?mainFields:radarFields){
     if(key==='author'&&(name||((field||v.length<=3)&&/^[a-z]+$/.test(v)))){
      return p.keys.names.some(parts=>name?name.every(w=>parts.includes(w)):parts.includes(v));
     }
-    return termsAsWords.has(v)?p.keys.words[key].has(v):value.includes(v);
+    return shortWord(v)?p.keys.words[key].has(v):value.includes(v);
    };
    const exact=contains(word);
    if(!exact&&(variants.length===1||!variants.some(contains)))continue;
+   if(key==='abstract'&&!field)byAbstract=true;
    let points=weights[key]||(key==='abstract'?2:30);
    if(key==='title'&&value.split('|').some(v=>v.startsWith(word)))points+=6;
    best=Math.max(best,points*(exact?1:.64));
   }
-  if(exclude?best:!best)return -1;
+  if(exclude?best:!best)return null;
   score+=best;
  }
- return score;
+ return {p,score,byAbstract};
 }
 function searchRows(base,q,scope=''){
  const parts=tokens(q,scope);
  if(!parts.length)return base.slice();
- return base.map(p=>[p,relevance(p,parts)]).filter(([,n])=>n>=0).sort((a,b)=>b[1]-a[1]).map(([p])=>p);
+ return base.map(p=>relevance(p,parts)).filter(Boolean)
+  .sort((a,b)=>a.byAbstract-b.byAbstract||b.score-a.score).map(row=>row.p);
 }
 // Compute offsets only for visible cards. Preserve punctuation and original spelling in the excerpt.
 function abstractSpan(str,word){
- if(termsAsWords.has(word)){
-  for(const m of technicalWords(str))if(m[0].toLowerCase()===word)return [m.index,m.index+m[0].length];
+ if(shortWord(word)){
+  for(const [term,i] of technicalWords(str))if(term===word)return [i,i+word.length];
   return;
  }
  const i=normalize(str).indexOf(word);
@@ -139,7 +173,7 @@ function abstractSpan(str,word){
 function matchedAbstract(p,q,scope=''){
  if(!q)return null;
  const terms=tokens(q,scope).filter(t=>!t.exclude&&(t.field==='abstract'||
-  (!p.level&&!t.field&&relevance(p,[t],mainFields)<0)));
+  (!t.field&&!relevance(p,[t],mainFields))));
  for(const t of terms)for(const word of new Set([t.word,...t.variants])){
   for(const [lang,str] of abstractSources(p)){
    if(!str)continue;
@@ -239,7 +273,7 @@ function showBookmarks(){
  ${bookmarks().map(([url,label],i)=>`<div class="pin-row"><a data-act="goto" href="${esc(url)}">${ic('search',16)}${esc(label)}</a>${iconBtn('unpin','trash2','移除检索',17,`data-item="${i}"`)}</div>`).join('')||'<p>还没有保存的检索。</p>'}`);
 }
 function navigation(){
- $('#nav').innerHTML=Object.entries(pages).map(([key,[name,icon]])=>`<a href="#${key}" ${s.view===key?'aria-current="page"':''}>${ic(icon,20)}<span>${name}</span>${key==='radar'?`<small>${feed.items.length}</small>`:key==='shelf'?'<small id="shelf-size"></small>':''}</a>`).join('');
+ $('#nav').innerHTML=Object.entries(pages).map(([key,[name,icon]])=>`<a href="#${key}" ${s.view===key?'aria-current="page"':''}>${ic(icon,20)}<span>${name}</span>${key==='radar'?`<small>${feed.checked?feed.items.length:''}</small>`:key==='shelf'?'<small id="shelf-size"></small>':''}</a>`).join('');
  $('#crumb').innerHTML=`${iconBtn('collapse','panel-left','折叠或展开侧边栏',19,`aria-controls="rail" aria-expanded="${!document.body.classList.contains('compact')}"`)}
  <a class="mini-brand" href="#library"><i class="monogram" aria-hidden="true"></i>Agent Atlas</a>
  <b>${pages[s.view][0]}</b><span id="section-label"></span>`;
@@ -264,7 +298,7 @@ function arrangeDesk(){
 function moreTools(){
  const tool=(act,icon,label)=>`<button data-act="${act}">${ic(icon,20)}${label}${ic('chevron-right',16)}</button>`;
  popup('更多工具',`<div class="tool-menu">
- ${tool('history','history','最近阅读')}${tool('bookmarks','folder-open','保存的检索')}${tool('notes','notebook-text','我的笔记')}
+ ${tool('history','history','最近阅读')}${tool('bookmarks','search','保存的检索')}${tool('topics','folder-open','我的专题')}${tool('notes','notebook-text','我的笔记')}
  ${$('.results')?tool('density',mode==='dense'?'layout-list':'rows3',mode==='dense'?'显示完整列表':'精简列表'):''}
  ${libPage()||isShelf()?tool('titles','book-text',read('title','zh')==='zh'?'英文题名优先':'中文题名优先'):''}
  <a data-act="goto" href="#library?rank=elite">${ic('star',20)}一区 / CCF A${ic('chevron-right',16)}</a>
@@ -286,20 +320,24 @@ function updateSide(){
  $('#shortcuts').innerHTML=`
  <a href="#library?rank=elite">${ic('star')}一区 / CCF A<small>${lib.filter(p=>rankMatch(p,'elite')).length}</small></a>
  <a href="#map?graph=cite&focus=mech">${ic('workflow')}论文引用</a>
- <button data-act="bookmarks">${ic('folder-open')}保存的检索</button>
+ <button data-act="bookmarks">${ic('search')}保存的检索</button>
+ <button data-act="topics">${ic('folder-open')}我的专题</button>
  <button data-act="notes">${ic('notebook-text')}我的笔记</button>`;
  updateComparison();
 }
 function help(){
  popup('使用指南',`<div class="standards">
  <h3>从一个研究问题开始</h3><p>打开<a data-act="goto" href="#paths">学习指南</a>选择研究方向。每个方向都有一条阅读路线、一组论文对读和四道自测题。点论文右上角的书签加入书架。</p>
- <h3>组合检索</h3><p>按 / 聚焦搜索框，Ctrl K 或 ⌘ K 随时搜索全库。搜索框左侧可选题名、作者、摘要或来源。作者按姓名中的完整单词匹配。空格连接多个条件，用双引号关闭同义词扩展，用减号排除。手写字段优先于左侧选项，也可粘贴 DOI 或 arXiv 链接。</p>
+ <h3>组合检索</h3><p>按 / 聚焦搜索框，Ctrl K 或 ⌘ K 随时搜索全库。综合检索包括中英文摘要，仅靠摘要命中的论文排在后面。搜索框左侧可限定题名、作者、摘要或来源，也可粘贴 DOI 或 arXiv 链接。</p>
+ <p>空格连接多个条件，用双引号关闭同义词扩展，用减号排除。手写字段优先于左侧选项。「作者:Shunyu Yao」按同一人的姓名匹配，「作者:Yao 作者:Zhao」检索共同署名的论文。</p>
  <div class="examples help-examples">${['CFD 多智能体','来源:ICML 年份:2026','作者:Yao "ReAct"','CAD -综述','标签:有限元','rank:CCFA'].map(q=>`<a data-act="goto" href="#library?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join('')}</div>
  <h3>找依据，做对比</h3><p>用「阅读资料」筛选站内 PDF、双语摘要、实验图表或按全文整理的导读。PDF 版本以阅读器为准，出版方可能限制访问。点「库内被引」查看当前选集内的引用关系。点「对读」选两到三篇横向比较。列表右上角可切换中英文主标题或导出全部匹配结果。</p>
  <h3>追踪前沿</h3><p><a data-act="goto" href="#radar">论文雷达</a>每天按题名筛选候选，检索智能体运行框架和效率时还会参考摘要。用「设置关注」创建本机关注词，再从匹配结果里挑选希望收录的论文。</p>
  <h3>双语摘要</h3><p>详情先显示研究问题、方法和关键发现。点「英文原文」核对作者措辞。输入「摘要:符号回归」或「abstract:"symbolic regression"」可检索已收录的摘要。</p>
  <h3>对照阅读 PDF</h3><p>打开 PDF 后点「译文」，选择浏览器翻译或兼容语言包（约 39 MB）。两者都在本机运行。悬停任一侧的段落，英文标黄，中文标浅蓝。点击段落可定位对照，看到数字提示时请核对原文。滚动任一栏可连续翻页，关闭「跟随」可分别滚动。手机上滑动译文即可跨页。若出版方只允许直接显示 PDF，请换用可读取的版本或本机文件。扫描页需先有文字层。</p>
- <h3>在其他设备上阅读</h3><p>打开<a data-act="goto" href="#shelf">我的书架</a>即可查看已发布的收藏和进度。新改动先存本机，站主可点「发布到公开书架」到 GitHub 确认。笔记、自测、保存的检索、最近阅读和对读选择只保存在此浏览器。</p>
+ <h3>专题与证据</h3><p>在论文目录选「阅读状态与专题」，同一篇可以加入多个本机专题。对读时，有实验图表的论文会展示作者报告的指标和条件。不同数据集和预算下的数字不能直接排名。</p>
+ <p>在支持文字提取的站内 PDF 中，选中同一页的文字后点「摘录到笔记」。也可以在笔记里插入当前页码。点笔记下方的页码可回到对应的在线版本。手机可以用「文本」切换到单栏阅读。</p>
+ <h3>在其他设备上阅读</h3><p>打开<a data-act="goto" href="#shelf">我的书架</a>查看已发布的收藏和进度。站主可点「发布到公开书架」到 GitHub 确认。笔记、专题和阅读历史只存本机。换设备前，到「我的笔记」备份 JSON，再在新设备恢复。恢复会跳过已有笔记。</p>
  <div class="actions"><button class="btn" data-act="bookmarks">保存的检索</button><button class="btn" data-act="notes">我的笔记</button><button class="btn" data-act="standards">分区说明</button>${ext('https://github.com/Joker-Luo-Aires/agent-atlas#readme','项目说明','btn')}</div></div>`);
 }
 function finder(){
@@ -309,7 +347,9 @@ function finder(){
  function show(){
   const q=input.value.trim(),items=searchRows(lib,q);
   active=0;
-  box.innerHTML=`<small>${q?'找到 '+items.length+' 篇':'推荐阅读'}</small>`+items.slice(0,7).map(p=>quickRow(p)).join('')+
+  const partial=missingData.has('abstracts');
+  const status=!q?'推荐阅读':partial?(items.length?'已匹配 '+items.length+' 篇':'检索未完成'):'找到 '+items.length+' 篇';
+  box.innerHTML=`<small role="status">${status}${partial?' · 摘要和导读暂未载入，结果可能不完整。':''}</small>`+items.slice(0,7).map(p=>quickRow(p)).join('')+
    (q?`<a class="soft-link" data-act="goto" href="#library?q=${encodeURIComponent(q)}">在论文库查看全部结果 ${ic('arrow-right',15)}</a>`:'');
   box.querySelector('a')?.classList.add('active');
  }
@@ -417,7 +457,7 @@ function watchRules(){
  return localArray('watch').filter(q=>typeof q==='string'&&q.length<=100&&tokens(q).some(t=>!t.exclude));
 }
 function watched(p,rules=watchRules()){
- return rules.filter(rule=>relevance(p,tokens(rule))>=0);
+ return rules.filter(rule=>relevance(p,tokens(rule)));
 }
 function watchPanel(){
  popup('关注新论文',`<form id="watch-form" class="standards">

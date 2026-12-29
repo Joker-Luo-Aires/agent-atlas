@@ -1,9 +1,9 @@
 /* Shared by the catalogue, the PDF reader and the standalone text view. */
 :root{
  color-scheme:light;
- --bg:#f3f1eb;--paper:#fffefa;--rail-bg:#ebe9e2;--soft:#f3f1eb;
- --ink:#262421;--body:#45433e;--muted:#68645c;--faded:#716d65;
- --line:#ddd9cf;--edge:#dedbd2;--accent:#a13e26;--active:#a64026;--tint:#f5e4da;--gold:#835715;
+ --bg:#f0f1ec;--paper:#fffefa;--rail-bg:#e7ebe5;--soft:#eff1ec;
+ --ink:#202925;--body:#3d4641;--muted:#5c6862;--faded:#66706a;
+ --line:#d5d9d1;--edge:#d9ded5;--accent:#a13e26;--active:#a64026;--tint:#f5e4da;--gold:#835715;
  --button:#302e2a;--button-text:#fffefa;--pressed:#e4e1d9;
  --card-shadow:0 1px 2px #37291309,0 3px 7px #37291304;
  --blue:var(--accent);--teal:var(--accent);--mint:var(--tint);--focus:var(--accent);

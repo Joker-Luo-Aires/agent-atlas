@@ -29,13 +29,15 @@ const shelfSync=(()=>{
  function update(id){
   const stamp=Math.max(Date.now(),(Date.parse(local[id]?.updated)||0)+1);
   local[id]={state:shelf.get(id)||null,updated:new Date(stamp).toISOString()};
-  save(storageKey,JSON.stringify(local));
-  if(!credential&&!busy)return;
+  const stored=save(storageKey,JSON.stringify(local));
+  if(stored)save('shelf',JSON.stringify([...shelf]));
+  if(!credential&&!busy)return stored;
   dirty=true;
-  if(!credential)return;
+  if(!credential)return stored;
   showState();
   clearTimeout(timer);
   timer=setTimeout(()=>run(),850);
+  return stored;
  }
  function feedback(id){
   const text=shelf.get(id)||'已移除';
@@ -261,6 +263,10 @@ popup('发布到公开书架',`<p>将公开以下 ${batch.length} 项改动。${
  }
  function start(){
   local=readChanges();
+  // The timestamped changes are authoritative even when the secondary cache failed.
+  for(const [id,entry] of Object.entries(local)){
+   if(entry.state)shelf.set(id,entry.state);else shelf.delete(id);
+  }
   for(const [id,state] of shelf)if(!local[id])local[id]={state,updated:epoch};
   try{
    const cache=checked(JSON.parse(read(remoteKey,'null')));
