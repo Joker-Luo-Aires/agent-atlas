@@ -154,14 +154,17 @@ function notesBox(p){
  <textarea id="my-note" rows="4" maxlength="16000" placeholder="研究问题、关键证据、值得尝试的实验…" spellcheck="false">${esc(read('note-'+p.id))}</textarea>
  <div><small role="status" id="note-status">输入时自动保存</small><button data-act="note-export" class="soft-link">${ic('download',14)}导出 Markdown</button></div></div>`;
 }
+function writeNote(p,text){
+ try{
+  localStorage.setItem('atlas-note-'+p.id,text);
+  return '已保存到本机';
+ }catch{return '保存失败，请先复制笔记'}
+}
 function bindNote(p){
  const editor=$('#my-note');
  if(!editor)return;
  editor.oninput=()=>{
-  try{
-   localStorage.setItem('atlas-note-'+p.id,editor.value);
-   $('#note-status').textContent='已保存到本机';
-  }catch{$('#note-status').textContent='保存失败，请先导出笔记'}
+  $('#note-status').textContent=writeNote(p,editor.value);
  };
 }
 function quickRow(p,excerpt=''){
@@ -211,28 +214,59 @@ function saveFile(name,body,mime='text/plain'){
  setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
 function ris(p){
- const type={preprint:'UNPB',journal:'JOUR',conference:'CONF',track:'CONF'}[kind(p)]||'GEN';
- const rows=[['TY',type],['TI',p.title],...p.authors.map(a=>['AU',a]),['PY',p.date.slice(0,4)],
-  [type==='JOUR'?'JO':'T2',p.venue],['VL',p.volume],['IS',p.issue],['SP',p.pages?.split(/[-–]/)[0]||p.articleNumber],['EP',p.pages?.split(/[-–]/)[1]],['DO',p.doi],['UR',src(p)],...(p.tags||[]).map(tag=>['KW',tag])];
- return rows.filter(([,v])=>v).map(([key,v])=>key+'  - '+v).join('\r\n')+'\r\nER  - \r\n';
+ // RIS uses CPAPER for an individual conference paper and CONF for the proceedings.
+ const type={preprint:'UNPB',journal:'JOUR',conference:'CPAPER',track:'CPAPER'}[kind(p)]||'GEN';
+ const [first,last]=p.pages?.split(/\s*[-–—]+\s*/)||[];
+ const aid=arxivId(p);
+ const rows=[['TY',type],['TI',p.title],...p.authors.map(a=>['AU',groupAuthor(a)?a+',':a]),['PY',p.date.slice(0,4)],
+  ['DA',p.date.length>4&&p.date.replaceAll('-','/')],[type==='JOUR'?'JO':type==='UNPB'?'DB':'T2',p.venue],
+  ['VL',p.volume],['IS',p.issue],['SP',first],['EP',last],['C7',p.articleNumber],['DO',p.doi],['UR',src(p)],
+  ...(p.tags||[]).map(tag=>['KW',tag])];
+ if(aid)rows.push(type==='UNPB'?['AN','arXiv:'+aid]:['L3','https://arxiv.org/abs/'+aid]);
+ return rows.filter(([,v])=>v).map(([key,v])=>key+'  - '+String(v).replace(/[\r\n]+/g,' ')).join('\r\n')+'\r\nER  - \r\n';
+}
+function markdownTable(header,rows){
+ const line=values=>'| '+values.map(v=>String(v).replaceAll('|','\\|').replace(/[\r\n]+/g,' ')).join(' | ')+' |';
+ return [header,header.map(()=>'---'),...rows].map(line).join('\n');
+}
+function sourceLinks(p){
+ const aid=arxivId(p),formal=formalUrl(p);
+ const doi=p.doi&&'https://doi.org/'+p.doi;
+ const links=[];
+ if(formal&&formal!==doi)links.push('[出版页](<'+formal+'>)');
+ if(doi)links.push('['+(kind(p)==='preprint'?'存档 DOI ':'DOI ')+p.doi+'](<'+doi+'>)');
+ if(aid)links.push('[arXiv '+aid+'](https://arxiv.org/abs/'+aid+')');
+ return links.join(' · ');
 }
 function toMarkdown(p,note){
- const d=p.detail;
- const lines=['## '+(p.zh||p.title),p.zh?p.title:'',p.authors.join(', ')+' · '+p.venue+' · '+p.date+imprint(p),
-  '<'+src(p)+'>',p.doi?'DOI '+p.doi:'',p.summary];
- if(note)lines.push('### 我的笔记',$('#my-note')&&p.id===s.id?$('#my-note').value:read('note-'+p.id));
- else if(d){
+ const d=p.detail,a=p.level&&articles[p.id];
+ const lines=['## '+(p.zh||p.title),p.zh?p.title:'',p.authors.join(', ')+' · '+p.venue+' · '+p.date+imprint(p),sourceLinks(p)];
+ if(!p.level)lines.push('雷达候选，发表版本与研究内容尚待核实。');
+ if(note)lines.push(p.summary,'### 我的笔记',$('#my-note')&&p.id===s.id?$('#my-note').value:read('note-'+p.id));
+ else if(a){
+  const basis=a.basis==='全文'?'公开全文':a.en?'摘要':'题录';
+  const survey=p.type==='综述';
+  lines.push('### 中文导读 · 据'+basis+'整理（AI 辅助）',a.problem,
+   (survey?'**梳理范围** ':'**研究方法** ')+(a.method||p.summary),
+   a.finding&&(survey?'**主要观点** ':'**主要发现** ')+a.finding,
+   a.limit?'**结论边界** '+a.limit:a.check&&'**复核要点** '+a.check,
+   a.url&&'摘要来源 · ['+a.source+'](<'+a.url+'>)');
+  const e=a.evidence;
+  if(e)lines.push('### '+e.title+' · 作者报告的数据',e.setup,markdownTable(e.columns,e.rows),e.analysis,e.caution,
+   e.links.map(([label,url])=>'['+label+'](<'+url+'>)').join(' · '));
+ }else lines.push(p.summary);
+ if(!note&&d){
   lines.push(d.question,d.steps.join(' → '),...d.sections.map(([head,body])=>'### '+head+'\n\n'+body));
-  if(d.chart)lines.push(d.chart.title,...d.chart.rows.map(([key,value])=>key+' · '+value+'%'),d.chart.caption);
-  lines.push(d.source,evidenceUrl(p));
- }else if(p.notes)lines.push(...p.notes,p.basis);
+  if(d.chart)lines.push('### '+d.chart.title+' · 作者报告的数据',...d.chart.rows.map(([key,value])=>key+' · '+value+'%'),d.chart.caption);
+  lines.push(d.source,'[定位原文](<'+evidenceUrl(p)+'>)');
+ }else if(!note&&p.notes)lines.push('### 重要解读',...p.notes,p.basis);
  return lines.filter(Boolean).join('\n\n');
 }
 function exportRows(rows,format){
  if(!rows.length)return;
  const out=rows.map(p=>format==='bib'?bib(p):format==='ris'?ris(p):toMarkdown(p,format==='notes'));
  const name=format==='notes'?'Agent-Atlas-notes':rows.length===1&&rows[0].level?'Agent-Atlas-'+rows[0].id:'Agent-Atlas-'+rows.length;
- saveFile(name+'.'+(format==='notes'?'md':format),out.join(format==='ris'?'\r\n':'\n\n')+'\n');
+ saveFile(name+'.'+(format==='notes'?'md':format),format==='ris'?out.join('\r\n'):out.join('\n\n')+'\n');
 }
 function exportPanel(){
  popup('导出检索结果',`<p>共 ${results().length} 篇，包含当前条件下的所有分页。Markdown 含现有中文导读，不含个人笔记。正式引用前请核对作者、卷期和页码。</p>
@@ -241,9 +275,11 @@ function exportPanel(){
 function chosenPapers(){
  return [...new Set(localArray('compare'))].map(k=>index.get(k)).filter(p=>p?.level).slice(0,3);
 }
-function compareButton(p){
+function compareButton(p,label=false){
  const active=chosenPapers().includes(p);
- return iconBtn('compare-toggle','scale',active?'从对读移除':'加入论文对读',17,`${withId(p.id)} aria-pressed="${active}"`);
+ const action=active?'从对读移除':'加入论文对读';
+ if(label)return `<button class="compare-entry" data-act="compare-toggle" ${withId(p.id)} aria-pressed="${active}" aria-label="${action}" title="${action}">${ic('scale',16)}对读</button>`;
+ return iconBtn('compare-toggle','scale',action,17,`${withId(p.id)} aria-pressed="${active}"`);
 }
 function updateComparison(){
  const box=$('#compare-bar');
@@ -267,14 +303,14 @@ function toggleCompare(id){
  if(paper.open)notify(add?'已加入对读 · '+ids.length+' / 3':'已移出对读');
 }
 function comparisonData(p){
- const d=p.detail;
+ const d=p.detail,a=articles[p.id];
  const section={specialist:2,scientist:2,'auto-manuf':2,airfoil:3,tss:2,scientist2:3,harness:2,datainter:2,caragents:2}[p.id]??1;
  return [
-  ['研究问题',d?.question||p.zh],
-  ['方法与任务',d?p.summary+' '+d.steps.join(' → '):p.summary],
-  ['证据与解读',d?.sections[section][1]||p.notes?.[0]||'当前为普通收录。请查原文实验设置与结果。'],
-  ['复核要点',d?.sections.at(-1)[1]||p.notes?.[1]||'检查样本来源、预算、基线和失败案例。'],
-  ['查阅范围',d?.source||p.basis||levels[p.level]]
+  ['研究问题',d?.question||a?.problem||p.zh],
+  ['方法与任务',d?p.summary+' '+d.steps.join(' → '):a?.method||p.summary],
+  ['证据与解读',d?.sections[section][1]||p.notes?.[0]||a?.finding||'仅核对题录，实验设置与结论请查原文。'],
+  ['复核要点',d?.sections.at(-1)[1]||p.notes?.[1]||a?.limit||a?.check||'检查样本来源、预算、基线和失败案例。'],
+  ['查阅范围',d?.source||p.basis||(a?.basis?'据'+a.basis+'整理 · '+a.source:'仅核对题录')]
  ];
 }
 function compare(area=''){
@@ -282,24 +318,35 @@ function compare(area=''){
  const rows=g?g.pair.map(k=>index.get(k)):chosenPapers();
  const data=rows.map(comparisonData);
  const intro=g?`<div class="comparison-intro"><b>${g.prompt}</b><p>${g.takeaway}</p></div>`:'';
- const table=rows.length<2?'':`<div class="table-wrap" tabindex="0"><table class="comparison">
- <thead><tr>${rows.map(p=>`<th><a data-open ${withId(p.id)} href="${esc(link({id:p.id}))}">${esc(p.zh)} ${ic('arrow-up-right',14)}</a><small>${esc(p.venue)} · ${p.date.slice(0,4)}</small>${ranks(p)}</th>`).join('')}</tr></thead>
- <tbody>${data[0].map(([key],i)=>`<tr>${data.map(row=>`<td><b>${key}</b>${esc(row[i][1])}</td>`).join('')}</tr>`).join('')}
- <tr>${rows.map(p=>`<td>${ext(src(p),'核对原文','soft-link')}</td>`).join('')}</tr></tbody></table></div>`;
- const picks=g?'':`<div class="picked">${rows.map(p=>`<button data-act="compare-toggle" ${withId(p.id)}>${esc(p.zh)} ${ic('x',14)}</button>`).join('')}</div>`;
+ const table=rows.length<2?'':`<div class="table-wrap" tabindex="0"><table class="comparison" aria-label="论文对读">
+ <thead><tr>${rows.map(p=>`<th scope="col"><a data-open ${withId(p.id)} href="${esc(link({id:p.id}))}">${esc(p.zh)} ${ic('arrow-up-right',14)}</a><small>${esc(p.venue)} · ${p.date.slice(0,4)}</small>${ranks(p)}</th>`).join('')}</tr></thead>
+ <tbody>${data[0].map(([key],i)=>`<tr>${data.map((row,j)=>`<td><b>${key}</b><span class="compare-label">${esc(rows[j].zh)}</span>${esc(row[i][1])}</td>`).join('')}</tr>`).join('')}
+ <tr>${rows.map(p=>`<td><span class="compare-label">${esc(p.zh)}</span>${ext(src(p),'核对原文','soft-link')}</td>`).join('')}</tr></tbody></table></div>`;
+ const picks=g?'':`<div class="picked">${rows.map(p=>`<button data-act="compare-toggle" ${withId(p.id)} aria-label="移出对读 ${esc(p.zh)}">${esc(p.zh)} ${ic('x',14)}</button>`).join('')}</div>`;
  const topics=`<h3>专题对读</h3><div class="pair-grid">${Object.entries(guides).map(([area,g])=>`<button data-act="pair" data-area="${area}"><small>${areas[area][0]}</small>${g.prompt}</button>`).join('')}</div>`;
  popup('论文对读'+(g?' · '+areas[area][0]:''),`${intro}${picks}${table}
  ${rows.length<2?'<p>点论文卡片上的天平图标，挑选 2–3 篇论文。也可以从下方的专题开始。</p>'+topics:`<div class="actions"><button class="btn" data-act="compare-export" data-area="${area}">${ic('download',15)}导出对读 Markdown</button>
  ${g?'<button class="btn" data-act="compare">我的对读</button>':''}<span class="refs">实验条件不同，请勿直接按数值排名。</span></div>`}`);
  panel.classList.add('compare');
 }
+// Restore the subject or personal comparison after checking a source paper.
+function comparisonReturn(){
+ if(!panel.open||!panel.classList.contains('compare'))return;
+ const area=panel.querySelector('[data-act=compare-export]')?.dataset.area;
+ const top=panel.scrollTop,left=panel.querySelector('.table-wrap')?.scrollLeft;
+ return ()=>{
+  compare(area);
+  panel.scrollTop=top;
+  if(left&&panel.querySelector('.table-wrap'))panel.querySelector('.table-wrap').scrollLeft=left;
+ };
+}
 function exportComparison(area){
  const g=guides[area],rows=g?g.pair.map(k=>index.get(k)):chosenPapers();
  const data=rows.map(comparisonData);
- const line=values=>'| '+values.map(v=>v.replaceAll('|','\\|').replaceAll('\n',' ')).join(' | ')+' |';
- const out=['# '+(g?g.prompt:'论文对读'),g?.takeaway||'','',line(['维度',...rows.map(p=>p.zh)]),line(['---',...rows.map(()=>'---')]),
-  ...data[0].map(([key],i)=>line([key,...data.map(row=>row[i][1])])),line(['原文',...rows.map(p=>'<'+src(p)+'>')]),'',
-  ...rows.map(p=>'- '+p.title+' · '+p.venue+' · '+p.date)];
+ const dimensions=data[0].map(([key],i)=>[key,...data.map(row=>row[i][1])]);
+ const out=['# '+(g?g.prompt:'论文对读'),g?.takeaway||'','',markdownTable(['维度',...rows.map(p=>p.zh)],
+  [...dimensions,['原文',...rows.map(p=>'<'+src(p)+'>')]]),'','实验条件不同，请勿直接按数值排名。','',
+  ...rows.map(p=>'- '+p.title+' · '+p.venue+' · '+p.date+imprint(p)+' · '+sourceLinks(p)+(p.detail?' · [定位原文](<'+evidenceUrl(p)+'>)':''))];
  saveFile('Agent-Atlas-compare.md',out.join('\n'));
 }
 function handleLearning(action,el,id){

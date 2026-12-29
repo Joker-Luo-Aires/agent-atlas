@@ -743,12 +743,12 @@
   },
   "gaia": {
     "problem": "智能体如何应对现实世界中的基础复杂问题？",
-    "finding": "GAIA 的问题对人类而言在概念上简单，但对大多数先进 AI 而言具有挑战性，作者表明，人类受访者在 GPT-4 配备插件的情况下分别获得 92% 和 15% 的准确率。",
+    "finding": "作者报告，在 GAIA 测试中，人类受访者的答题准确率为 92%，配备插件的 GPT-4 为 15%。",
     "check": "人类与智能体可以使用的工具、资料和时间是否一致？",
     "source": "ICLR",
     "url": "https://iclr.cc/virtual/2024/poster/18176",
     "en": "We introduce GAIA, a benchmark for General AI Assistants that, if solved, would represent a milestone in AI research. GAIA proposes real-world questions that require a set of fundamental abilities such as reasoning, multi-modality handling, web browsing, and generally tool-use proficiency. GAIA questions are conceptually simple for humans yet challenging for most advanced AIs: we show that human respondents obtain 92% vs. 15% for GPT-4 equipped with plugins. This notable performance disparity contrasts with the recent trend of LLMs outperforming humans on tasks requiring professional skills in e.g. law or chemistry. GAIA’s philosophy departs from the current trend in AI benchmarks suggesting to target tasks that are ever more difficult for humans. We posit that the advent of Artificial General Intelligence (AGI) hinges on a system’s capability to exhibit similar robustness as the average human does on such questions. Using GAIA’s methodology, we devise 466 questions and their answer. We release our questions while retaining answers to 300 of them to power a leader-board accessible at https://huggingface.co/gaia-benchmark.",
-    "zh": "我们介绍了 GAIA，一个通用人工智能助手的基准，若被解决，将标志着人工智能研究的一个里程碑。GAIA 提出了需要一系列基本能力（如推理、多模态处理、网络浏览以及一般工具使用熟练度）的现实世界问题。GAIA 的问题对人类而言在概念上简单，但对大多数先进 AI 而言具有挑战性，我们表明，人类受访者在 GPT-4 配备插件的情况下分别获得 92% 和 15% 的准确率。\n\n这一显著的性能差距与近年来大语言模型在需要专业技能的任务（例如法律或化学）上超越人类的趋势形成对比。GAIA 的哲学与当前 AI 基准的趋势背道而驰，后者倾向于针对对人类而言越来越困难的任务。我们主张，人工通用智能（AGI）的出现取决于系统在这些问题上展现出与普通人相当的鲁棒性。采用 GAIA 的方法，我们设计了 466 个问题及其答案。\n\n我们发布了这些问题，同时保留了其中 300 个问题的答案，以支持一个可在 https://huggingface.co/gaia-benchmark 访问的排行榜。",
+    "zh": "我们介绍了 GAIA，一个通用人工智能助手的基准，若被解决，将标志着人工智能研究的一个里程碑。GAIA 提出了需要一系列基本能力（如推理、多模态处理、网络浏览以及一般工具使用熟练度）的现实世界问题。GAIA 的问题对人类而言在概念上很简单，但对大多数先进 AI 系统仍有挑战。测试中，人类受访者的准确率为 92%，配备插件的 GPT-4 为 15%。\n\n这一显著的性能差距与近年来大语言模型在需要专业技能的任务（例如法律或化学）上超越人类的趋势形成对比。GAIA 的哲学与当前 AI 基准的趋势背道而驰，后者倾向于针对对人类而言越来越困难的任务。我们主张，人工通用智能（AGI）的出现取决于系统在这些问题上展现出与普通人相当的鲁棒性。采用 GAIA 的方法，我们设计了 466 个问题及其答案。\n\n我们发布了这些问题，同时保留了其中 300 个问题的答案，以支持一个可在 https://huggingface.co/gaia-benchmark 访问的排行榜。",
     "basis": "摘要"
   },
   "airfoilagent": {

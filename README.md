@@ -12,6 +12,10 @@
 
 ## 检索与阅读
 
+搜索框左侧可选「综合」「题名」「作者」「摘要」或「来源」。在「作者」中输入 `Yue Li` 会匹配同一作者，查合著请用 `作者:Yue 作者:Li`。带字段的条件优先于下拉选择。摘要检索会显示命中片段，点片段可定位到详情中对应语言的摘要。
+
+列表上方可以切换列表、精简和网格视图。手机上点顶部的「…」切换精简列表。向下翻阅后，顶部会显示「回到检索」和「筛选」。在「阅读资料」里可以分别查找[能在站内阅读的 PDF](https://joker-luo-aires.github.io/agent-atlas/#library?resource=pdf)、[双语摘要](https://joker-luo-aires.github.io/agent-atlas/#library?resource=dual)、[带实验图表的导读](https://joker-luo-aires.github.io/agent-atlas/#library?resource=evidence)或[依据全文整理的导读](https://joker-luo-aires.github.io/agent-atlas/#library?resource=full)。图表筛选只统计本站导读里整理的实验表或图。
+
 | 想做什么 | 操作示例 |
 | --- | --- |
 | 用多个关键词缩小范围 | [CFD 多智能体](https://joker-luo-aires.github.io/agent-atlas/#library?q=CFD+多智能体)，可结合方向、发表渠道、年份和等级筛选 |
@@ -21,11 +25,13 @@
 | 查摘要中的术语 | 用 `摘要:方程` 或 `abstract:"scientific equation discovery"` 单独搜索双语摘要，普通关键词仍优先查题录和导读 |
 | 回到上次的话题 | 选择「保存检索」，从快捷访问或使用指南中打开。条件将应用于最新正式库 |
 | 导入文献管理工具 | 列表右上角下载按钮可批量导出全部匹配项，支持 BibTeX、RIS 和含中文导读的 Markdown |
-| 对照论文证据 | 点击天平图标选择 2–3 篇，比较方法、证据、复核要点与来源，支持 Markdown 导出 |
+| 对照论文证据 | 点「对读」选择 2–3 篇，比较方法、证据、复核要点与来源，支持 Markdown 导出。手机上按维度纵向排列，点题名查看详情后可回到对读表 |
 
 打开 [SR-Scientist](https://joker-luo-aires.github.io/agent-atlas/#library?id=srscientist) 可以先看问题、方法、关键发现和结论边界，再在「中文译文」和「英文原文」之间切换。实验表附原文页码。作者姓名旁可展开完整题录、分区依据与其他版本。
 
 ### 阅读原文
+
+列表的「原文」打开来源网页，「PDF」直接进入站内阅读器。阅读器优先打开允许嵌入的正式版，其次为可用的 arXiv 版本。核对数据时请留意版本和页码。论文详情左上角的「论文目录」可以跳转到题录、摘要、实验、笔记和引用关系等现有章节。详情的「复制链接」只分享单篇论文，保留整套检索条件时请复制列表页地址。
 
 打开 [SPADA](https://joker-luo-aires.github.io/agent-atlas/#library?id=spada)，点首页缩略图或「阅读 PDF」查看 ICML 论文集原文。点「译文」开启英中对照，宽屏下左侧保留原版 PDF，右侧连续显示中文。拖动中间分隔条调宽，双击恢复 60% 的原文宽度。手机上点「原文」「译文」切换，上下滑动即可跨页阅读。可以随时切换到「导读」或「笔记」。
 
@@ -127,7 +133,15 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 
 打开[本地预览](http://127.0.0.1:8080)。手动刷新候选可运行 `python scripts/radar.py`。
 
-已安装 Node.js 时，可运行 `node scripts/check-web.cjs` 离线检查检索、题录、阅读路线、研究脉络、引用标注、论文段落和译文术语。装有 Playwright 和 Chrome 时，可运行 `node scripts/check-scroll.cjs`，用临时生成的 39 页文档和模拟译文检查连续滚动、双向跟随、独立滚动、缩放、跳页和续读。
+使用 Node.js 离线运行以下检查。
+
+| 命令 | 检查范围 |
+| --- | --- |
+| `node scripts/check-web.cjs` | 题录、阅读路线、研究脉络、引用标注、论文段落和译文术语 |
+| `node scripts/check-search.cjs` | 题名、作者、缩写边界、摘要片段、排序及 DOI、arXiv 和来源链接识别 |
+| `node scripts/check-exports.cjs` | 全库与候选的 BibTeX、RIS、Markdown 导出以及笔记隔离 |
+| `node scripts/check-library.cjs` | 桌面和手机宽度下的筛选、书架、阅读、对读及图谱跳转，需要 Playwright 和 Chrome |
+| `node scripts/check-scroll.cjs` | 用临时生成的 39 页文档和模拟译文检查连续滚动、双向跟随、缩放、跳页和续读，需要 Playwright 和 Chrome |
 
 图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页插图使用 AI 生成，主题为阅读论文的智能体。
 

@@ -47,6 +47,12 @@ function formalUrl(p){
  if(p.edition&&!p.edition.includes('kdd2026.kdd.org/papers'))return p.edition;
  return p.doi?'https://doi.org/'+p.doi:p.edition
 }
+// Keep credited group names together when a citation manager parses author names.
+const groupAuthor=name=>name==='MiniMax Code'||name==='Valen Team';
+function bibText(value){
+ const special={'\\':'\\textbackslash{}','~':'\\textasciitilde{}','^':'\\textasciicircum{}'};
+ return String(value).replace(/[\r\n]+/g,' ').replace(/[\\~^{}&%#$_]/g,c=>special[c]||'\\'+c);
+}
 function publicationLinks(p){
  const doi=p.doi&&'https://doi.org/'+p.doi;
  const aid=arxivId(p);

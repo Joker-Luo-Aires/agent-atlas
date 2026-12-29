@@ -73,13 +73,13 @@ const pdfReader=(()=>{
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&session?.sheets)remember(session);
  });
- function guide(p){
+ function guide(p,detailNote){
   return `<aside class="pdf-side" id="pdf-intro" aria-label="论文导读">
    <div class="pdf-by">${ranks(p)} ${esc(p.venue)} · ${esc(p.date.slice(0,4))}</div>
    <h3>${esc(p.zh||p.title)}</h3>${p.zh?`<p lang="en">${esc(p.title)}</p>`:''}
    ${readerGuide(p)}
    </aside>
-   ${p.level?`<aside class="pdf-side" id="pdf-notes" hidden><label for="pdf-note">阅读笔记</label><textarea id="pdf-note" rows="12" maxlength="16000" placeholder="记下关键证据和疑问…">${esc($('#my-note')?.value??read('note-'+p.id))}</textarea><small id="pdf-saved">仅存此浏览器</small></aside>`:''}`;
+   ${p.level?`<aside class="pdf-side" id="pdf-notes" hidden><label for="pdf-note">阅读笔记</label><textarea id="pdf-note" rows="12" maxlength="16000" placeholder="记下关键证据和疑问…">${esc(detailNote?.value??read('note-'+p.id))}</textarea><small id="pdf-saved">仅存此浏览器</small></aside>`:''}`;
  }
  function showPane(name,rememberChoice=false){
   const narrow=window.innerWidth<=850;
@@ -94,13 +94,16 @@ const pdfReader=(()=>{
  }
  function open(p,page){
   if(!p)return;
+  const fromDetail=paper.open&&s.id===p.id;
+  const detailNote=fromDetail?$('#my-note'):null;
+  if(!fromDetail&&p.level)rememberPaper(p);
   const all=pdfVersions(p),allowed=all.filter(v=>v.mode!=='external');
   const version=(page&&allowed.find(v=>v.kind==='arxiv'))||allowed[0];
   const external=all.find(v=>v.mode==='external');
   const pane=window.innerWidth<=850?'original':read('pdf-pane',read('pdf-guide')==='no'?'original':'translate');
   dialog.className='';
   dialog.innerHTML=`<header class="pdf-top">
-   <button data-pdf="exit" autofocus>${ic('chevron-left',19)}详情</button>
+   <button data-pdf="exit" autofocus>${ic('chevron-left',19)}${fromDetail?'详情':'返回'}</button>
    <h2 id="pdf-title">${esc(p.zh||p.title)}</h2>
    <div class="pdf-panes" role="group" aria-label="阅读模式">
     <button data-pdf="original" aria-controls="pdf-stage">原文</button>
@@ -132,17 +135,17 @@ const pdfReader=(()=>{
    <div class="pdf-info"><span id="pdf-status" role="status"></span>
    <a hidden id="pdf-full" target="_blank" rel="noopener noreferrer" title="打开适合用浏览器整页翻译的英文文本">英文全文 ${ic('arrow-up-right',14)}</a></div>
   </div><div id="pdf-split" role="separator" aria-orientation="vertical" aria-label="调整原文宽度" tabindex="0"></div>
-  <div id="pdf-guide"><aside id="pdf-translation" aria-label="中文翻译" hidden></aside>${guide(p)}</div></div>`;
+  <div id="pdf-guide"><aside id="pdf-translation" aria-label="中文翻译" hidden></aside>${guide(p,detailNote)}</div></div>`;
   bilingualReader.resize(dialog);
   showPane(['guide','original','translate',...(p.level?['notes']:[])].includes(pane)?pane:'translate');
   const editor=get('#pdf-note');
   if(editor)editor.oninput=()=>{
-   const other=$('#my-note');
+   const other=fromDetail?$('#my-note'):null;
    if(other){
     other.value=editor.value;
     other.dispatchEvent(new Event('input'));
     get('#pdf-saved').textContent=$('#note-status').textContent;
-   }
+   }else get('#pdf-saved').textContent=writeNote(p,editor.value);
   };
   const select=get('#pdf-version');
   for(const [i,v] of allowed.entries())select.add(new Option(pdfLabel(v),String(i)));

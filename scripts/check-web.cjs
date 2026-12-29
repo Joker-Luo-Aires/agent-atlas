@@ -244,6 +244,16 @@ function check(){
   assert(find('rank:CCF A').every(p=>grades(p).ccf==='A'));
   assert(find('中科院 1 区').every(p=>grades(p).cas===1));
   assert(find('CAD -综述').every(p=>p.type!=='综述'));
+  assert.deepEqual(searchRows(lib,'Li','author'),lib.filter(p=>p.authors.some(name=>/\bLi\b/i.test(name))));
+  assert(!searchRows(lib,'RAG','abstract').some(p=>p.id==='copilot'));
+  assert.equal(find('https://doi.org/10.48550/arXiv.2210.03629')[0].id,'react');
+  assert(bib(gym).includes('eprint = {2509.08755}'));
+  assert(hasResource(sr,'dual')&&hasResource(sr,'pdf')&&hasResource(sr,'evidence'));
+  assert(comparisonData(sr).some(([,v])=>v===articles.srscientist.finding));
+  for(const p of lib){
+    if(p.articleNumber)assert(ris(p).includes('C7  - '+p.articleNumber));
+    assert(!comparisonData(p).flat().join(' ').includes('undefined'));
+  }
   console.log('Web checks passed for',lib.length,'papers, both citation columns,',routes.length,'routes and',questions.size,'questions.');
 }
 vm.runInContext('('+check.toString()+')()',context,{filename:'check-web.cjs'});

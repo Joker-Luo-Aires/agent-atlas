@@ -2,12 +2,33 @@
 let articles={};
 function libraryOverview(){
  const totals=[
-  ['library-big','已收录文献',lib.length,'#library'],
-  ['network','研究方向',new Set(lib.map(p=>p.area)).size,'#map'],
-  ['book-open-text','综述',lib.filter(p=>p.type==='综述').length,'#library?tab=survey'],
-  ['star','核心精读',lib.filter(p=>p.level===3).length,'#library?tab=3']
+  ['library-big','篇论文',lib.length,'#library'],
+  ['network','个方向',new Set(lib.map(p=>p.area)).size,'#map'],
+  ['book-open-text','篇综述',lib.filter(p=>p.type==='综述').length,'#library?tab=survey'],
+  ['star','篇精读',lib.filter(p=>p.level===3).length,'#library?tab=3']
  ];
- return `<section class="library-overview" aria-label="全库概览">${totals.map(([icon,title,count,url])=>`<a href="${url}"><i>${ic(icon,20)}</i><span>${title}</span><b>${count.toLocaleString('zh-CN')}</b></a>`).join('')}</section>`;
+ return `<section class="library-overview" aria-label="全库概览">${totals.map(([icon,title,count,url])=>`<a href="${url}">${ic(icon,16)}<b>${count.toLocaleString('zh-CN')}</b><span>${title}</span></a>`).join('')}</section>`;
+}
+function readerMenu(p){
+ const sections=[['',p.level?'论文目录':'候选论文'],['paper-heading','回到顶部'],['source-details','题录与来源']];
+ if(articles[p.id])sections.push(['primer','论文导读']);
+ if(articles[p.id]?.en||p.abstract)sections.push(['abstract','论文摘要']);
+ if(articles[p.id]?.evidence)sections.push(['experiment','实验表格']);
+ if(p.detail||p.notes)sections.push(['reading:not(.experiment)',levels[p.level]]);
+ if(p.detail?.chart)sections.push(['study','实验图表']);
+ if(p.level)sections.push(['progress','阅读状态'],['notes','阅读笔记'],['map-jump','引用关系']);
+ sections.push(['related','相关论文']);
+ return select('section','跳转到论文段落',sections,ic(p.level?'book-open':'radar',17),'');
+}
+function jumpToSection(key){
+ if(!key)return;
+ const el=paper.querySelector('.'+key);
+ if(!el)return;
+ if(key==='paper-heading'){paper.scrollTop=0;return}
+ if(key==='source-details')el.open=true;
+ const mark=el.querySelector('mark');
+ el.scrollIntoView({block:'start'});
+ if(mark&&mark.getBoundingClientRect().bottom>paper.getBoundingClientRect().bottom-16)mark.scrollIntoView({block:'center'});
 }
 function readerHeader(p,expanded){
  const cn=p.zh&&read('title','zh')==='zh';
@@ -50,6 +71,11 @@ function readerGuide(p){
  <dl>${rows.filter(([,body])=>body).map(([name,body])=>`<div><dt>${name}</dt><dd>${esc(body)}</dd></div>`).join('')}</dl>
  </section>`;
 }
+function abstractText(p,text,lang){
+ const hit=matchedAbstract(p,s.q,s.scope);
+ if(!hit||hit.lang!==lang)return esc(text);
+ return esc(text.slice(0,hit.from))+'<mark>'+esc(hit.match)+'</mark>'+esc(text.slice(hit.to));
+}
 function abstractBlock(p,lang){
  const a=p.level?articles[p.id]:p.abstract&&{en:p.abstract,zh:p.translation,url:src(p),source:p.arxiv?'arXiv':'Crossref'};
  if(!a?.en)return `<section class="abstract-missing"><h3>论文摘要</h3>
@@ -58,7 +84,7 @@ function abstractBlock(p,lang){
  return `<section class="abstract" aria-label="论文摘要">
  <div class="abstract-top"><h3>论文摘要</h3>
  ${a.zh?`<div role="group" aria-label="摘要语言">${['中文译文','英文原文'].map((title,i)=>`<button data-act="abstract-lang" data-lang="${i?'en':'zh-CN'}" aria-pressed="${Boolean(i)===en}" aria-controls="abstract-text">${title}</button>`).join('')}</div>`:''}</div>
- <p class="abstract-text" id="abstract-text" lang="${en?'en':'zh-CN'}">${esc(en?a.en:a.zh)}</p>
+ <p class="abstract-text" id="abstract-text" lang="${en?'en':'zh-CN'}">${abstractText(p,en?a.en:a.zh,en?'en':'zh-CN')}</p>
  <div class="abstract-source"><span>${a.zh?'<span class="translation-label" '+(en?'hidden':'')+'>AI 辅助翻译 · </span>':'英文原文 · '}摘要来源</span>
  ${ext(a.url,esc(a.source),'soft-link')}</div>
  </section>${a.evidence?experiment(a.evidence,p):''}`;
@@ -72,7 +98,7 @@ function switchAbstract(button){
  const a=articles[s.id]||{en:p.abstract,zh:p.translation};
  const top=section.getBoundingClientRect().top;
  el.lang=lang;
- el.textContent=lang==='en'?a.en:a.zh;
+ el.innerHTML=abstractText(p,lang==='en'?a.en:a.zh,lang);
  section.querySelector('.translation-label').hidden=lang==='en';
  for(const b of section.querySelectorAll('button'))b.setAttribute('aria-pressed',b===button?'true':'false');
  paper.scrollTop+=section.getBoundingClientRect().top-top;

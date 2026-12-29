@@ -60,7 +60,10 @@
 .graph-tools{padding:17px 22px;gap:10px;border-bottom:1px solid var(--line)}
 .graph-tools label{width:200px;max-width:44%}
 .graph-tools select,.finder{width:100%;border-radius:8px;border:1px solid var(--line);background:var(--paper);height:38px}
-.graph-tools .soft-link{margin-left:auto}
+.graph-tools .soft-link{margin-left:auto;min-height:34px}
+.graph-tools .select:has(option:checked:not([value=""])) select{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line));background:var(--tint)}
+.graph-skip,.citation-links{display:none}
+.graph-skip{justify-content:center;gap:4px;padding:6px 10px;background:var(--tint);border-radius:var(--pill);color:var(--blue);font-size:12px;font-weight:600}
 .network,.citation-layout{background:radial-gradient(circle,color-mix(in srgb,var(--faded) 18%,transparent) .85px,transparent 1px) center / 15px 15px,
  linear-gradient(115deg,color-mix(in srgb,var(--hero) 56%,var(--paper)),var(--paper));flex:1}
 .network{display:flex;flex-direction:column;padding:16px 4% 10px;--l:32%;--r:26%}
@@ -70,8 +73,8 @@
 .node-head span{flex:1;text-align:center;font-size:12px}
 .node-grid{display:grid;grid-template-columns:var(--l) 1fr var(--r);flex:1;min-height:441px}
 .node-grid>svg{width:100%;height:100%;overflow:visible;fill:none;min-width:0}
-.node-grid path{opacity:.42;transition:opacity .15s}
-.node-grid path.dim,.node-grid.highlight path{opacity:.065}
+.node-grid path[data-row]{opacity:.47;transition:opacity .15s}
+.node-grid path.dim,.node-grid.highlight path[data-row]{opacity:.065}
 .node-grid.highlight path.lit{opacity:.88}
 .area-nodes,.tech-nodes{display:grid;grid-auto-rows:1fr;z-index:1}
 .node-grid>div>div{display:flex;align-items:center}
@@ -86,6 +89,12 @@
 .node-grid button:not(:disabled):hover,.node-grid button:focus-visible,.node-grid button[aria-pressed=true]{background:color-mix(in srgb,var(--tone) 10%,var(--paper));border-color:var(--tone);color:var(--ink)}
 .node-grid button[aria-pressed=true]{box-shadow:0 0 0 1px var(--tone)}
 .node-grid button[aria-pressed=true] b{color:var(--blue);font-weight:700}
+.node-grid button.linked b{color:var(--blue);font-weight:700}
+.node-grid button.unlinked:not(:disabled){opacity:.56}
+.node-grid .linked{border-color:color-mix(in srgb,var(--tone) 55%,var(--line))}
+[data-theme=dark] .node-grid path.live{opacity:.67}
+[data-theme=dark] .node-grid.highlight path[data-row]:not(.lit){opacity:.1}
+[data-theme=dark] .node-grid button svg{color:color-mix(in srgb,var(--tone),white 35%)}
 .graph-note{padding:14px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;gap:8px;align-items:flex-start}
 .graph-note svg{margin-top:2px}
 .graph-results{padding:19px 21px 13px}
@@ -95,31 +104,42 @@
 .route-call{color:var(--blue);gap:6px;padding:12px 0 3px;font-size:13px}
 .route-call svg:last-child{margin-left:auto}
 .map-entries{flex:1;display:flex;flex-direction:column;margin-top:8px}
-.map-entries>div{padding:12px 0;border-bottom:1px solid var(--line);flex:1;display:flex;justify-content:center;flex-direction:column}
+.map-entries>div{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:center;flex-direction:column}
+.map-entries:has(>div:nth-child(5))>div{flex:1}
 .map-entries>p{color:var(--muted);padding:15px 0}
 .map-entries a,.refocus{font-size:14px;font-weight:600;line-height:1.55}
 .map-entries a:hover,.refocus:hover,.hub h2 a:hover,.citation-node button:hover{color:var(--blue);text-decoration:underline}
-.map-source{margin-top:5px;font-size:12px;color:var(--muted);gap:6px}
+.map-source{display:grid;grid-template-columns:minmax(0,max-content) auto 1fr;margin-top:5px;font-size:12px;color:var(--muted);gap:6px}
 .map-source>span,.citation-meta>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.map-source>span{flex:1}
+.map-source time:before{content:"·";margin-right:6px}
+.map-source .ranks{justify-content:end}
 .map-source .ranks,.citation-layout .ranks{font-size:11px}
 .map-source .ranks span,.citation-layout .ranks span{padding:2px 6px;white-space:nowrap}
 .graph-bottom{margin-top:12px}
 .graph-flip{white-space:nowrap;gap:4px;color:var(--muted);font-size:12px}
-.graph-flip button{height:29px;width:27px}
+.graph-flip button{height:32px;width:32px}
 /* Directed, one-hop citation network */
 .finder{position:relative;max-width:420px;gap:7px;padding:0 12px;color:var(--muted);z-index:2}
 .finder input{flex:1;min-width:0;border:0;height:100%;color:var(--ink);background:none;font-size:13.5px}
 .finder input:focus-visible{outline:0}
+.finder input::placeholder{color:var(--muted)}
 .finder:focus-within{border-color:var(--focus)}
-.suggest{position:absolute;top:calc(100% + 6px);left:0;width:100%;max-height:330px;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 25px #2343701f}
-.suggest a,.suggest>p{display:grid;color:var(--ink);padding:10px 12px;border-bottom:1px solid var(--line)}
-.suggest a:hover{background:var(--tint)}
-.suggest span{color:var(--muted);font-size:12px}
+.suggest{position:absolute;top:calc(100% + 6px);left:0;width:100%;max-height:min(350px,50dvh);overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 25px #2343701f}
+.suggest a,.suggest>p{display:grid;gap:3px;color:var(--ink);padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.suggest a[aria-selected=true],.suggest a:hover{background:var(--tint)}
+.suggest a[aria-selected=true]{box-shadow:inset 3px 0 var(--blue)}
+.suggest a>span,.suggest-meta>span{color:var(--muted);font-size:12px}
+.suggest-meta{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.suggest-meta .ranks{font-size:11px}
+.suggest-meta>span{font-variant-numeric:tabular-nums}
+.citations .cite-info{display:flex;gap:4px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .examples{gap:6px;flex-wrap:wrap;justify-content:end;margin-left:auto}
 .examples a{font-size:12px;border-radius:5px;background:var(--soft);color:var(--body);padding:5px 10px}
 .examples a[aria-current],.examples a:hover{color:var(--blue);background:var(--tint)}
 .citation-layout{display:grid;grid-template-columns:1fr 26% 1fr;gap:0;padding:15px 2% 19px}
+.citations .citation-layout.isolated{display:flex;align-items:center;padding-block:26px}
+.citation-layout.isolated .hub-wrap{padding:0;width:min(100%,520px)}
+.standards .cite-key{overflow-wrap:anywhere;user-select:all}
 .branch,.hub-wrap{min-width:0;display:flex;flex-direction:column}
 .hub-wrap{justify-content:center;padding-top:34px}
 .branch{--inkline:var(--blue)}
@@ -142,14 +162,22 @@
 .refocus{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .citation-meta{font-size:12px;color:var(--muted);margin-top:3px;gap:4px}
 .citation-foot{flex-wrap:wrap;gap:4px 8px;margin-top:6px}
-.citation-actions{margin-left:auto;gap:10px;font-size:12px}
-.citation-node button{color:var(--blue)}
+.citation-actions{margin-left:auto;gap:4px;font-size:12px}
+.citation-node button{color:var(--blue);padding:4px 6px;border-radius:6px;min-height:28px}
+.citation-node button:hover{background:var(--tint)}
+.citation-node:focus-within{border-color:var(--inkline)}
+.citation-layout .hub .cite-empty{font-size:12px;color:var(--muted);margin:14px 0 0}
 .hub{border:1.5px solid var(--blue);padding:20px;background:linear-gradient(var(--hero),var(--paper));box-shadow:0 6px 24px #194c9712}
 .hub>span{font-size:13px;color:var(--blue);gap:5px;font-weight:600}
 .hub h2{font-size:18px;margin-top:10px}
 .hub p{font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;color:var(--body);margin:6px 0 12px}
 .hub small{color:var(--muted);font-size:12px}
 .hub .ranks{margin:6px 0 18px}
+.epoch-layout .epoch .quick-row :is(b,small){white-space:normal;overflow-wrap:anywhere}
+.epoch-layout .epoch time{background:color-mix(in srgb,var(--tone) 78%,#102651)}
+.counts-box .year-bar{min-height:26px;border-radius:5px}
+.counts-box .year-bar:hover{background:var(--soft)}
+.epoch-layout .counts-box{max-height:calc(100dvh - 98px);overflow:auto}
 @media(max-width:1120px){
  .top-inner{gap:24px}
  nav{gap:17px}
@@ -197,6 +225,16 @@
  .atlas-layout{display:flex;flex-direction:column}
  .node-grid .area-node svg{display:block}
  .graph-head{flex-wrap:wrap;margin-bottom:14px}
+ .graph-skip{display:flex;min-height:34px}
+ .graph-note:has(.graph-skip){align-items:center}
+ .graph-note:has(.graph-skip)>svg{display:none}
+ .graph-note .graph-skip{margin-left:auto}
+ .epoch-layout .counts-box{max-height:none;overflow:visible}
+ .timeline-skip{margin:4px auto -4px 0}
+ .timeline-tracks.tracks{flex-wrap:wrap;gap:6px;overflow:visible}
+ .graph-flip .icon-btn{width:35px;height:35px}
+ .citation-node .citation-actions button{min-height:34px;min-width:42px;font-size:13px}
+ .citation-layout .refocus{display:block;overflow:visible;font-size:14px}
  .network{--l:34%;--r:27%}
  .node-grid{min-height:396px}
  .hero.small.map .hero-inner{min-height:0}
@@ -237,7 +275,7 @@
  .node-grid button:after{width:5px;height:5px;border-width:1px;right:-4px}
  .tech-nodes button:after{left:-4px}
  .node-head,.node-head span{font-size:11px}
- .graph-note{padding:11px 13px;font-size:12px;gap:5px}
+ .graph-note{padding:11px 13px;font-size:12px;gap:8px}
  .graph-title h2{font-size:16px}
  .graph-results{padding:15px}
  .citation-layout{display:flex;flex-direction:column;padding:12px;gap:13px}
@@ -245,6 +283,15 @@
  .hub h2{font-size:16px}
  .hub small{display:block}
  .hub .ranks{margin:5px 0 0}
+ .citation-links{display:flex;gap:12px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+ .citation-links button{flex:1;color:var(--blue);font-weight:600;min-height:34px;border-radius:8px;background:var(--tint);font-size:13px}
+ .citation-links button:last-child{background:var(--mint);color:var(--teal)}
+ .citations .graph-tools .examples{flex-wrap:wrap;gap:5px;padding:0}
+ .citations .examples a{padding:6px 9px;font-size:12px}
+ .timeline-tracks.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .timeline-tracks.tracks a{justify-content:center;font-size:12px;padding:7px 4px}
+ .epoch-layout .epoch .quick-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ .epoch-layout .epoch .quick-row .ranks{justify-content:start;max-width:none}
  .branch-head{min-height:29px}
  .branch-row{padding:4px 0}
  .examples{gap:4px}
