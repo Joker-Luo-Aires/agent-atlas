@@ -275,19 +275,25 @@ function exportPanel(){
 function chosenPapers(){
  return [...new Set(localArray('compare'))].map(k=>index.get(k)).filter(p=>p?.level).slice(0,3);
 }
+function compareLabel(active){
+ return active?ic('check',16)+'已选':ic('scale',16)+'对读';
+}
 function compareButton(p,label=false){
  const active=chosenPapers().includes(p);
  const action=active?'从对读移除':'加入论文对读';
- if(label)return `<button class="compare-entry" data-act="compare-toggle" ${withId(p.id)} aria-pressed="${active}" aria-label="${action}" title="${action}">${ic('scale',16)}对读</button>`;
+ if(label)return `<button class="compare-entry" data-act="compare-toggle" ${withId(p.id)} aria-pressed="${active}" aria-label="${action}" title="${action}">${compareLabel(active)}</button>`;
  return iconBtn('compare-toggle','scale',action,17,`${withId(p.id)} aria-pressed="${active}"`);
 }
 function updateComparison(){
  const box=$('#compare-bar');
  const rows=chosenPapers();
  box.hidden=!rows.length;
- box.innerHTML=`<button data-act="compare">${ic('scale',17)}论文对读 · ${rows.length} / 3 ${ic('chevron-right',16)}</button>${iconBtn('clear-compare','x','清空对读',16)}`;
+ box.innerHTML=`<button data-act="compare" title="打开论文对读" aria-label="打开论文对读，已选 ${rows.length} 篇">${ic('scale',17)}<span>对读</span> ${rows.length}/3</button>${iconBtn('clear-compare','x','清空对读',15)}`;
  document.querySelectorAll('[data-act="compare-toggle"]').forEach(btn=>{
   const active=rows.some(p=>p.id===btn.dataset.id);
+  if(btn.classList.contains('compare-entry')&&btn.getAttribute('aria-pressed')!==String(active)){
+   btn.innerHTML=compareLabel(active);
+  }
   btn.setAttribute('aria-pressed',String(active));
   btn.title=active?'从对读移除':'加入论文对读';
   btn.setAttribute('aria-label',btn.title);
@@ -365,7 +371,9 @@ function handleLearning(action,el,id){
   case 'export':exportPanel();break;
   case 'download':exportRows(results(),el.dataset.type);break;
   case 'compare-toggle':toggleCompare(id);break;
-  case 'clear-compare':save('compare','[]');updateComparison();break;
+  case 'clear-compare':
+   save('compare','[]');updateComparison();
+   $('#tools [data-act=compare]')?.focus({preventScroll:true});break;
   case 'compare-export':exportComparison(area);break;
   case 'pair':compare(area);break;
   case 'compare':compare();break;

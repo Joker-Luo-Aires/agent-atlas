@@ -9,95 +9,96 @@ const abstracts=require('../docs/data/abstracts.json');
 
 async function checkAppearance(page,width){
  const hash='#library?q=agent&scope=title&resource=pdf&sort=az';
- const menu=page.locator('#appearance-menu');
  const readIds=()=>page.locator('.stack .entry').evaluateAll(rows=>rows.map(row=>row.dataset.id));
  await page.goto(origin+'/'+hash);
  await page.locator('.stack .entry').first().waitFor();
  const ids=await readIds();
- const check=async (skin,stored=skin)=>{
+ const check=async (dark=false)=>{
   await page.locator('.stack .entry').first().waitFor();
   const wide=page.viewportSize().width>=981;
-  // The forest navigation moves between the header and the mobile rail on resize.
-  await page.locator((skin==='forest'&&wide?'.toolbar':'#rail')+' #nav [href="#library"][aria-current]').waitFor();
+  await page.locator((wide?'.toolbar':'#rail')+' #nav [href="#library"][aria-current]').waitFor();
   assert.equal(await page.locator('#nav').count(),1);
-  assert.equal(await page.locator('html').getAttribute('data-skin'),skin);
-  assert.equal(await menu.locator('[aria-pressed=true]').getAttribute('data-value'),skin);
-  assert.equal(await page.evaluate(()=>localStorage.getItem('atlas-skin')),stored);
+  assert.equal(await page.locator('#appearance,#appearance-menu,[data-skin]').count(),0);
+  assert.equal(await page.locator('html[data-theme=dark]').count(),Number(dark));
   assert.equal(new URL(page.url()).hash,hash);
   assert.equal(await page.locator('#searchbox input').inputValue(),'agent');
   assert.equal(await page.locator('#searchbox select').inputValue(),'title');
   assert.equal(await page.locator('.filters-line [data-select=resource]').inputValue(),'pdf');
   assert.equal(await page.locator('.bar [data-select=sort]').inputValue(),'az');
   assert.deepEqual(await readIds(),ids);
+  return page.locator('.stack .entry').first().evaluate(row=>{
+   const {color,backgroundColor,padding,borderRadius}=getComputedStyle(row);
+   return {color,backgroundColor,padding,borderRadius,width:row.clientWidth};
+  });
  };
- const choose=async skin=>{
-  await page.locator('#appearance').click();
-  await menu.waitFor();
-  assert(await menu.evaluate(el=>{
-   const box=el.getBoundingClientRect();
-   return box.left>=0&&box.right<=innerWidth+1&&box.bottom<=innerHeight+1;
-  }),'Appearance menu must fit at '+width+'px');
-  await menu.locator('[data-value='+skin+']').click();
-  await menu.waitFor({state:'hidden'});
-  await check(skin);
- };
- await check('forest',null);
- await choose('ink');
- await page.locator('#theme').click();
- await page.reload();
- await check('ink');
- await page.locator('html[data-theme=dark]').waitFor();
- // A preview must not become the saved choice, even when the page is reloaded.
- await page.goto(origin+'/?skin=air'+hash);
- await check('air','ink');
- await page.locator('#appearance').click();
- await menu.waitFor();
- await page.keyboard.press('Escape');
- await menu.waitFor({state:'hidden'});
- await page.reload();
- await check('air','ink');
- await page.locator('html[data-theme=dark]').waitFor();
- await page.locator('#theme').click();
+ // Legacy preview URLs and saved choices must not override the one shared layout.
+ const baseline=await check();
+ await page.goto(origin+'/?skin=ink'+hash);
+ assert.deepEqual(await check(),baseline);
+ await page.evaluate(()=>localStorage.setItem('atlas-skin','air'));
  await page.goto(origin+'/'+hash);
- await check('ink');
- await page.goto(origin+'/?from=test&skin=forest'+hash);
- await check('forest','ink');
- await choose('air');
- assert.equal(new URL(page.url()).search,'?from=test');
  await page.reload();
- await check('air');
- await choose('forest');
- // Use real pointer coordinates here. Scrolling a sticky control into view
- // would itself change the position we are trying to measure.
- const point=async selector=>{
-  const box=await page.locator(selector).boundingBox();
-  await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
- };
+ assert.deepEqual(await check(),baseline);
+ // Clicking the sticky control should leave the same article in view.
  const paper=page.locator('.stack .entry').nth(5);
- const distance=()=>paper.evaluate(row=>row.getBoundingClientRect().top-
-  document.querySelector('.toolbar').getBoundingClientRect().bottom);
- await paper.evaluate(row=>window.scrollBy(0,row.getBoundingClientRect().top-90));
+ const distance=()=>paper.evaluate(row=>row.getBoundingClientRect().top);
+ await paper.evaluate(row=>row.scrollIntoView({block:'center'}));
  await page.locator('.list-tools').waitFor();
  const position=await distance();
- for(const skin of ['ink','air','forest']){
-  await point('#appearance');
-  await menu.waitFor();
-  await point('#appearance-menu [data-value='+skin+']');
-  await menu.waitFor({state:'hidden'});
-  await check(skin);
-  assert(Math.abs(await distance()-position)<3,'Keep the current paper below the toolbar on '+skin);
- }
+ const toggle=page.locator('#theme');
+ const box=await toggle.boundingBox();
+ await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+ const dark=await check(true);
+ assert.notEqual(dark.backgroundColor,baseline.backgroundColor,'The paper background must reflect dark mode');
+ assert(Math.abs(await distance()-position)<3,'Changing theme must preserve the reading position');
+ await page.reload();
+ assert.deepEqual(await check(true),dark);
+ await toggle.click();
+ assert.deepEqual(await check(),baseline);
  await page.evaluate(()=>window.scrollTo(0,0));
  if(width>=981){
   await page.locator('.modes [data-act=grid]').click();
   for(const w of [980,981,390,width]){
    await page.setViewportSize({width:w,height:844});
-   await check('forest');
+   await check();
    await page.locator('.stack.grid').waitFor();
   }
   await page.locator('.modes [data-act=list]').click();
-  await check('forest');
+  assert.deepEqual(await check(),baseline);
  }
+}
+
+async function checkComparisonSelection(page,article){
+ const card=page.locator(article);
+ const compare=card.locator('.compare-entry'),bookmark=card.locator('[data-act=save]');
+ const check=async (selected,saved)=>{
+  // Keep pointer hover independent of selection when sampling the card edges.
+  await page.mouse.move(0,0);
+  assert.equal(await compare.getAttribute('aria-pressed'),String(selected));
+  assert.equal((await compare.innerText()).trim(),selected?'已选':'对读');
+  assert.equal(await bookmark.getAttribute('aria-pressed'),String(saved));
+  await page.locator('#compare-bar').waitFor({state:selected?'visible':'hidden'});
+  if(selected){
+   const shortcut=page.locator('.toolbar #compare-bar [data-act=compare]');
+   assert(await shortcut.isVisible());
+   assert.match(await shortcut.innerText(),/1\/3/);
+  }
+  return card.evaluate(el=>{
+   const css=getComputedStyle(el);
+   return [css.borderLeft,css.borderRight,css.borderTop,css.borderBottom,css.boxShadow];
+  });
+ };
+ const edges=await check(false,false);
+ await compare.click();
+ assert.deepEqual(await check(true,false),edges,'Adding a comparison must not outline or stripe the card');
+ await compare.click();
+ assert.deepEqual(await check(false,false),edges);
+ await bookmark.click();
+ const bookmarked=await check(false,true);
+ await compare.click();
+ assert.deepEqual(await check(true,true),bookmarked);
+ await compare.click();
+ assert.deepEqual(await check(false,true),bookmarked,'Removing a comparison must preserve the bookmark');
 }
 
 async function exercise(browser,width){
@@ -123,10 +124,11 @@ async function exercise(browser,width){
  try{
   await checkAppearance(page,width);
   await page.goto(origin+'/');
+  await page.waitForFunction(()=>document.querySelector('#searchbox input')?.value==='');
   await count(totals.length);
   await fits('html');
   const article='.entry[data-id=spada]';
-  await click(article+' [data-act=save]');
+  await checkComparisonSelection(page,article);
   await click('#nav [href="#shelf"]');
   await $('.shelf-strip').waitFor();
   await $(article+' select').focus();

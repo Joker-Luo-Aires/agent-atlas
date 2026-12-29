@@ -57,8 +57,7 @@ function theme(){
  const toggle=$('#theme');
  toggle.innerHTML=ic(dark?'sun':'moon',20);
  toggle.ariaLabel=toggle.title=dark?'切换至浅色模式':'切换至深色模式';
- const skin=document.documentElement.dataset.skin;
- $('meta[name="theme-color"]').content=({ink:['#eeeff1','#111113'],air:['#efedfa','#161620']}[skin]||['#103f38','#0b2722'])[Number(dark)];
+ $('meta[name="theme-color"]').content=dark?'#1b1a19':'#f3f1eb';
 }
 $('#theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=v;save('theme',v);theme()};
 theme();
@@ -89,21 +88,11 @@ function change(items,replace=false){
  if(replace){history.replaceState(null,'',hash);readState();renderContent();}
  else if(location.hash===hash){render()}else location.hash=hash;
 }
-// Vector linework for the compact masthead. It has no data encoding.
-function masthead(){
- const lines=Array.from({length:20},(_,i)=>{
-  const t=i/19;
-  const d=`M0 ${50+39*t} C128 ${94-37*t} 137 ${6+72*t} 252 ${55+31*t}
-   C320 ${95-19*t} ${392-41*t} ${-40+170*t} 470 ${30+46*t} S560 ${80-70*t} 620 ${42+60*t}`;
-  return `<path opacity="${(.59-.41*t).toFixed(2)}" d="${d}"/>`;
- });
- return `<svg class="art" aria-hidden="true" viewBox="0 -3 620 125" fill="none" stroke="currentColor" stroke-width="1" preserveAspectRatio="none">${lines.join('')}</svg>`;
-}
 function hero(){
  navigation();
  const desc={map:'按技术、年代或引用关系，探索各方向的代表论文。',radar:'近 30 天自动发现的候选论文，尚未核实。点加号加入收录清单。',shelf:'浏览已发布的收藏和本机更改。笔记和最近阅读仅存于此浏览器。',paths:'选一个方向，从关键问题读到实验依据，再用对读和自测检验理解。'};
  $('#hero').className=libPage()?'hero':'hero small '+s.view;
- $('#hero').innerHTML=`<div class="wrap hero-inner">${libPage()?masthead():''}<div class="intro">
+ $('#hero').innerHTML=`<div class="wrap hero-inner"><div class="intro">
  ${libPage()?`<h1>智能体论文库</h1>${libraryOverview()}`:`<h1><span class="section-mark">${ic(pages[s.view][1],24)}</span>${pages[s.view][0]}</h1><p>${desc[s.view]}</p>`}
  ${!['paths','map'].includes(s.view)?search():''}
  </div></div>`;

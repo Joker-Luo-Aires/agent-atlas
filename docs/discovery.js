@@ -253,41 +253,13 @@ function navigation(){
  arrangeDesk();
 }
 function arrangeDesk(){
- const skin=document.documentElement.dataset.skin;
  const brand=$('.brand'),nav=$('#nav');
- const wide=skin==='forest'&&matchMedia('(min-width:981px)').matches;
+ const wide=matchMedia('(min-width:981px)').matches;
  if(wide&&!nav.closest('.toolbar')){
   $('.toolbar .wrap').prepend(brand,nav);
  }else if(!wide&&nav.closest('.toolbar')){
   $('#rail').prepend(brand);$('.rail-scroll').prepend(nav);
  }
- for(const option of document.querySelectorAll('#appearance-menu button'))option.setAttribute('aria-pressed',String(option.dataset.value===skin));
-}
-function chooseSkin(value){
- // Card height changes accumulate above the viewport. Keep the same paper in view.
- const toolbar=$('.toolbar'),root=document.documentElement;
- const top=toolbar.getBoundingClientRect().bottom;
- const anchor=window.scrollY>240&&Array.from(document.querySelectorAll('.entry')).find(row=>{
-  const box=row.getBoundingClientRect();
-  return box.top<innerHeight&&box.bottom>top+48;
- });
- const offset=anchor&&anchor.getBoundingClientRect().top-top;
- const menu=$('#appearance-menu');
- if(menu.hidePopover)menu.hidePopover();
- else menu.hidden=true;
- root.classList.add('changing-skin');
- root.dataset.skin=value;
- save('skin',value);
- const url=new URL(location.href);
- if(url.searchParams.has('skin')){
-  url.searchParams.delete('skin');
-  history.replaceState(history.state,'',url);
- }
- arrangeDesk();theme();
- const newTop=toolbar.getBoundingClientRect().bottom;
- if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-newTop-offset);
- root.classList.remove('changing-skin');
- $('#appearance').focus({preventScroll:true});
 }
 function moreTools(){
  const tool=(act,icon,label)=>`<button data-act="${act}">${ic(icon,20)}${label}${ic('chevron-right',16)}</button>`;
@@ -356,7 +328,6 @@ function finder(){
 }
 function handleDiscovery(action,button){
  switch(action){
-  case 'skin':chooseSkin(button.dataset.value);break;
   case 'watch':watchPanel();break;
   case 'watch-add':{
    const editor=$('#watch-form textarea');
@@ -405,28 +376,6 @@ function switchSegment(group,button,update){
 }
 function prepareDesk(){
  matchMedia('(min-width:981px)').addEventListener?.('change',arrangeDesk);
- const menu=$('#appearance-menu'),appearance=$('#appearance');
- function placeMenu(){
-  const rect=appearance.getBoundingClientRect();
-  menu.style.top=rect.bottom+8+'px';
-  menu.style.right=Math.max(10,document.documentElement.clientWidth-rect.right)+'px';
- }
- if(menu.showPopover){
-  menu.hidden=false;
-  menu.addEventListener('beforetoggle',placeMenu);
- }else{
-  appearance.addEventListener('click',()=>{
-   menu.hidden=!menu.hidden;
-   if(!menu.hidden)placeMenu();
-  });
-  document.addEventListener('click',event=>{
-   if(!appearance.contains(event.target)&&!menu.contains(event.target))menu.hidden=true;
-  });
-  document.addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&!menu.hidden){menu.hidden=true;appearance.focus({preventScroll:true})}
-  });
- }
- window.addEventListener('resize',()=>{if(menu.showPopover?menu.matches(':popover-open'):!menu.hidden)placeMenu()});
  for(const edges of Object.values(citations))for(const [id] of edges)countsById.set(id,(countsById.get(id)||0)+1);
  if(read('compact')==='1')document.body.classList.add('compact');
  const toolbar=$('.toolbar');

@@ -1,0 +1,21 @@
+/* Shared by the catalogue, the PDF reader and the standalone text view. */
+:root{
+ color-scheme:light;
+ --bg:#f3f1eb;--paper:#fffefa;--rail-bg:#ebe9e2;--soft:#f3f1eb;
+ --ink:#262421;--body:#45433e;--muted:#68645c;--faded:#716d65;
+ --line:#ddd9cf;--edge:#dedbd2;--accent:#a13e26;--active:#a64026;--tint:#f5e4da;--gold:#835715;
+ --button:#302e2a;--button-text:#fffefa;--pressed:#e4e1d9;
+ --card-shadow:0 1px 2px #37291309,0 3px 7px #37291304;
+ --blue:var(--accent);--teal:var(--accent);--mint:var(--tint);--focus:var(--accent);
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --bg:#1b1a19;--paper:#262522;--rail-bg:#201f1d;--soft:#33312e;
+ --ink:#f6f3ec;--body:#dedad2;--muted:#b8b3a9;--faded:#a9a399;
+ --line:#443f39;--edge:#48443e;--accent:#f2a386;--tint:#4f332a;--gold:#eac285;
+ --button:#eee9df;--button-text:#262421;--pressed:#45413b;
+ --card-shadow:0 2px 6px #00000018;
+}
+@media(prefers-contrast:more){
+ :root,:root[data-theme=dark]{--body:var(--ink);--muted:var(--ink);--faded:var(--ink);--line:currentColor;--edge:currentColor}
+}
