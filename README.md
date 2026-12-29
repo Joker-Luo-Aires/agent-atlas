@@ -6,6 +6,8 @@
 
 ## 如何开始
 
+在右上角「外观」中选择版式，手机上点月亮或太阳旁的双色圆。可以预览[松石绿](https://joker-luo-aires.github.io/agent-atlas/?skin=forest#library)、[极简黑白](https://joker-luo-aires.github.io/agent-atlas/?skin=ink#library)和[轻盈通透](https://joker-luo-aires.github.io/agent-atlas/?skin=air#library)。松石绿在宽屏顶部放置导航，左侧按方向筛选。三套版式都将单篇论文放在独立卡片中。黑白版缩小封面，便于快速浏览题录。通透版加大卡片间距。明暗模式独立切换，只有在菜单中选择才会保存外观偏好，设置仅保存在本浏览器。
+
 - 想先了解一个方向，可以从[设计优化](https://joker-luo-aires.github.io/agent-atlas/#paths?route=design)、[建模与仿真](https://joker-luo-aires.github.io/agent-atlas/#paths?route=sim)或[智能体基础](https://joker-luo-aires.github.io/agent-atlas/#paths?route=general)的阅读路线开始。
 - 想找具体论文，按 `/` 聚焦搜索框。使用 `Ctrl K` 或 `⌘ K` 随时查找正式库内论文，上下键选取，回车打开详情。按 `?` 打开使用指南。
 - 想追踪高水平期刊和会议，可以打开[中科院一区或 CCF A](https://joker-luo-aires.github.io/agent-atlas/#library?rank=elite)，再叠加方向、论文类型和年份。选择[期刊](https://joker-luo-aires.github.io/agent-atlas/#library?pub=journal)或[会议](https://joker-luo-aires.github.io/agent-atlas/#library?pub=conference)可以单独浏览。手机端在「筛选」中选择。
@@ -140,10 +142,10 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs
 | `node scripts/check-web.cjs` | 题录、阅读路线、研究脉络、引用标注、论文段落和译文术语 |
 | `node scripts/check-search.cjs` | 题名、作者、缩写边界、摘要片段、排序及 DOI、arXiv 和来源链接识别 |
 | `node scripts/check-exports.cjs` | 全库与候选的 BibTeX、RIS、Markdown 导出以及笔记隔离 |
-| `node scripts/check-library.cjs` | 桌面和手机宽度下的筛选、书架、阅读、对读及图谱跳转，需要 Playwright 和 Chrome |
+| `node scripts/check-library.cjs` | 三套外观切换与偏好保存、桌面和手机宽度下的筛选、书架、阅读、对读及图谱跳转，需要 Playwright 和 Chrome |
 | `node scripts/check-scroll.cjs` | 用临时生成的 39 页文档和模拟译文检查连续滚动、双向跟随、缩放、跳页和续读，需要 Playwright 和 Chrome |
 
-图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页插图使用 AI 生成，主题为阅读论文的智能体。
+图标来自 [Lucide](https://lucide.dev/)，附[许可文本](docs/assets/lucide-LICENSE.txt)。首页装饰曲线由 SVG 绘制，不代表论文数据。
 
 阅读器使用 [PDF.js 6.5.438](https://github.com/mozilla/pdf.js) 的浏览器兼容构建，附 [Apache 2.0 许可](docs/assets/pdfjs-6.5.438/LICENSE)和 [WASM 组件许可](docs/assets/pdfjs-6.5.438/wasm)。论文首页缩略图仅用于文献识别，原文版权归相应权利人。
 

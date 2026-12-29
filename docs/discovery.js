@@ -178,8 +178,8 @@ function searchHint(){
   (isRadar()?'题名、摘要、作者或编号':isShelf()?'搜索已收藏的论文':'论文、作者、关键词或 DOI');
 }
 function search(){
- return `<form role="search" id="searchbox">${select('scope','检索范围',scopes)}<input type="search" enterkeyhint="search" autocomplete="off" aria-label="搜索论文" maxlength="320" value="${esc(s.q)}" placeholder="${searchHint()}">
- <button type="button" data-act="clear" aria-label="清空搜索" ${s.q?'':'hidden'}>${ic('x',17)}</button><kbd>/</kbd><button type="submit" class="search-go" aria-label="搜索" title="搜索">${ic('search',19)}<span>搜索</span></button></form>`
+ return `<form role="search" id="searchbox">${ic('search',19)}${select('scope','检索范围',scopes)}<input type="search" enterkeyhint="search" autocomplete="off" aria-label="搜索论文" maxlength="320" value="${esc(s.q)}" placeholder="${searchHint()}">
+ <button type="button" data-act="clear" aria-label="清空搜索" ${s.q?'':'hidden'}>${ic('x',17)}</button><kbd>/</kbd><button type="submit" class="search-go" aria-label="搜索" title="搜索">${ic('arrow-right',18)}<span>搜索</span></button></form>`
 }
 function bindSearch(){
  const form=$('#searchbox');
@@ -241,15 +241,53 @@ function showBookmarks(){
 function navigation(){
  $('#nav').innerHTML=Object.entries(pages).map(([key,[name,icon]])=>`<a href="#${key}" ${s.view===key?'aria-current="page"':''}>${ic(icon,20)}<span>${name}</span>${key==='radar'?`<small>${feed.items.length}</small>`:key==='shelf'?'<small id="shelf-size"></small>':''}</a>`).join('');
  $('#crumb').innerHTML=`${iconBtn('collapse','panel-left','折叠或展开侧边栏',19,`aria-controls="rail" aria-expanded="${!document.body.classList.contains('compact')}"`)}
- <a class="mini-brand" href="#library"><img src="assets/atlas.svg?v=2" width="29" height="29" alt="">Agent Atlas</a>
+ <a class="mini-brand" href="#library"><i class="monogram" aria-hidden="true"></i>Agent Atlas</a>
  <b>${pages[s.view][0]}</b><span id="section-label"></span>`;
  $('#quick').innerHTML=`<button class="spotlight" data-act="find" aria-label="快速查找" title="全库搜索">${ic('search',18)}<span>快速查找</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>`;
  if(libPage()||isRadar()||isShelf())$('#crumb').insertAdjacentHTML('beforeend',`<div class="list-tools">
- <button data-act="return-search">${ic('arrow-up',16)}回到检索</button><button data-act="sticky-filters">${ic('sliders-horizontal',16)}筛选</button></div>`);
+ <button data-act="return-search" aria-label="回到检索" title="回到检索">${ic('arrow-up',16)}<span>回到检索</span></button><button data-act="sticky-filters" aria-label="筛选" title="筛选">${ic('sliders-horizontal',16)}<span>筛选</span></button></div>`);
  $('#tools').innerHTML=`<button data-act="history" title="最近阅读" aria-label="最近阅读" class="icon-btn">${ic('history',18)}<span>最近阅读</span></button>
  <button data-act="compare" title="论文对读" aria-label="论文对读" class="icon-btn">${ic('scale',18)}<span>论文对读</span></button>
  ${iconBtn('help','circle-help','使用指南',19)}
  ${iconBtn('more','ellipsis','更多工具',20,'aria-haspopup="dialog"')}`;
+ arrangeDesk();
+}
+function arrangeDesk(){
+ const skin=document.documentElement.dataset.skin;
+ const brand=$('.brand'),nav=$('#nav');
+ const wide=skin==='forest'&&matchMedia('(min-width:981px)').matches;
+ if(wide&&!nav.closest('.toolbar')){
+  $('.toolbar .wrap').prepend(brand,nav);
+ }else if(!wide&&nav.closest('.toolbar')){
+  $('#rail').prepend(brand);$('.rail-scroll').prepend(nav);
+ }
+ for(const option of document.querySelectorAll('#appearance-menu button'))option.setAttribute('aria-pressed',String(option.dataset.value===skin));
+}
+function chooseSkin(value){
+ // Card height changes accumulate above the viewport. Keep the same paper in view.
+ const toolbar=$('.toolbar'),root=document.documentElement;
+ const top=toolbar.getBoundingClientRect().bottom;
+ const anchor=window.scrollY>240&&Array.from(document.querySelectorAll('.entry')).find(row=>{
+  const box=row.getBoundingClientRect();
+  return box.top<innerHeight&&box.bottom>top+48;
+ });
+ const offset=anchor&&anchor.getBoundingClientRect().top-top;
+ const menu=$('#appearance-menu');
+ if(menu.hidePopover)menu.hidePopover();
+ else menu.hidden=true;
+ root.classList.add('changing-skin');
+ root.dataset.skin=value;
+ save('skin',value);
+ const url=new URL(location.href);
+ if(url.searchParams.has('skin')){
+  url.searchParams.delete('skin');
+  history.replaceState(history.state,'',url);
+ }
+ arrangeDesk();theme();
+ const newTop=toolbar.getBoundingClientRect().bottom;
+ if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-newTop-offset);
+ root.classList.remove('changing-skin');
+ $('#appearance').focus({preventScroll:true});
 }
 function moreTools(){
  const tool=(act,icon,label)=>`<button data-act="${act}">${ic(icon,20)}${label}${ic('chevron-right',16)}</button>`;
@@ -268,7 +306,8 @@ function updateSide(){
  const current=libPage()?s.area:s.view==='paths'?s.route||'general':s.view==='map'?s.node:'';
  // These links preserve the current search and replace only the area filter.
  const candidates=libPage()?searchRows(lib,s.q,s.scope).filter(p=>match(p,'area')):lib;
- $('#directions').innerHTML=Object.entries(areas).map(([id,[name,icon]])=>{
+ const all=libPage()?`<a class="all-areas" href="${esc(link({area:'',p:1,id:''}))}" ${current?'':'aria-current="true"'}>${ic('layers',18)}全部方向<small>${candidates.length}</small></a>`:'';
+ $('#directions').innerHTML=all+Object.entries(areas).map(([id,[name,icon]])=>{
   const url=s.view==='paths'?'#paths?route='+id:s.view==='map'?'#map?'+(s.graph==='time'?'graph=time&':'')+'node='+id:libPage()?link({area:current===id?'':id,p:1,id:''}):'#library?area='+id;
   return `<a href="${esc(url)}" style="--tone:${areaTone[id]}" ${current===id?'aria-current="true"':''}>${ic(icon,18)}${name}<small>${candidates.filter(p=>p.area===id).length}</small></a>`;
  }).join('');
@@ -317,6 +356,7 @@ function finder(){
 }
 function handleDiscovery(action,button){
  switch(action){
+  case 'skin':chooseSkin(button.dataset.value);break;
   case 'watch':watchPanel();break;
   case 'watch-add':{
    const editor=$('#watch-form textarea');
@@ -364,6 +404,29 @@ function switchSegment(group,button,update){
  next.classList.add('sliding');
 }
 function prepareDesk(){
+ matchMedia('(min-width:981px)').addEventListener?.('change',arrangeDesk);
+ const menu=$('#appearance-menu'),appearance=$('#appearance');
+ function placeMenu(){
+  const rect=appearance.getBoundingClientRect();
+  menu.style.top=rect.bottom+8+'px';
+  menu.style.right=Math.max(10,document.documentElement.clientWidth-rect.right)+'px';
+ }
+ if(menu.showPopover){
+  menu.hidden=false;
+  menu.addEventListener('beforetoggle',placeMenu);
+ }else{
+  appearance.addEventListener('click',()=>{
+   menu.hidden=!menu.hidden;
+   if(!menu.hidden)placeMenu();
+  });
+  document.addEventListener('click',event=>{
+   if(!appearance.contains(event.target)&&!menu.contains(event.target))menu.hidden=true;
+  });
+  document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&!menu.hidden){menu.hidden=true;appearance.focus({preventScroll:true})}
+  });
+ }
+ window.addEventListener('resize',()=>{if(menu.showPopover?menu.matches(':popover-open'):!menu.hidden)placeMenu()});
  for(const edges of Object.values(citations))for(const [id] of edges)countsById.set(id,(countsById.get(id)||0)+1);
  if(read('compact')==='1')document.body.classList.add('compact');
  const toolbar=$('.toolbar');

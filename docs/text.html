@@ -6,15 +6,64 @@
  <meta name="robots" content="noindex">
  <meta name="referrer" content="no-referrer">
  <title>English text · Agent Atlas</title>
+ <script>
+  (() => {
+   const systemDark=matchMedia('(prefers-color-scheme: dark)');
+   function applyAppearance(){
+    let skin,theme;
+    try{
+     skin=localStorage.getItem('atlas-skin');
+     theme=localStorage.getItem('atlas-theme');
+    }catch{}
+    const root=document.documentElement;
+    root.dataset.skin=['ink','air'].includes(skin)?skin:'forest';
+    root.dataset.theme=theme==='light'||theme==='dark'?theme:systemDark.matches?'dark':'light';
+   }
+   applyAppearance();
+   systemDark.addEventListener?.('change',applyAppearance);
+   window.addEventListener('storage',event=>{
+    if(!event.key||event.key==='atlas-theme'||event.key==='atlas-skin')applyAppearance();
+   });
+  })();
+ </script>
  <style>
- :root{color-scheme:light dark;--muted:#58677c;--accent:#0565cd;--line:#dde2ec;background:#fff;color:#152031}
- @media(prefers-color-scheme:dark){:root{background:#161a22;color:#f4f5fc;--muted:#b6c3d9;--accent:#89c1ff;--line:#394355}}
- body{font:19px/1.76 Charter,Georgia,"Songti SC",serif;max-width:740px;padding:24px clamp(18px,5vw,60px) 90px;margin:auto;overflow-wrap:anywhere}
- header,section>a{font:15px/1.65 system-ui,sans-serif;color:var(--muted)}
- nav{display:flex;justify-content:space-between;gap:14px}
- h1{color:CanvasText;font-size:clamp(23px,3vw,32px);line-height:1.35}
- section{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
- a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+ :root{
+  color-scheme:light;background:var(--bg);color:var(--ink);
+  --bg:#e8f1ed;--paper:#f8fbf9;--ink:#172522;--muted:#52645e;--accent:#076d60;--line:#cddfd8;
+ }
+ :root[data-skin=ink]{--bg:#eeeff1;--paper:#fafafa;--ink:#161719;--muted:#595b61;--accent:#1a1b1f;--line:#d5d6d9}
+ :root[data-skin=air]{--bg:#efedfa;--paper:#faf9fe;--ink:#202132;--muted:#5d5d74;--accent:#6146ad;--line:#d9d6e9}
+ :root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#101a17;--paper:#1b2925;--ink:#edf5f1;--muted:#a4b8b0;--accent:#68d4bf;--line:#354d45;
+ }
+ :root[data-skin=ink][data-theme=dark]{--bg:#111113;--paper:#1d1e21;--ink:#f7f7f8;--muted:#aaaab1;--accent:#f5f5f6;--line:#343438}
+ :root[data-skin=air][data-theme=dark]{--bg:#161620;--paper:#21212f;--ink:#f9f8ff;--muted:#adaec5;--accent:#c1afff;--line:#38394e}
+ body{
+  --gutter:clamp(18px,5vw,56px);max-width:calc(740px + 2 * var(--gutter));margin:auto;overflow-wrap:anywhere;
+  font:clamp(17px,1.55vw,19px)/1.8 Charter,Georgia,"Songti SC","Noto Serif SC",serif;
+ }
+ header,main{padding-inline:var(--gutter)}
+ header{padding-bottom:20px;color:var(--muted)}
+ header,section>a{font:15px/1.65 system-ui,sans-serif}
+ nav{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:60px;border-bottom:1px solid var(--line)}
+ h1{color:var(--ink);font-size:clamp(23px,3vw,32px);line-height:1.35;text-wrap:balance;margin:24px 0 12px}
+ header p{margin:6px 0}
+ [role=status]{font-size:14px;font-variant-numeric:tabular-nums}
+ main:not(:empty){background:var(--paper);border-top:2px solid var(--accent);padding-bottom:70px}
+ section{padding-block:22px 14px}
+ section+section{border-top:1px solid var(--line)}
+ section p{margin:.75em 0}
+ a,section>a{color:var(--accent);font-weight:600;text-decoration:none}
+ a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+ a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+ ::selection{background:color-mix(in srgb,var(--accent) 20%,var(--paper));color:var(--ink)}
+ @media print{
+  :root[data-skin][data-theme]{color-scheme:light;--bg:white;--paper:white;--ink:black;--muted:#444;--accent:black}
+  body{--gutter:0px;font-size:12pt}
+  nav,[role=status]{display:none}
+  section>a{break-after:avoid}
+ }
  </style>
  <script src="pdf-text.js" defer></script>
 </head>

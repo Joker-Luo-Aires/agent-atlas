@@ -34,7 +34,22 @@ function renderGraph(){
  else if(!time)setupHighlight();
 }
 const graphReset=()=>`<button class="soft-link" data-act="graph-clear">${ic('rotate-ccw',14)}重置</button>`;
-const areaTone={design:'#3676ee',sim:'#089bb2',industry:'#168263',other:'#c27a2b',science:'#955aca',general:'#5964cd'};
+// The same six colors identify subjects in the sidebar, reading routes and graph.
+const areaTone={design:'var(--domain-design)',sim:'var(--domain-sim)',industry:'var(--domain-industry)',other:'var(--domain-other)',science:'var(--domain-science)',general:'var(--domain-general)'};
+const edgeWidth=n=>.6+Math.sqrt(n)*1.18;
+// Spread connections over the end of each label, in the order of their opposite endpoints.
+// The SVG uses a 100-unit viewBox. Keep each bundle within 5% of the diagram height.
+function edgePorts(weights,center){
+ const sizes=weights.map(n=>n?edgeWidth(n)+1.2:0);
+ const total=sizes.reduce((sum,n)=>sum+n,0);
+ const scale=5/Math.max(22,total);
+ let y=center-total*scale/2;
+ return sizes.map(n=>{
+  const port=y+n*scale/2;
+  y+=n*scale;
+  return port.toFixed(3);
+ });
+}
 function subjectMap(){
  const topics=Object.keys(areaTone);
  const items=lib.filter(p=>rankMatch(p,s.rank));
@@ -55,17 +70,21 @@ function subjectMap(){
  const tags=[...new Set([...(s.node?[]:overview.filter(t=>counts.get(t))),...byUse])].slice(0,9);
  // Keep the selected tag under the pointer unless it came from outside the visible nine.
  if(s.networkTag&&!tags.includes(s.networkTag))tags[tags.length-1]=s.networkTag;
- const matrix=topics.map(a=>tags.map(t=>total(items.filter(p=>p.area===a),t)));
+ const matrix=topics.map(a=>{
+  const papers=items.filter(p=>p.area===a);
+  return tags.map(t=>total(papers,t));
+ });
+ const destinations=tags.map((_,j)=>edgePorts(matrix.map(row=>row[j]),100*(j+.5)/tags.length));
  const lines=[];
  const nodes=topics.map((a,i)=>{
   const [name,icon]=areas[a];
   const n=items.filter(p=>p.area===a&&(!s.networkTag||p.tags.includes(s.networkTag))).length;
-  const y=100*(i+.5)/topics.length;
+  const origins=edgePorts(matrix[i],100*(i+.5)/topics.length);
   matrix[i].forEach((weight,j)=>{
    if(!weight)return;
-   const end=100*(j+.5)/tags.length;
+   const y=origins[j],end=destinations[j][i];
    const active=(!s.node||s.node===a)&&(!s.networkTag||s.networkTag===tags[j]);
-   lines.push(`<path d="M0 ${y} C44 ${y} 56 ${end} 100 ${end}" stroke="${areaTone[a]}" stroke-width="${(1+Math.sqrt(weight)*1.35).toFixed(1)}" vector-effect="non-scaling-stroke" class="${active?'live':'dim'}" data-row="${i}" data-col="${j}" data-weight="${weight}"><title>${name} × ${esc(tags[j])} · ${weight} 篇</title></path>`)
+   lines.push(`<path d="M0 ${y} C44 ${y} 56 ${end} 100 ${end}" stroke="${areaTone[a]}" stroke-width="${edgeWidth(weight).toFixed(1)}" vector-effect="non-scaling-stroke" class="${active?'live':'dim'}" data-row="${i}" data-col="${j}" data-weight="${weight}"><title>${name} × ${esc(tags[j])} · ${weight} 篇</title></path>`)
   });
   return `<div><button class="area-node" style="--tone:${areaTone[a]}" data-row="${i}" data-act="graph-area" data-value="${a}" aria-pressed="${s.node===a}" ${!n&&s.node!==a?'disabled':''}>${ic(icon,19)}<span>${name}</span><b>${n}</b></button></div>`
  }).join('');
@@ -90,7 +109,7 @@ function subjectMap(){
  <div class="area-nodes">${nodes}</div>
  <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="线条越粗，该方向含有此标签的论文越多">${lines.join('')}</svg>
  <div class="tech-nodes">${tagList}</div></div></div>
- <div class="graph-note">${ic('info',15)}<span>可同时选择方向和标签。线越粗，共同收录越多。一篇可有多个标签。</span>
+ <div class="graph-note">${ic('info',15)}<span>选择方向和标签查看交集。连线越粗，匹配的论文越多。每篇可有多个标签。</span>
  <button class="graph-skip" data-act="graph-skip" data-target="graph-results">查看 ${matches.length} 篇 ${ic('chevron-down',14)}</button></div>
  </section>
  <section class="atlas-box graph-results" aria-label="关联论文" tabindex="-1">

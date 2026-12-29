@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f8fe">
+  <meta name="theme-color" content="#103f38">
   <meta name="apple-mobile-web-app-title" content="Agent Atlas">
   <meta name="description" content="Agent Atlas 智能体论文库，收录工程设计、CAD / CAE / CFD、工业数据分析、自主科研、智能制造与通用智能体研究。提供中英文摘要、论文导读、原文链接、公开书架和每日文献追踪。">
   <title>Agent Atlas · 智能体论文库</title>
-  <link rel="icon" type="image/svg+xml" href="assets/atlas.svg?v=2">
-  <link rel="preload" as="image" href="assets/reader.webp">
-  <script>try { const palette=localStorage.getItem('atlas-theme')
-    if(palette==='dark'||(!palette&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark' } catch {}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/atlas.svg?v=3">
+  <script>
+    (()=>{
+      let palette,skin=new URLSearchParams(location.search).get('skin')
+      try{palette=localStorage.getItem('atlas-theme');skin=skin||localStorage.getItem('atlas-skin')}catch{}
+      document.documentElement.dataset.skin=['ink','air'].includes(skin)?skin:'forest'
+      if(palette==='dark'||(!palette&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'
+    })()
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="explore.css">
   <link rel="stylesheet" href="desk.css">
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="pdf.css">
   <link rel="stylesheet" href="bilingual.css">
+  <link rel="stylesheet" href="appearance.css">
   <script src="assets/icons.js" defer></script>
   <script src="publications.js" defer></script>
   <script src="graph.js" defer></script>
@@ -34,7 +40,7 @@
 <body>
 <a class="skip" href="#main">跳至论文</a>
 <aside class="rail" id="rail">
-  <a class="brand" href="#library"><img src="assets/atlas.svg?v=2" width="36" height="36" alt="">Agent Atlas</a>
+  <a class="brand" href="#library"><i class="monogram" aria-hidden="true"></i>Agent Atlas</a>
   <div class="rail-scroll">
     <nav aria-label="主导航" id="nav"></nav>
     <details open><summary>研究方向</summary><div id="directions"></div></details>
@@ -51,6 +57,7 @@
     <div id="quick"></div>
     <div class="utilities" role="group" aria-label="阅读工具">
       <div id="tools"></div>
+      <button type="button" class="icon-btn" id="appearance" aria-label="切换外观" title="切换外观" popovertarget="appearance-menu"><i aria-hidden="true"></i><span>外观</span></button>
       <button type="button" class="icon-btn" id="theme" aria-label="切换配色"></button>
     </div>
   </div>
@@ -65,6 +72,13 @@
 <dialog id="paper" aria-labelledby="dlg-title"></dialog>
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
 <dialog id="pdf-reader" aria-labelledby="pdf-title"></dialog>
+<div id="appearance-menu" popover hidden role="group" aria-label="网站外观">
+  <h2>网站外观</h2>
+  <button data-act="skin" data-value="forest"><i aria-hidden="true"></i><span>松石绿<small>论文卡片 · 分栏导航</small></span></button>
+  <button data-act="skin" data-value="ink"><i aria-hidden="true"></i><span>极简黑白<small>紧凑卡片 · 快速浏览</small></span></button>
+  <button data-act="skin" data-value="air"><i aria-hidden="true"></i><span>轻盈通透<small>柔和色彩 · 宽松间距</small></span></button>
+  <p>选择只保存在此浏览器。日夜模式可独立切换。</p>
+</div>
 <div id="compare-bar" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
