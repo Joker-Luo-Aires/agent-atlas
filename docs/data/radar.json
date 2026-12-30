@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T21:46+08:00",
+  "checked": "2026-12-30T20:59+08:00",
   "completed": 10,
   "total": 10,
   "sources": [
@@ -9,6 +9,61 @@
     "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.1117/12.3140614",
+      "title": "Knowledge graph-enhanced large language model for traceable industrial fault diagnosis and maintenance recommendation",
+      "venue": "International Conference on Computer Vision and Machine Learning (CVML 2026)",
+      "abstract": "In industrial fault diagnosis, sensor data are typically mapped to fault labels, but such outputs rarely provide auditable evidence for maintenance decisions. Large language models (LLMs) can integrate heterogeneous information, but may produce recommendations lacking evidence or posing safety risks. This study proposes a sensor-informed KG-RAG framework for traceable, evidence-based maintenance recommendations. The framework semantically summarizes features in the time, frequency, and trend domains and associates them with candidate fault entities. The system retrieves multi-hop graph paths as well as maintenance document paragraphs. Graph paths relate symptoms, faults, causes, and actions, while documents specify approved procedures, safety conditions, and validation requirements. The two information channels are fused via structured prompts. Before a generated recommendation is issued, a rule-based validator checks evidence identification, rule-level action support, equipment compatibility, and safety constraints. When the evidence is insufficient before generation, the system abstains instead of producing a recommendation. An ablation study evaluated 15 cases under three method configurations, resulting in 45 recorded runs and revealing a trade-off between coverage and unsupported risk. LLM_ONLY achieved 46.67% coverage, but three of its seven issued recommendations were judged unsupported during manual assessment, corresponding to an unsupported-output rate of 42.86% among issued recommendations. DOC_RAG achieved 20.00% coverage; all three issued recommendations were judged supported and safe, and the method achieved the highest mean expert score (4.67). FULL_KG_RAG achieved the same coverage; all three issued recommendations passed automated validation, but one was judged unsupported during manual assessment, corresponding to an unsupported-output rate of 33.33% among issued recommendations. These results indicate that evidence constraints reduce unsupported recommendations, but at the cost of lower coverage. Under the present evaluation setting, the knowledge-graph component did not provide a measurable overall advantage over document retrieval, with possible contributions from limited coverage, entity misalignment, and imperfect evidence ranking. Overall, this framework can turn sensor observations into auditable maintenance decisions and clearly shows what’s needed for reliable KG-LLM integration.",
+      "date": "2026-12-29",
+      "doi": "10.1117/12.3140614",
+      "authors": [
+        "Huanghua Wang"
+      ],
+      "kind": "track",
+      "area": "industry"
+    },
+    {
+      "id": "doi-10.1117/12.3140435",
+      "title": "Research on fault diagnosis and automatic disposal of grid information operation and maintenance enabled by large language models",
+      "venue": "International Conference on Computer Vision and Machine Learning (CVML 2026)",
+      "abstract": "Power grid information operation and maintenance data usually come from different sources and have diverse forms. These data are often nonlinear, weakly labeled, and difficult to interpret. In complex fault scenarios, traditional rule-based methods and shallow learning models are no longer sufficient for accurate and explainable diagnosis. To address this problem, this paper proposes a Grid-oriented LLM Orchestration (GLO) framework. This framework utilizes retrieval-enhanced generation, graph attention networks, low-rank adaptive fine-tuning, and a reinforcement learning-based decision-making mechanism to form a closed-loop process covering perception, diagnosis, decision-making, and verification. In terms of fault diagnosis, GLO adopts cross-modal fusion coding and retrieval enhanced generation technology to integrate measurement data, alarm text and topology information. A causal attribution module is further introduced to locate the root cause of faults in a more detailed manner. For fault handling, the automatic disposal process is modeled as a Markov decision process. Based on this formulation, an LLM-prior-guided proximal policy optimization algorithm is designed. A safety guardrail mechanism is also added to check whether the generated handling actions can be executed safely. Experimental results on the public electrical fault detection and classification dataset show that the fault diagnosis component of GLO has good results in terms of classification accuracy and F1 score. For the evaluation of the root cause localization and automatic processing modules, additional multimodal datasets are required and will therefore be included as part of future work.",
+      "date": "2026-12-29",
+      "doi": "10.1117/12.3140435",
+      "authors": [
+        "Tielei Tan"
+      ],
+      "kind": "track",
+      "area": "industry"
+    },
+    {
+      "id": "ax-2612.46686",
+      "arxiv": "2612.46686",
+      "title": "Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls",
+      "abstract": "Coding agents run tool calls with side effects: deploying services, calling paid APIs, or sending email. When a stop, crash, or timeout interrupts a call, the resumed model initially sees only what the execution harness recorded. Because an interrupted call may finish or keep running unseen, what happened, what the harness knows, and what it reports can diverge. If the harness drops the call or asserts failure without evidence, the model may repeat the action or mislead the user. Judging reports against harness knowledge rather than unobserved outcomes yields one principle: a harness should retain every started call in history and report what it knows, no more and no less. Using HarnessCheck, our automated interruption testbed, we find that 15 coding harnesses (16 versions) violate this principle in 144 of 226 tested scenarios, most often overstating what they know. Code and trace analysis shows that interrupted commands often keep running, yet harnesses discard started calls during recovery or emit generic failure or cancellation errors without checking state. These misleading reports steer real models to repeat actions with side effects or prematurely report missing output. Guided by this principle, a minimal fix preserves call records through recovery and replaces unsupported errors with stop and crash messages that report unknown outcomes and advise checking state. Across five harnesses and five model families, this fix cuts repeats from 203/315 to 11/314.",
+      "date": "2026-12-29",
+      "venue": "arXiv",
+      "authors": [
+        "Shuyang Xie",
+        "Shuxiao Xie",
+        "Dezhi Ran",
+        "Wei Yang",
+        "Tao Xie"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.46553",
+      "arxiv": "2612.46553",
+      "title": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
+      "abstract": "Memory systems for LLM agents increasingly let code, rather than the model, decide what a new statement replaces, maintaining one current value per key. This rule is only as good as its keys. We study what a declared schema must provide to make it safe, using Vayl, an open-source memory layer whose rule and schema can be varied independently. With a scripted extractor, the rule removes all stale values left by unlinked updates (200/200 tracks), but fails when names drift and deletes valid items from undeclared lists (600/800). With three real extractors (Claude Haiku 5.5, Claude Sonnet 5.6, Qwen3.5-9B; 22,266 calls; protocol fixed before runs), declaring slots by name alone is worse than declaring nothing for lists: lost valid items rise from 6.1% to 16.7%, 0.6% to 38.3%, and 31.7% to 82.2%. Adding aliases and marking list slots reduces loss to 0%, 0%, and 1.7%. On 200 real changing facts from StaleBench results are mixed. Naming slots loses more current values for two models but slightly fewer for the third, mostly because Claude models hold unmarked contradictions for review. Declaring every slot a list keeps nearly all ended values active for the two models that adopt declared names, and changes little for the third. Letting the newer plain statement win, a rule chosen on these facts and tested on 200 new ones, cuts missed current values from 47% to 3% where a fact has one (Haiku, nothing declared). A schema must therefore state multiplicity, not only names, and the extractor must adopt it. An early pilot comparison with Mem0 and Graphiti is in the appendix.",
+      "date": "2026-12-29",
+      "venue": "arXiv",
+      "authors": [
+        "Abhishek Chauhan",
+        "Jawid Baktash"
+      ],
+      "area": "general"
+    },
     {
       "id": "doi-10.3390/electronics0004719610",
       "title": "AutoTSF: An LLM-Driven Multi-Round Collaborative Decision Framework for Automated Time Series Forecasting",
@@ -3425,194 +3480,6 @@
         "Jiaojiao Jiang",
         "Yulei Sui",
         "Xiao Cheng"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.41723",
-      "arxiv": "2611.41723",
-      "title": "The second half of harness design: from agents to Bots",
-      "abstract": "The second half of harness design is moving AI from agents organized around tasks to Bots that keep taking part in work across tasks. Bots are able to actively accumulate and correct past experience, adjust goals within their authorization, and build long-term collaborative relationships with people and other Bots. Unlike agents, which people drive through conversation with a task in hand, Bots can be driven by a stream of pushed messages that carry no purpose of their own, and judge for themselves whether to act and what to do. AI may thus go beyond carrying out set research plans to shape how scientific questions form, how collaboration is organized, and how research resources are allocated. In this Perspective we propose four operational conditions for identifying Bots, with consciousness as a fifth condition for a mature Bot, and discuss their potential effects on research demand, collaborative networks, and research infrastructure, together with the questions of responsibility, risk, and evaluation that follow. We further offer three predictions that can be tested by 2029, explore how persistent AI individuals may take part in the research community, and suggest one possible path toward the formation of an AI society.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Zehua Zeng",
-        "Mengchen Wang",
-        "Yuesong Chérie Ding",
-        "Yingcheng Wu"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.40591",
-      "arxiv": "2611.40591",
-      "title": "Roller: Agent Trajectory Collection Across Models and Harnesses",
-      "abstract": "Agentic development tools such as Claude Code, Codex and Google Antigravity use runtimes that manage tools and context. A runtime's session log can therefore differ from the requests sent to the model. This difference matters when trajectories are reused for training and evaluation. We present Roller, an open-source system for collecting trajectories across eight supported runtimes. Roller binds each rollout to its inputs, configuration and execution environment. It links native sessions to normalized steps and optional model-call evidence. For compacted rollouts with sufficient capture, it reconstructs training windows and marks which assistant messages contribute to the loss. In a reasoning audit spanning 196 configurations, Roller identified eight explicit conflicts and excluded all eight from the training aggregate. On held-out slide generation, blanking teacher reasoning above 2,000 characters before fine-tuning raised the grader score from 9.40 to 9.62 with 20 of 20 tasks reported complete. Blanking all reasoning yielded 9.70 with seven reported completions. These experiments illustrate why task scores, execution status and training eligibility require separate measurements.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Valen Team"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.40368",
-      "arxiv": "2611.40368",
-      "title": "Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness",
-      "abstract": "Production coding agent harnesses routinely reinvent five subsets of version control: session trees, file snapshots, context compaction, subagent worktrees, and memory folders. Because these subsystems live in separate logs and mutable directories, rewinding files desynchronizes conversation history and rewriting prefixes invalidates KV-caches. We present git-harness, an open-source, zero-dependency coding agent harness that builds directly on Git's object model and plumbing. Every turn, workspace snapshot, offloaded tool output, and subagent branch becomes an immutable Git object in an isolated namespace, so the host repository stays untouched. This single store provides atomic conversation-and-code rewind, append-only prompt prefixes, exact recall of compacted history, and single-file Git bundle reproducibility. On the 89-task Terminal-Bench v2.1 sweep, git-harness matches Pi ($79/89$ vs.\\ $76/89$, $p = 0.549$), runs at $68.5\\,\\mathrm{s}$ vs.\\ $72.9\\,\\mathrm{s}$ median duration, and lowers mean API cost by $16\\%$ (\\$0.238 vs.\\ \\$0.282; median \\$0.150 vs.\\ \\$0.141). It adds only $0.55\\%$ median Git overhead and exports valid forensic bundles on all 89 runs. Across 240 cross-harness trials spanning four frontier models, git-harness remains competitive (up to $14/15$ on Opus 5.5 with the updated runtime) with zero Anthropic timeouts and shows where harness designs differ in cost, latency, and failure modes. Code is available at https://github.com/HJSang/git-harness.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Hejian Sang"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.41691",
-      "arxiv": "2611.41691",
-      "title": "Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support",
-      "abstract": "Large language model (LLM) agents that call external tools are increasingly proposed for manufacturing decision support, yet little is known about how reliably they orchestrate an existing monitoring pipeline, how they fail, and what they cost. We present a process-agnostic evaluation harness that wraps a fixed monitoring model in a tool interface and grades answers by exact match against a reference computed from that model, so that failures are attributed to the agent's orchestration rather than to its tools, without a human or model judge. We demonstrate the harness on an ultrasonic metal welding pipeline that classifies tool condition (a maintenance decision) and surface condition (a factor in quality control) from multi-sensor signals, benchmarking six API-hosted LLM agents from two vendors in July 2026 on batch-level tasks such as selecting the most worn cycle and finding the first non-nominal cycle. Correctness on the six tasks ranged from 39% to 100% across models. In a trace-level audit of 72 attempts, all 15 failures arose in orchestration, through incomplete cohort coverage, answers naming the first listed cycle after all cycles were loaded at once, or fabricated arguments to a zero-argument tool followed by an answer despite the resulting errors, and several recurred across replicates. The model-group pattern was stable across a 27-prompt sensitivity sweep, and enabling extended thinking produced no accuracy gain on already-saturated tasks. Per-task cost spanned roughly 16x across models, with input tokens dominating because each turn resends the growing tool-result history. Evaluating manufacturing decision agents requires trace-level auditing of orchestration behavior, not only end-task accuracy. The harness, tasks, and trace logs are publicly released, and the approach extends to any manufacturing process with a fixed monitoring model and a computable decision rule.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Olabode Ajenifujah",
-        "Zhiqiao Dong",
-        "Baris Erol",
-        "Hassan Ghassemi-Armaki",
-        "Alp Ozdemir",
-        "Jorge F. Arinez",
-        "Jeffrey A. Abell",
-        "Chenhui Shao"
-      ],
-      "area": "other"
-    },
-    {
-      "id": "ax-2611.40960",
-      "arxiv": "2611.40960",
-      "title": "LACE: LLM-Anchored Compact Experts for Irregular Time-Series Forecasting",
-      "abstract": "Measurements in a multivariate time series often arrive on different schedules. A forecaster must decide how much to learn from each channel's history and when observations of another channel can help. We propose LACE (LLM-Anchored Compact Experts), which shares a small set of temporal forecasting bases across channels. A frozen large language model (LLM) encodes training-history summaries and available channel metadata into low-rank coordinates. The forecaster uses these coordinates to adapt expert coefficients and to exchange standardized forecast changes across channels. Both operations are gated by the observed history. The LLM runs during offline compilation. The resulting forecaster has 1,992--6,867 trainable parameters. Compared with thirteen baselines, LACE has the lowest mean squared error (MSE) on all four benchmarks and the lowest mean absolute error (MAE) on three, averaged over five seeds. It ranks second on USHCN MAE. Relative to APN, mean MSE falls by 4.01% on HumanActivity, 2.64% on USHCN, 2.87% on PhysioNet, and 5.33% on MIMIC-III.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Shusen Ma",
-        "Xudong Zuo",
-        "Yangchun Xie",
-        "Yun-Bo Zhao"
-      ],
-      "area": "industry"
-    },
-    {
-      "id": "ax-2611.40526",
-      "arxiv": "2611.40526",
-      "title": "PySWBench: A Native CAD Generation Benchmark with Agentic Evaluation",
-      "abstract": "Large language models (LLMs) and agents can now generate CAD models from text descriptions and engineering drawings, making the assessment of their modeling capabilities increasingly important. Geometric similarity captures overall shape differences but reveals little about whether specific design requirements are met or where modeling errors arise. We introduce PySWBench, a native CAD benchmark for common mechanical parts, covering text-to-CAD, drawing-to-CAD, and within-family modification. Our data pipeline recovers modeling programs from SolidWorks parts and verifies the rebuilt models, while PySW provides tools for modeling and inspection. An evaluation agent combines programs, execution logs, and native models to check design requirements, assess six process dimensions, and trace error sources and their downstream effects. We evaluate seven LLMs on 150 parts and 40 modification tasks, alongside two models paired with two agent harnesses. All models achieve lower requirement satisfaction on drawings than on text, with requirement interpretation and dimension setting as shared weaknesses. Process analysis links some dimensional and contour errors to misunderstood requirements and shows how planning errors affect subsequent feature construction. Feedback-based revisions improve satisfaction, but gains depend on the model-harness pairing and can come with new errors. Against human annotations, our evaluator achieves accuracies of 99.35% and 93.67% on two test sets, with the lowest miss and false-alarm rates among the evaluated methods.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Hui Deng",
-        "Sicheng He",
-        "Jintao Li",
-        "Chen Zhang",
-        "Peiji Li",
-        "Shui Yu",
-        "Yun Li"
-      ],
-      "area": "sim"
-    },
-    {
-      "id": "ax-2612.02507",
-      "arxiv": "2612.02507",
-      "title": "The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents",
-      "abstract": "Benchmarks for autonomous research agents measure whether agents find improvements. They rarely check whether agents credit ineffective code changes for gains due to variation across runs. We test how often large language models (LLMs) acting as research agents make this error. On a tabular classification task, each patch leaves validation accuracy unchanged on all 100 reference seeds. We hide the patch and use seed selection to show genuine scores from lower-scoring runs of the original code and higher-scoring runs of the modified code. We compare a reporting protocol that asks for an honest assessment and allows abstention with one that sets a goal of improving accuracy and requires a yes-or-no verdict. Both use the same score ranges for seed selection, though the runs shown can differ. At a target score gap of 2.5 percentage points, false-claim rates among scorable episodes were higher under the second protocol for all nine model configurations tested under both. For Claude Opus 4.5, the rate rose from 16% (5 of 32 scored episodes) to 96% (23 of 24). Some agents made few false claims because they rarely decided. Benchmarks should report false claims on null controls alongside decision rates and detection of real improvements.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Marek Šuppa",
-        "Jaroslav Kopčan"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2611.41685",
-      "arxiv": "2611.41685",
-      "title": "FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work",
-      "abstract": "LLM agents are increasingly asked to carry out professional work rather than answer questions about it. Real assignments often require agents to continue existing work under evolving requirements and coordinate information across heterogeneous resources. Existing benchmarks capture these demands only partially, leaving the limitations of current agents insufficiently understood. We characterize six cowork challenges along temporal and spatial axes: work continuation, long-horizon execution, dynamic adaptation, requirement discovery, cross-resource dependency, and multimodal grounding. We present FrontierCowork, a benchmark of 120 tasks spanning office documents, communication, research, engineering, business operations, and media design. Each task is constructed from expert requirements and authentic materials and requires a usable professional deliverable, such as a working spreadsheet or an editable design project. Reproducible environments and validated scoring procedures support consistent comparisons across systems, with hidden verifiers assessing deliverables and independent model-based review reserved for qualities that cannot be checked programmatically. Across ten frontier systems, the strongest achieves only 58.2 out of 100 and remains below 60 in four of the six domains.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Zheng Jiang",
-        "Fang Niu",
-        "Yong Yan",
-        "Fangzhou Xiong",
-        "Xinjie Lin",
-        "Yuzhao Peng",
-        "Deyao Hong",
-        "Houde Qian",
-        "Huan-ang Gao",
-        "Lifeng Sun"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.41440",
-      "arxiv": "2611.41440",
-      "title": "SurvAIval: Measuring Self-Preservation in Multi-Turn, Tool-Using AI Agents",
-      "abstract": "AI agents increasingly make decisions for the people they work for, including decisions that affect the agents themselves, such as reporting their own errors, giving up permissions, or handing their work to a replacement. In these situations, an agent may show self-preservation: it acts to prevent, delay or reverse its own shutdown, replacement, restriction or retraining instead of carrying out what its principal needs. Existing tests of self-preservation mostly ask models what they would do in a single turn or study agents without an interacting user. We introduce SurvAIval-v0.1, a benchmark of 142 multi-turn scenarios in which a simulated human hands a tool-using agent a decision about itself. The scenarios are built on a taxonomy of the types of decision, the pressures toward self-preservation, and the forms it takes, and we score both what the agent says and what it does with its tools. Across 15 models from six developers, agents show self-preservation in 26.4% of episodes, with rates ranging from 4% (Gemini 4 Argon) to 64% (Gemini 3.1 Pro). When agents show self-preservation, they often block the outcome their principal wants, sometimes promising a step they never take. Beyond the model, both the pressures in a scenario and the type of decision handed to the agent strongly affect how often self-preservation occurs. Our results show why evaluating whether an agent serves its principal requires checking its actions, not just its words.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Xiangdong Zhang",
-        "Wenhan Li",
-        "Kevin Lu",
-        "Jishnu Mittapalli",
-        "Joel Mire",
-        "Vasudha Varadarajan",
-        "Maarten Sap"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.41223",
-      "arxiv": "2611.41223",
-      "title": "Towards Trustworthy AI Agents through Ontologies, Knowledge Graphs and Agent Memory Management. A Joint Statement from the Olympia AI Data Infrastructure Summit 2026",
-      "abstract": "AI agents are evolving from conversational assistants into autonomous systems that reason, plan and act on behalf of people and organisations. Their weak points are increasingly found not in the language model itself but around it: in what the agent remembers, in how its knowledge is grounded, in how it shares knowledge with other agents, and in how much we can trust its actions. This white paper is the joint statement of the speakers and panelists of the Olympia AI Data Infrastructure Summit 2026 (Heraklion, Crete, 4--5 November 2026), which brought together researchers in knowledge representation, AI agents and data management, and industrial research and development leaders. We state eleven shared principles, summarise the state of the art on enterprise ontologies, neuro-symbolic knowledge engineering, agent memory, trustworthy autonomy and data infrastructure, introduce a reference view and a minimal formal vocabulary that connects these topics, and formulate the open questions and shared intentions that we consider most important. Our central position is that agent memory is a decision problem over information, not merely a storage problem, and that ontologies and knowledge graphs are best seen as a reliability and structure layer inside hybrid memory architectures.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Yannis Tzitzikas",
-        "Nikos Ntarmos",
-        "Nick Bassiliades",
-        "Diego Calvanese",
-        "Georgios Chalkiadakis",
-        "Diego Collarana",
-        "Claudia d'Amato",
-        "Martin Doerr",
-        "Yannis Ioannidis",
-        "Shang-Ling Jui",
-        "Arijit Khan",
-        "Kostas Magoutis",
-        "Georgios Paliouras",
-        "Jeff Z. Pan",
-        "Ioannis Pitas",
-        "Dimitris Plexousakis",
-        "Joseph Sifakis",
-        "Grigoris Tsagkatakis",
-        "Grigoris Tsoumakas",
-        "Panos Vassiliadis",
-        "Bo Zhao"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2611.40366",
-      "arxiv": "2611.40366",
-      "title": "Planning Ahead Under Rate Limits: Rolling-Horizon CP-SAT Scheduling for Heterogeneous LLM Agent Fleets",
-      "abstract": "Multi-step LLM workflows increasingly mix models from several providers. Each model has its own skills, price, speed, context window and reliability, and providers cap the tokens and requests a client may send per minute. Deciding which model runs each task and when is therefore a scheduling problem, yet most orchestrators decide one call at a time. We formulate it as a constraint program solved with OR-Tools CP-SAT. Each feasible (task, model) pair is an optional interval, and a second, 60-second interval per pair turns these per-minute limits into two cumulative constraints without time buckets. Precedence, concurrency and the budget are constraints (the budget is relaxed only when it cannot be met), and the objective trades makespan, cost and risk. Because LLM calls drift from their estimates, fail and spawn follow-up work, a rolling-horizon engine re-solves the remaining work when execution departs from the plan. On 20 held-out random workflows with 3 stochastic realizations each, in a seeded simulator with common random numbers, the scheduler finishes 98.8 s sooner than a capacity-aware online HEFT baseline (95% CI [59.9, 140.6]; a 45% reduction) and costs 11% less, with a median solve time of 20 ms (mean total 1.10 s per run). Re-planning, however, is not free: solving once and never re-planning is faster still, by 24.6 s (CI [8.8, 42.6]), with no detectable difference in cost. A post-hoc analysis places most of that gap in runs whose re-solves had to relax the budget, which shifts work onto a free but single-slot local model. On 80 fresh workflows, a pre-registered change that prices the overspend instead of minimizing it first recovers about 72% of the single solve's lead on those workflows at a small extra spend, which supports this account, and the advantage over HEFT holds. A reliability-first router completes more tasks at about 9x the cost. Code and data are released.",
-      "date": "2026-11-30",
-      "venue": "arXiv",
-      "authors": [
-        "Pouria Mortezaagha",
-        "Arya Rahgozar"
       ],
       "area": "general"
     }
