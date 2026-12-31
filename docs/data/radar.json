@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T20:59+08:00",
+  "checked": "2026-12-31T21:18+08:00",
   "completed": 10,
   "total": 10,
   "sources": [
@@ -9,6 +9,188 @@
     "proceedings"
   ],
   "items": [
+    {
+      "id": "doi-10.67231/pwnpaw35",
+      "title": "Dream Weaver Protocol: Memory Consolidation for LLM Agents with Bounded Context",
+      "venue": "International Journal of Artificial Intelligence and Agent Systems",
+      "abstract": "Large language model (LLM) agents operating in persistent environments personal assistants, coding agents, enterprise copilots accumulate rich interaction histories that rapidly exceed their fixed context windows. Current approaches rely on retrieval-augmented generation (RAG): embedding conversations, building vector stores, and searching them on demand. We identify a behavioral failure mode where retrieval-based memory works technically but fails functionally: LLM agents progressively stop using their own memory tools, producing a gradual loss of relational context that users experience as \"fading.'' We propose the Dream Weaver Protocol, a memory consolidation procedure inspired by human sleep-stage replay, in which an LLM agent systematically re-reads its own interaction history, writes narrative summaries to persistent storage, and survives context compaction between batches. The result is a compressed, relationally weighted memory representation that restores continuity without requiring the full history to fit in context. We report results from a live deployment where two LLM agents (one conversational, one coding) independently executed the protocol across 551 sessions spanning 12 days. The protocol recovered not only factual information but relational context, emotional arcs, dropped commitments, and causal chains that pure vector search could not provide. We introduce a five-layer LLM memory stack (raw logs, vector index, structured memory, narrative consolidation, active context) and a warm-start boot sequence that reverses the query-driven paradigm, enabling LLM agents to begin sessions already contextualized. The Dream Weaver Protocol demonstrates that for long-horizon LLM agents, retrieval is not remembering and that narrative consolidation is a necessary complement to embedding-based memory for maintaining identity, presence, and continuity across context boundaries.",
+      "date": "2026-12-31",
+      "doi": "10.67231/pwnpaw35",
+      "authors": [
+        "Harsh Dankhara"
+      ],
+      "kind": "journal",
+      "area": "general"
+    },
+    {
+      "id": "doi-10.5626/jok.2026.53.12.1546",
+      "title": "DDA-Cast: Decompose-Decouple-Aggregate Architecture for LLM-based Time Series Forecasting",
+      "venue": "Journal of KIISE",
+      "abstract": "",
+      "date": "2026-12-31",
+      "doi": "10.5626/jok.2026.53.12.1546",
+      "authors": [
+        "Minkyu Park",
+        "Sanghun Lee",
+        "Yang-Sae Moon"
+      ],
+      "kind": "journal",
+      "area": "industry"
+    },
+    {
+      "id": "doi-10.3390/philosophies0004642950",
+      "title": "AI-Amplified Epistemic Atrophy: The Problem of Scientific Discovery in the Age of LLMs",
+      "venue": "Philosophies",
+      "abstract": "This paper reconsiders the problem of scientific discovery under the growing mediation of research by large language models. Starting from the distinction between induction, deduction and abduction, it argues that contemporary models can be extraordinarily effective at detecting patterns (induction) and at deriving consequences within formal frameworks given in advance (deduction), but that the danger lies less in their present incapacity for a radical abductive leap than in what their mass use may do to the scientific community: under particular institutional patterns of use, their statistical tendency towards the typical may weaken the community’s potential for paradigm change. Taking Kuhn’s conception of the “paradigm” and Polanyi’s account of “tacit knowledge” as its methodological framework, the paper analyses how AI-mediated research may narrow the very cognitive diversity of the scientific community. To this end, it proposes a five-position recursive model of paradigmatic transformation: abductive leap, critical confrontation, material and methodological operationalisation, socio-epistemic recognition and stabilisation, and institutional and pedagogical transfer. It also analyses six mechanisms through which such research may reduce cognitive and methodological diversity: cognitive offloading, anchoring, community filters, tail-cutting, inversion of the research steps, and the transformation of knowledge. Finally, it proposes the notion of AI-amplified epistemic atrophy to account for the long-term risk that scientific efficiency will grow while the capacity to recognise fruitful anomalies and to create new paradigmatic horizons gradually weakens.",
+      "date": "2026-12-30",
+      "doi": "10.3390/philosophies0004642950",
+      "authors": [
+        "Trajce Stojanov"
+      ],
+      "kind": "journal",
+      "area": "science"
+    },
+    {
+      "id": "doi-10.1038/s41524-026-02349-7",
+      "title": "Large language model-driven inverse design of acoustic valley-Hall insulators",
+      "venue": "npj Computational Materials",
+      "abstract": "Acoustic valley-Hall insulators (AVHIs) are an emerging class of acoustic topological materials that enable robust directional wave transport and show promise for applications in communication, sensing and wave manipulation. This study presents a large language model (LLM)-driven inverse design framework consisting of two collaborative agents. The Designer-LLM is fine-tuned on an AVHI database generated through reinforcement learning to perform bandgap-targeted inverse design. The Manager-LLM coordinates task planning, semantic parsing, simulation tool invocation and multimodal result generation. With this framework, multimodal design outputs, including structural parameters, band structures, eigenmode fields, and manufacturable model files, can be generated according to concise design requirements. Bandgap error analysis on test sets indicates that the fine-tuned Designer-LLM generates AVHI structures with reliable bandgap-matching accuracy. Overall, this study proposes a modular LLM-agent framework for the inverse design of AVHIs. The framework integrates semantic interaction, AVHI inverse design, numerical verification, and multimodal result generation into a unified workflow and can provide a useful reference for future extensions to other acoustic metamaterial design tasks.",
+      "date": "2026-12-30",
+      "doi": "10.1038/s41524-026-02349-7",
+      "authors": [
+        "Yinchu Wang",
+        "Xiaofeng Li",
+        "Silin Wang",
+        "Jiashuo Xu",
+        "Liang Gao",
+        "Mi Xiao"
+      ],
+      "kind": "journal",
+      "area": "design"
+    },
+    {
+      "id": "ax-2612.48915",
+      "arxiv": "2612.48915",
+      "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+      "abstract": "When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed. Even in this group, the original harnesses achieve a mean pass rate of 31.9% over six new trials per case. We introduce EviMap, a shared memory for optimizing the prompts, tools, and control logic of language agents. EviMap uses task histories to guide edits and assesses overall gains separately from individual fixes. Across three searches per method, EviMap improves mean test accuracy over the Meta-Harness baseline in VERSE by 6.3 percentage points on OfficeQA and 8.6 on BrowseComp-Plus. The two methods perform similarly on AppWorld. Even when the evaluator uses these histories, replacing the proposer's diary with the map and its guidance raises mean OfficeQA accuracy from 62.6% to 64.8%.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Yan Zhan",
+        "Ziteng Feng",
+        "Yuxiang Xie",
+        "Zhenyu Cui",
+        "Mengkai Hou",
+        "Wanting Zhang",
+        "Tingyuan Zhu",
+        "Xin Wang",
+        "Yunze Song",
+        "Shaobo Liu",
+        "Zhijun Gao"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.48936",
+      "arxiv": "2612.48936",
+      "title": "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols",
+      "abstract": "LLM agent teams are commonly coordinated through workflow graphs, yet structural and input/output type checks do not ensure interaction safety: agents may deadlock, fail to propagate decisions, or act prematurely. Even with a sound interaction plan, runtime deviations remain possible. We introduce ProtoGuard, a framework that specifies multi-agent interactions as formal protocols and connects static validation with runtime governance. Building on multiparty session types (MPST), which provide rigorous guarantees of communication safety and progress, ProtoGuard uses an LLM to draft a global protocol, checks and refines it for formal validity, and derives role-specific contracts. These contracts govern execution through agent prompts, deterministic monitoring, pre-delivery gating, and protocol-aware scheduling. Runtime enforcement preserves the validated protocol's guarantees by construction without constraining task-specific agent decisions. We evaluate protocol-governed execution on diverse multi-agent benchmarks and LLMs. Across benchmark-model settings, macro-averaged goal completion rate (GCR) increases from 4.1% under the skills-only baseline (role-specific instructions without protocol support) to 98.9% under the full configuration, while runtime enforcement eliminates delivered protocol violations. Mean execution time decreases from 249.6 s to 47.6 s, and runtime token cost per trial run falls by 91.5%. Three external workflow baselines achieve at most 22.6% GCR. These results demonstrate that validated and enforced interaction protocols can improve the correctness, safety, and efficiency of LLM-agent coordination, suggesting formally validated specifications as a principled execution layer for stochastic LLM agents.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Tzu-Chun Chen",
+        "Sibtain Hamayun",
+        "Ping Hou",
+        "Yang Li",
+        "Trang Thi Nguyen",
+        "Nobuko Yoshida"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.47898",
+      "arxiv": "2612.47898",
+      "title": "NormGenesis-Harness: What Execution Harnesses Do Multilingual Social-Norm Synthesis, Violation Recovery, and Adaptive Agents Require?",
+      "abstract": "Generating culturally faithful social-norm dialogues and agents that adapt across changing contexts remains difficult. We study EN-US (American English, United States), ZH-CN (Simplified Chinese, Mainland China), and KO-KR (Korean, South Korea). Building on NormGenesis and NormGenesis-Evo, NormGenesis-Harness is a zero-GPU, four-layer system combining a 359-subnorm WVS-grounded NormBank (C_norm), an alternation-locked FSM with scope-gated memory (M_fsm), a zero-cost deterministic verifier followed by a semantic verifier (V_det to V_sem), and a final deterministic post-gate (R_loop). We evaluate 324 scenarios, 7,218 outputs from five model families, 1,674 scaling outputs from four small-large model pairs, three judge families, Best-of-3 controls (USD 5.59 in OpenRouter spend), and a blinded native-speaker study (72 pairs, 216 judgments). On Study 2 V2R, H6_GatedHyb raises DetMCR from 47.2% (H0) and 49.5% (H1_TTS) to 86.6%, with VPIS of 98.7% and matched cross-judge quality of 4.521. On Study 1, pure-violation contracts cause repair-ethos leakage, reducing ViolMCR from 66.7% to 28.4%; gating recovers it to 52.0% with 97.4% AdhMCR. On Study 3, unconditional profiling (A2_Profile) causes 15.3% shift overtransfer overall (58.3% for Haiku and 50.0% for Gemini), while A5_Full reaches 94.9% FullMCR, improves Live V2R from 73.6% to 91.7%, and reaches 99.5% NRF. Harness variance is 3.44 times model variance on VPIS; compact harnessed models surpass larger siblings on completion and Study 3 agents, while 4B and older 8B models show a floor. Native speakers prefer the full harness in synthesis (S1 0.741, S2 0.654) and agents (S3 0.778, 0.0% overtransfer) across all four dimensions.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Minki Hong"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.48397",
+      "arxiv": "2612.48397",
+      "title": "Confidence Gated LLM Scheduling With Estimated Digital Twins for RIS Assisted LEO Downlinks",
+      "abstract": "Scheduling a reconfigurable intelligent surface (RIS) for a low-Earth-orbit satellite pass requires choosing codewords before their rates are known. An estimated digital twin (DT) combines satellite ephemeris, array physics, and feedback from deployed codewords to predict schedule performance. Sparse feedback can cause the DT to rank an inferior schedule first. We propose confidence-gated scheduling with an estimated twin and a large language model (CG-ET-LLM). The model generates bounded refinements of a deterministic fallback. The controller accepts a change only when the DT supports the predicted gain. After selected domain shifts, feedback received during the pass updates the DT and allows it to rank the same candidates again without another model call. Compared with directly deploying the top-ranked estimated-twin proposal, CG-ET-LLM improves mean oracle-normalized rate by 4.66 percentage points over the final 30 stationary passes and 5.19 points over 15 passes after an orbital-shell shift. With the same gate and synchronization rule, fixed and random refinements trail the proposed method by 5.61 and 5.43 points in stationary operation. A retrospective audit shows that the gate misses beneficial refinements more often than it accepts harmful ones.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Fitsum Debebe Tilahun",
+        "Chung G Kang"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.47752",
+      "arxiv": "2612.47752",
+      "title": "CellRUA: A shared runtime for industrial robot-use agents",
+      "abstract": "When jobs share a robot, a fixture change or an extra sensor reading for one part can make another late. We present CellRUA, a shared runtime that coordinates dispatch, optional sensing and operation-specific report acceptance after order release. On 144 boards with verified orders in a three-arm MuJoCo line, replacing earliest-due-date dispatch with rollout at a fixed calibration trigger increased on-time deliveries from 1,215 to 1,250 of 1,728 parts. With rollout fixed, a queue-aware trigger requested 39 fewer calibrations at the same total delivery count. Relative to the earliest-due-date baseline, the combined policy yielded 61 more on-time parts in one product family and 26 fewer in the other. Starting from images of 60 overlapping boards, it delivered 396 of 720 parts on time versus 379 for the baseline. Targeted checks address report matching and offline qualification of one stroke parameter. The results support coordination in this simulated line, not hard real-time scheduling, autonomous skill evolution or physical safety.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Fan Mo",
+        "Yichen Jiang",
+        "Tian Lyu"
+      ],
+      "area": "other"
+    },
+    {
+      "id": "ax-2612.47541",
+      "arxiv": "2612.47541",
+      "title": "MagLM: A Domain-Adapted Large Language Model Framework for Magnetic-Property Prediction and Inverse Design",
+      "abstract": "Predictive design of magnetic materials requires models that connect composition and crystal structure to magnetic performance while accounting for the variability of experimental data. We present MagLM, a domain-adapted framework built on an open-weight large language model, for magnetic-property prediction and inverse design. Four open-weight LLM configurations were evaluated on 22,597 observation-property records, with test partitions grouped by composition and measurement source. On test records yielding valid predictions from both models, multitask fine-tuning reduced mean absolute error (MAE) by 63.6-95.4% relative to the pretrained model. MAEs were 83.15 K for Curie temperature ($R^2 = 0.729$), 22.13 A m$^2$/kg for mass-specific saturation magnetization ($R^2 = 0.584$), and 47.75 kJ/m$^3$ for maximum energy product ($R^2 = 0.570$). Structural conditioning produced no statistically resolved improvement over composition-only specialists, whereas multitask learning lowered the maximum-energy-product MAE by 20 kJ/m$^3$ relative to the structure-enriched specialist (95% CI: 4.45-35.78 kJ/m$^3$). For synthesized Er$_{2-x}$Yb$_x$In ($x = 0, 0.5, 1.0$), predicted Curie temperatures were 54, 18, and 1.7 K, compared with measured values of 47, 16, and 4 K, reproducing the suppression of magnetic ordering with Yb substitution. In inverse design targeting a Curie temperature of 600 K, all evaluated formulas were valid, and 139 of 140 draws satisfied the requested crystal system. MagLM thus provides a framework for quantitative property inference and constrained candidate generation, although phase stability and target-property attainment of generated candidates require independent validation.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Aditya Chopra",
+        "Nikolai Silkin",
+        "Ajay Kumar",
+        "Yaroslav Mudryk",
+        "Anis Biswas",
+        "Prashant Singh"
+      ],
+      "area": "design"
+    },
+    {
+      "id": "ax-2612.48240",
+      "arxiv": "2612.48240",
+      "title": "Automating Planning Research with AI Agents",
+      "abstract": "Automated planners rely on decades of algorithmic research and engineering. So far, large language models (LLMs) have helped planning mostly by generating plans directly or writing single components inside existing planners. In this paper, we show that off-the-shelf AI agents can automate much of the research and engineering cycle, building and verifying complete planners from scratch. We present three case studies from our own planning research, each testing a distinct human-agent workflow aimed at building a state-of-the-art planner for a specific planning setting: Hadar for hierarchical task network planning, Orion for cost-optimal classical planning, and Altair for agile classical planning. The three workflows illustrate distinct ways to use AI agents in research: providing domain tips when progress stalls, launching orchestrated swarms of agents, and periodically feeding back results from large-scale validation runs that the agents cannot execute locally. In 76 to 123 active hours of development each, all three projects succeeded, and every planner surpasses both the strongest published planners in its area and the virtual best of all references across nearly 9000 benchmark tasks. A closer inspection of the 177 components of the final planners shows that synthesis happens more often than invention: only 6 components introduce new ideas. Automated verification caught silent soundness bugs before the final evaluation. Overall, our results show that AI agents can improve both planner engineering and research in automated planning.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Augusto B. Corrêa",
+        "André G. Pereira",
+        "Jendrik Seipp"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.47674",
+      "arxiv": "2612.47674",
+      "title": "Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets",
+      "abstract": "Single-node unified-memory workstations such as NVIDIA DGX Spark (121 GiB) remove the PCIe wall between CPU and GPU, making it practical to co-locate an open-weights LLM with dozens or hundreds of stateful AI agent sandboxes. Yet stock engines still pin a static host KV cache pool disconnected from sandboxes. In our prior work (CoPack-Agents v0.0.1, arXiv:2612.35695), this fixed boundary caused KV hit rates to drop from 70.1% to 28.7% at N=96 while sandbox RAM sat idle. We present CoPack (v0.0.2), an elastic memory and admission-control layer for single-node Linux unified-memory hosts (TP=1) requiring no kernel patches or vLLM forks. CoPack combines four mechanisms: (1) OS mmap/munmap elastic KV slabs with shrink-before-grow conservation shifting physical DRAM bidirectionally between KV cache and zero-swap sandbox cgroups; (2) proactive reaping of exited agents' KV blocks, lock-free slab compaction, and write-on-evict exclusive disk spill with page-cache bypass; (3) tier-specialized eviction (low_queue on Tier-1, auto_belady on Tier-2); and (4) an OpenAI-compatible proxy (copackd) defaulting to unpaced native-priority pass-through, with opt-in fair-queueing and engine-agnostic auto-pacing. Evaluated on a live NVIDIA DGX Spark (GB10, zero swap, vLLM 0.35.0) across 7B FP8, 32B FP8, and multimodal VLM fleets, CoPack maintains 0 conservation violations and 0 OOMs across all 16 elastic traces, breathing 3.0 <-> 17.0 GiB in 4.2 s and cutting logical KV disk reads 83.3%-90.8%. In a zero-confounder six-way 60 s real-SLO sweep, unpaced Elastic RAM + native vLLM priority doubles zero-error density (32 -> 64), cuts HIGH p95 11.2x (24.2 -> 2.16 s), uniquely meets 15 s User (9.61 s) and 5 s HIGH (2.63 s) SLOs under overload (lambda=1.0/s), and cuts physical NVMe writes 85.1%-94.7%.",
+      "date": "2026-12-30",
+      "venue": "arXiv",
+      "authors": [
+        "Avinash Patnala",
+        "Sai Srinivas Somarouthu",
+        "Reetu Singh"
+      ],
+      "area": "general"
+    },
     {
       "id": "doi-10.1117/12.3140614",
       "title": "Knowledge graph-enhanced large language model for traceable industrial fault diagnosis and maintenance recommendation",
@@ -61,6 +243,21 @@
       "authors": [
         "Abhishek Chauhan",
         "Jawid Baktash"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.47202",
+      "arxiv": "2612.47202",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "abstract": "Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical problems. We assess the capabilities needed in computational condensed-matter physics and materials science, with the goal of predicting material properties from first principles and ultimately launching autonomous materials discovery campaigns. We underscore the need for dedicated benchmarks that test agents' limits in both routine and advanced simulations and introduce one that measures how accurately and efficiently agents calculate electronic band structures and phonon frequencies. To help agents choose simulation parameters and coordinate multiple steps without additional reinforcement learning, we provide domain-specific skills and executable recipes from a conventional workflow engine. We find that agents can already estimate many properties with high accuracy, whereas the efficiency of these calculations still requires improvement for application in frontier materials simulations.",
+      "date": "2026-12-29",
+      "venue": "arXiv",
+      "authors": [
+        "Guoyuan Liu",
+        "Aleksandr Poliukhin",
+        "Junfeng Qiao",
+        "Nicola Marzari"
       ],
       "area": "general"
     },
@@ -227,6 +424,18 @@
       "area": "general"
     },
     {
+      "id": "ax-2612.47484",
+      "arxiv": "2612.47484",
+      "title": "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?",
+      "abstract": "The same coding agent, run five times on the same task, often succeeds in some runs and fails in others. On public leaderboard data with five runs per agent and task (two SWE-rebench sets with 48 configurations and the Terminal-Bench 2.0 leaderboard with 67), we audit which simple harness policies recover that variance with the agent's model held fixed, comparing each finding with a null model or noise baseline. 28-36% of (agent, task) pairs are flaky, pass@5 exceeds pass@1 by 13 to 18 points, and on about 100 tasks, telling two harness variants apart by 3 points takes 12 to 15 runs each. No schedule-based restart beats letting runs finish at equal budget on any dataset: a running attempt is a better bet than a fresh one, even where slow runs fail more often; only visible failures such as timeouts are worth retrying. Failed runs miss or add edit regions 10 to 12 points more often than successful siblings do. Choosing one of five runs without executing tests, patch-size heuristics and learned selectors recover at most 16% of the gap; 2026 LLM judges, a newer generation than the agents they judge, recover 39-49%, but a judge released before the tasks recovers 26%, so part of the newer judges' advantage may come from exposure to the tasks or from their strength. Finally, an agent's runs on a task are more all-or-nothing than its strength predicts, so five runs of one agent cover 6 to 8 points fewer tasks than an additive model expects, while one run each of five agents covers what it expects. We release code, data and a tool that runs these checks on any table of repeated runs.",
+      "date": "2026-12-27",
+      "venue": "arXiv",
+      "authors": [
+        "Milad Shabani"
+      ],
+      "area": "general"
+    },
+    {
       "id": "ax-2612.43379",
       "arxiv": "2612.43379",
       "title": "Autonomous scientific discovery in fluid mechanics using Fluid Research Agent",
@@ -264,6 +473,22 @@
         "Haoen Feng",
         "Siyuan Yin",
         "Renzhang Chen"
+      ],
+      "area": "general"
+    },
+    {
+      "id": "ax-2612.47323",
+      "arxiv": "2612.47323",
+      "title": "Whose Word Is Worth Checking? Verification and Expressed Support in LLM Agent Societies",
+      "abstract": "Prior work shows how large language model agents weigh conflicting reports. Whose claims will they pay to verify, and what do they say when they skip verification? We varied six speaker attributes across 4,992 pairs of simulated towns. In each pair, the same speaker named the correct concert performer in one town and the wrong one in the other. Listeners could spend $5 on a bus trip to read the poster. We logged their choices and scored support for the claim in later calls. Across DeepSeek and Qwen, first-hand listeners checked 88.0% of claims from speakers with good records and 53.1% from those with poor records. Among those who skipped, good records were associated with higher mean support (0.473 vs. 0.080 on a 0-1 scale). Across both record types, the true-false support gap was 0.004 among those who skipped and 0.969 among those who checked. First-hand listeners were 20.4 percentage points more likely to check a friend's claim than a stranger's when both had poor records. With good records, the difference was 2.3 points. Friendship raised support mainly for true claims. Among second-hand listeners who skipped, a large true-false gap appeared only when a partner had checked. In a follow-up at the same fare, all five additional models checked less often for speakers with good records under default settings. The 95% interval for this difference excluded zero in three.",
+      "date": "2026-12-27",
+      "venue": "arXiv",
+      "authors": [
+        "Johnny Kozman",
+        "Arushi Waddepalli",
+        "Roshan Santhosh",
+        "Jiwon Jeong",
+        "Ahmed Tariq"
       ],
       "area": "general"
     },
@@ -3323,163 +3548,6 @@
         "Yun Luo",
         "Dehan Kong",
         "Derek F. Wong"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.02770",
-      "arxiv": "2612.02770",
-      "title": "EvidenceTree: An Auditable Confirmation Harness for Adaptive Scientific Agents",
-      "abstract": "Agentic discovery systems choose experiments and revise hypotheses, making it difficult to tell whether a claim was tested on evidence that influenced its formulation. While e-processes allow sequential testing, optional stopping, replication, and online claims, their guarantees require each test and error level to be fixed before its outcome is revealed, an order not enforced in agent workflows. We introduce EvidenceTree, an auditable confirmation harness based on e-values that supplies this control through typed Model Context Protocol (MCP) tools: the LLM may explore freely, but credentials and held-out outcomes stay behind a host-side provider interface until a claim is registered. Its compiler, a deterministic schema-checked routine, lowers typed claim, provider, and host-policy records into versioned intermediate representations and rejects incompatible plans. The ledger service then binds the plan to a resource and error level, retains every result, and replays its history exactly. In an all-null adaptive-search audit, retaining every result keeps false support below the declared level as retries grow, whereas an ablation that resets the e-value after inconclusive evidence does not. In a live hyperparameter search where every observation is a fresh training run, claims confirmed through EvidenceTree produced no false support in 150 matched episodes.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Pierre-Luc Bacon",
-        "Vincent Taboga",
-        "Jean-Maxime Larouche"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.02442",
-      "arxiv": "2612.02442",
-      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
-      "abstract": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 45% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Zezi Zeng",
-        "Yuke Zhao",
-        "Muzhao Tian",
-        "Yifan Yang",
-        "Qi Dai",
-        "Bei Liu",
-        "Kai Qiu",
-        "Zhaoxin Luo",
-        "Ji Li",
-        "Rao Fu",
-        "Carlos Castro",
-        "Shengyu Fu",
-        "Bohan Zhuang",
-        "Jihua Zhu",
-        "Chong Luo"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.04403",
-      "arxiv": "2612.04403",
-      "title": "Harness or Fine-Tuning? Execution-Verified Agents for Qiskit-to-CUDA-Q Porting",
-      "abstract": "A previous study found that fine-tuning a small open model for Qiskit-to-CUDA-Q translation ties a 4-shot prompt and that no model translated any of 27 real QED-C kernels. We ask whether an agent harness -- a loop in which the model runs code and checks its result -- is an alternative to fine-tuning, which parts matter, what each option costs, and when to use both. With the same execution-based verifier (correct only if the kernel matches the Qiskit reference state), a 3B-active mixture-of-experts model (Nemotron Cascade 2 30B-A3B) reaches 97% [89-99] on 60 tasks and 93.8% on all 640 with the full harness, against 0% in a single attempt. API knowledge and verification in the loop are what matter; a weak run-only verifier keeps most of the gain. Models without tool-use post-training do not gain from the loop (dense 4B/7B; Llama 4 Scout, 17B active). A fine-tuned 7B code model matches the harness on the sample at a fifth of the compute, but drops on unseen style (80% vs. 90.5%) and real QED-C kernels (where the harness reaches 63-100%). A verifier-gated cascade -- fine-tuned 7B first, harness only on rejection -- reaches 98.9% on all 640 tasks, 5 points above either system alone, at a third of the harness compute. Translating every prompt from Portuguese to English changed no result significantly on 60 tasks. The choice depends on whether the base model can use the loop and on how far inputs drift from training.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Ana Paula Appel"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.02821",
-      "arxiv": "2612.02821",
-      "title": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
-      "abstract": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and verifiers grounded in the collection, and expands the local search corpus with web pages an agent is likely to issue queries for. We use DR-Anything to construct training environments for general web search, finance, and science. Local retrieval reduces search wait time per rollout 233-fold, enabling substantially higher training throughput without per-query API fees. We observe no sim-to-real gap across the three domains, with agents trained in simulation matching the performance of those trained using live search. Trained entirely in these simulated environments, our model, DR-Tulu2-4B, sets a new state of the art among open Deep Research agents on 9 of 10 diverse benchmarks, outperforming specialized agents nearly 10 times its size and on par with general models nearly 100 times its size.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Zijian Chen",
-        "Gonçalo Faria",
-        "Jingming Zhuo",
-        "Rulin Shao",
-        "Shashank Gupta",
-        "Dongfu Jiang",
-        "Luke Zettlemoyer",
-        "Pang Wei Koh",
-        "Noah A. Smith",
-        "Faeze Brahman",
-        "Pradeep Dasigi",
-        "Akari Asai"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2612.00750",
-      "arxiv": "2612.00750",
-      "title": "Agentic Group Evolution For Frontier Scientific Discovery",
-      "abstract": "We introduce Group Evolution, a multi-agent system for frontier scientific discovery via peer review: every agent proposes results and reviews its peers', and one proposed result must pass a machine check and three blind agent reviewers, who test what it claims against what it shows; an objection backed by checkable evidence blocks it, and accepted results enter a library that every agent builds on. With ten agents on a model available through a public API, Group Evolution ranks first on TCSExam-Lite, a benchmark of theoretical computer science research, and finds a transaction scheduling program whose makespan is below the best published result. Beyond benchmarks, Group Evolution designed an algorithm for adversarial bandits with polylogarithmic memory with an optimal (up to a polylogarithmic factor) expected regret of $\\tilde{\\mathcal{O}}(\\sqrt{nT})$ and passed the Lean kernel check. This directly resolves a frontier learning theory open problem listed by from SODA 2026, demonstrating the potential of advancing the frontier of real-world scientific discovery. Compared with baselines, our system resolves this open problem in one 15.6-hour run, while no baseline, including frontier agents like GPT-6 Astra with Codex, reaches this bound within 24 hours. The code of this paper is available at https://github.com/xingsixue123/Group-Evolution",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Sixue Xing",
-        "Kerui Wu",
-        "Haoyu He",
-        "Yipin Guo",
-        "Yiyu Shi"
-      ],
-      "area": "science"
-    },
-    {
-      "id": "ax-2612.01881",
-      "arxiv": "2612.01881",
-      "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
-      "abstract": "Most AI agent benchmarks test agents in single-actor settings. If an agent calls tools and closes a ticket, it passes. Production enterprise systems behave differently. An agent can satisfy a user's request while breaking the database, such as duplicating a refund after a network timeout, overwriting a concurrent security patch, or acting on a frozen account. To solve this problem, we introduce EnterpriseSim, an open-source, PostgreSQL-based gym of 83 tasks (30 single-incident, 53 with 2+ hazards) across six connected departments. It injects ambiguous timeouts, runs four live background worker bots over shared records, evaluates SQL state directly without LLM judges, and replays every run deterministically. We run 3,619 episodes in total and find four main results. First, under guided prompts on these 53 multi-hazard tasks, model pass rates span 47.2% to 98.1%, yet none of the 7 evaluated models pass a concurrent security patch race unguarded. Second, switching to vague inbox alerts, 55-tool consoles, distraction tickets, and live contention drops every model by 10pp to 30pp, lowering the top model from 95% to 65%. Third, across seven runtime safety layers, a commit gate before PostgreSQL prevents all observed single-agent unsafe writes with 0% false blocking and under 10 ms p99 latency, while parallel multi-writer budget caps still require database locks. Fourth, models frequently spot silent data bugs they fail to fix safely and get stuck in repetitive loops under long safety prompts.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Dolly Sah",
-        "Tanmay Sah",
-        "Harshul Jain",
-        "Tanya Sah",
-        "Saroj Pradhan"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.01783",
-      "arxiv": "2612.01783",
-      "title": "Beyond Equivalence: Task-Level Verification Unlocks Architectural Optimizations by LLM Agents",
-      "abstract": "Automated RTL optimization is conventionally verified by logical equivalence. The optimized design must reproduce the reference's cycle-by-cycle I/O behavior, which fixes the schedule and the memory access pattern. We relax the verification contract to the task level, where the only requirement is correctness of the output data for given input data, leaving the cycle schedule, memory access order, and internal architecture free. On six benchmarks ranging from matrix multiplication to a RISC-V ALU, an LLM optimization agent improves the baseline RTL design under both formulations. As objectives we use cycle-aware cost metrics on a fixed workload: the area-runtime product and its energy-weighted extension. Equivalence-constrained optimization reduces the area-runtime product by up to 62%, while task-level freedom reaches up to 82%. However, the winning design may consume more energy than the baseline. On matrix multiplication, where this occurs, we show that energy-directed optimization yields leaner designs that use 28% less energy than the baseline at competitive area-runtime product. A further analysis on the matrix multiplication benchmark weights the cost by data-movement count and shows that an exponent on the movement term acts as a dial over the accelerator design space, steering the optimal architecture from a single multiplier through operand-reuse tiles to a fully buffered parallel array.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Felix Arnold",
-        "Ryan Amaudruz",
-        "Renzo Andri",
-        "Lukas Cavigelli"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.01725",
-      "arxiv": "2612.01725",
-      "title": "Emotion-Disentangled Memory Management Framework for LLM Agents",
-      "abstract": "Large Language Models (LLMs) and memory system agents have become essential for long-term conversational interactions. However, existing LLM-based conversational agents typically treat emotional information as general contextual tokens, resulting in uniform memory processing that dilutes personalization and undermines user trust. To bridge this gap, we propose an \\textbf{E}motion-Disentangled \\textbf{M}emory \\textbf{M}anagement Framework for LLM \\textbf{A}gents (\\textbf{EMMA}). First, we introduce an \\textbf{A}ffective \\textbf{R}outing \\textbf{G}ate Network (\\textbf{ARG-Net}) that decouples memory encoding into two distinct routes: an affective route preserving sentiment polarity and intensity, and a contextual route capturing factual event progress. This disentanglement prevents emotional decay during memory consolidation. Second, we design a dynamic information maintenance and archival module that continuously updates high-frequency memories while offloading low-frequency information into long-term storage. To balance speed and accuracy, we propose a two-stage hybrid retrieval method that jointly accesses memories across both high-frequency memory pools and low-frequency vector databases. We evaluate our framework on EvoEmo and HLME datasets across five core metrics. Results show consistent superiority over state-of-the-art baselines in effectiveness and efficiency, with over 10\\% gains in emotional recall, personalization alignment, and dialogue consistency.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Peng Liu",
-        "Jihao Zhao",
-        "Zhen Tao",
-        "Yansong Zhang",
-        "Cuiping Li",
-        "Suyun Zhao",
-        "Zhiyu Li",
-        "Hong Chen"
-      ],
-      "area": "general"
-    },
-    {
-      "id": "ax-2612.01715",
-      "arxiv": "2612.01715",
-      "title": "From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents",
-      "abstract": "Reusable skills extend large language model agents with procedural instructions, code, and task-specific knowledge. Yet availability does not ensure utility. In realistic agent harnesses, an agent must discover a skill, interpret it, and translate its guidance into verifier-compliant actions. Many benchmarks directly provide task-matched skills and leave this uptake process unobserved. We present a controlled audit of clean skill availability across 87 tasks and four model families. Using 348 paired no-skill (NS) and with-skill (WS) model--task outcomes aggregated from 2,088 primary runs, together with 1,044 diagnostic runs, we measure performance, trajectory-level engagement, failure mechanisms, and execution cost. Making skills available raises the pass rate from 32.2% to 42.0%, with 57 failure-to-pass transitions and 23 regressions, although 77.0% of pairs remain unchanged. Effects vary across models, with gains ranging from 3.4 to 21.8 percentage points and only Claude showing a statistically detectable model-specific improvement. Discovery and conversion both limit utility. Only 44.5% of WS cells inspect the resources, 43.4% read SKILL.md, and 9.2% execute or import provided code. Controls show that neither the hint nor the package helps alone, while an instruction to read the skill adds 18.4 percentage points over the package alone. Among the 39 recoveries after skill reading, documentation-only engagement accounts for 84.6% and shows the strongest observed benefit-to-harm profile. Post-read failures, including 12 regressions, are dominated by semantic errors, incomplete artifacts, and output-contract violations rather than infrastructure failures. Efficiency trade-offs remain model-dependent. Skill availability is therefore not a complete measure of skill utility. Evaluation should trace the path from resource discovery to verifier-accepted execution and report its cost.",
-      "date": "2026-12-01",
-      "venue": "arXiv",
-      "authors": [
-        "Penghao Jiang",
-        "Jiayi Li",
-        "Jiaojiao Jiang",
-        "Yulei Sui",
-        "Xiao Cheng"
       ],
       "area": "general"
     }
